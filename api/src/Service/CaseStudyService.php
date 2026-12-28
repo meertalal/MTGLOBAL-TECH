@@ -181,6 +181,41 @@ final class CaseStudyService
             $errors['results'] = 'Results is too long.';
         }
 
+        $duration = $this->text($input['duration'] ?? $caseStudy->getDuration());
+        if (mb_strlen($duration) > 80) {
+            $errors['duration'] = 'Timeline is too long.';
+        }
+
+        $resultsMetrics = $caseStudy->getResultsMetrics();
+        if (array_key_exists('results_metrics', $input)) {
+            $metricsInput = $input['results_metrics'];
+            if (is_string($metricsInput)) {
+                $decoded = json_decode($metricsInput, true);
+                $metricsInput = is_array($decoded) ? $decoded : [];
+            }
+            if (!is_array($metricsInput)) {
+                $errors['results_metrics'] = 'Results metrics must be a list.';
+            } else {
+                $normalized = [];
+                foreach (array_slice($metricsInput, 0, 12) as $metric) {
+                    if (!is_array($metric)) {
+                        continue;
+                    }
+                    $metricValue = $this->text($metric['value'] ?? '');
+                    $metricLabel = $this->text($metric['label'] ?? '');
+                    if ($metricValue === '') {
+                        continue;
+                    }
+                    if (mb_strlen($metricValue) > 60 || mb_strlen($metricLabel) > 160) {
+                        $errors['results_metrics'] = 'Each metric value or label is too long.';
+                        break;
+                    }
+                    $normalized[] = ['value' => $metricValue, 'label' => $metricLabel];
+                }
+                $resultsMetrics = $normalized;
+            }
+        }
+
         $statusProvided = array_key_exists('status', $input);
         $isPublishedProvided = array_key_exists('is_published', $input);
         $status = $this->text($input['status'] ?? $caseStudy->getStatus());
@@ -230,6 +265,8 @@ final class CaseStudyService
         $caseStudy->setChallenge($challenge);
         $caseStudy->setSolution($solution);
         $caseStudy->setResults($results);
+        $caseStudy->setDuration($duration);
+        $caseStudy->setResultsMetrics($resultsMetrics);
         $caseStudy->setStatus($status);
         $caseStudy->setIsPublished($isPublished);
         $caseStudy->setSortOrder($sortOrder);

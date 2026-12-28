@@ -27,19 +27,19 @@ class PricingSettings
     private bool $hourlyVisible = true;
 
     #[ORM\Column(name: 'website_heading', type: 'string', length: 180)]
-    private string $websiteHeading = '';
+    private string $websiteHeading = 'Plans for Every Stage of Your Business';
 
     #[ORM\Column(name: 'website_description', type: 'text')]
-    private string $websiteDescription = '';
+    private string $websiteDescription = 'Choose the business management plan that fits your operation, or switch to hourly development services.';
 
     #[ORM\Column(name: 'hourly_heading', type: 'string', length: 180)]
-    private string $hourlyHeading = '';
+    private string $hourlyHeading = 'Plans for Every Stage of Your Business';
 
     #[ORM\Column(name: 'hourly_description', type: 'text')]
-    private string $hourlyDescription = '';
+    private string $hourlyDescription = 'Choose the business management plan that fits your operation, or switch to hourly development services.';
 
     #[ORM\Column(name: 'default_cta_label', type: 'string', length: 80)]
-    private string $defaultCtaLabel = '';
+    private string $defaultCtaLabel = 'Get Started';
 
     #[ORM\Column(name: 'default_cta_href', type: 'string', length: 255)]
     private string $defaultCtaHref = '/contact';

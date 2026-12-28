@@ -80,6 +80,13 @@ class CaseStudy
     #[ORM\Column(name: 'results', type: 'text', options: ['default' => ''])]
     private string $results = '';
 
+    #[ORM\Column(type: 'string', length: 80, options: ['default' => ''])]
+    private string $duration = '';
+
+    /** @var list<array{value: string, label: string}>|null */
+    #[ORM\Column(name: 'results_metrics', type: 'json', nullable: true)]
+    private ?array $resultsMetrics = null;
+
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
     private DateTimeImmutable $createdAt;
 
@@ -289,6 +296,28 @@ class CaseStudy
         $this->results = $results;
     }
 
+    public function getDuration(): string
+    {
+        return $this->duration;
+    }
+
+    public function setDuration(string $duration): void
+    {
+        $this->duration = $duration;
+    }
+
+    /** @return list<array{value: string, label: string}> */
+    public function getResultsMetrics(): array
+    {
+        return $this->resultsMetrics ?? [];
+    }
+
+    /** @param list<array{value: string, label: string}> $resultsMetrics */
+    public function setResultsMetrics(array $resultsMetrics): void
+    {
+        $this->resultsMetrics = $resultsMetrics;
+    }
+
     public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
@@ -328,6 +357,8 @@ class CaseStudy
             'challenge' => $this->challenge,
             'solution' => $this->solution,
             'results' => $this->results,
+            'duration' => $this->duration,
+            'results_metrics' => $this->resultsMetrics ?? [],
             'created_at' => $this->createdAt->format(\DATE_ATOM),
             'updated_at' => $this->updatedAt->format(\DATE_ATOM),
         ];
