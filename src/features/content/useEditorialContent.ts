@@ -37,6 +37,7 @@ type CaseStudyRow = {
   id: number; slug: string; title: string; excerpt: string; cover_image: string; cover_image_alt: string;
   body: string; icon: string; project_type: string; client_company: string; client_name: string;
   client_role: string; client_website: string; challenge: string; solution: string; results: string;
+  duration?: string; results_metrics?: { value?: unknown; label?: unknown }[] | null;
   created_at: string; updated_at: string;
 };
 
@@ -173,14 +174,20 @@ async function loadCaseStudyFeed() {
         const tags = projectType.split(/[,|]/).map((tag) => tag.trim()).filter(Boolean);
         const updated = new Date(row.updated_at);
         const year = Number.isNaN(updated.getTime()) ? "" : String(updated.getFullYear());
+        const metrics = Array.isArray(row.results_metrics)
+          ? row.results_metrics
+              .map((metric) => ({ value: String(metric?.value ?? "").trim(), label: String(metric?.label ?? "").trim() }))
+              .filter((metric) => metric.value !== "")
+          : [];
+        const legacyResults = row.results ? [{ value: row.results, label: "" }] : [];
         return [{
           id: row.slug, slug: row.slug, title: row.title, excerpt: row.excerpt,
           coverImage: row.cover_image, coverImageAlt: row.cover_image_alt,
           body: row.body,
           industry: projectType || "Project", year,
-          duration: "", services: tags, overview: row.body || row.excerpt,
+          duration: row.duration ?? "", services: tags, overview: row.body || row.excerpt,
           challenge: row.challenge, challengePoints: [], solution: row.solution,
-          solutionPoints: [], stack: [], results: row.results ? [{ value: row.results, label: "Results" }] : [],
+          solutionPoints: [], stack: [], results: metrics.length ? metrics : legacyResults,
           deliverables: [], testimonialId: "", projectType,
           clientCompany: row.client_company, clientName: row.client_name,
           clientRole: row.client_role, clientWebsite: row.client_website,

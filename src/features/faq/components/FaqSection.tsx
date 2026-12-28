@@ -31,14 +31,23 @@ export default function FaqSection({ categories }: FaqSectionProps) {
 
   return (
     <section
+      id="faq"
       className={`
         ${innerSectionClass}
-        bg-white
+        relative isolate overflow-hidden bg-[#141414]
         2xl:px-16
         min-[1920px]:px-20
         min-[2560px]:px-24
       `}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#ffc50a]/[0.05] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-white/[0.03] blur-3xl"
+      />
       <div className={`relative z-10 ${innerContainerClass}`}>
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3.5 sm:gap-4">
           {categories.map((category, index) => (
@@ -47,6 +56,7 @@ export default function FaqSection({ categories }: FaqSectionProps) {
               category={category}
               questionOffset={questionOffsets[index] ?? 0}
               openId={openId}
+              dark
               onToggle={(questionId) =>
                 setSelectedId(openId === questionId ? "" : questionId)
               }
@@ -58,6 +68,7 @@ export default function FaqSection({ categories }: FaqSectionProps) {
           promoDescription="Have any other questions?"
           ctaLabel="Contact Us"
           ctaHref="/contact"
+          dark
         />
       </div>
     </section>

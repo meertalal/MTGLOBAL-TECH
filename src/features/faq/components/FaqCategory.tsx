@@ -5,6 +5,7 @@ type FaqCategoryProps = {
   category: FaqCategoryData;
   questionOffset: number;
   openId: string;
+  dark?: boolean;
   onToggle: (questionId: string) => void;
 };
 
@@ -12,6 +13,7 @@ export default function FaqCategory({
   category,
   questionOffset,
   openId,
+  dark = false,
   onToggle,
 }: FaqCategoryProps) {
   return (
@@ -26,6 +28,7 @@ export default function FaqCategory({
             item={item}
             index={questionOffset + itemIndex + 1}
             isOpen={isOpen}
+            dark={dark}
             onToggle={() => onToggle(questionKey)}
             idPrefix={questionKey}
             anchorId={itemIndex === 0 ? category.id : undefined}

@@ -60,7 +60,7 @@
 .about-page-theme .hero-description {
   color: var(--lux-muted) !important;
   font-family: "Edu VIC WA NT Hand", cursive !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
   word-spacing: 0.12em !important;
@@ -219,6 +219,121 @@
   color: var(--lux-black) !important;
 }
 
+.about-page-theme .about-hero-quote-cta {
+  border-color: color-mix(in srgb, #ffffff 14%, transparent) !important;
+  background: #ffc50a !important;
+  color: #141414 !important;
+  font-family: "Oswald", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+.about-page-theme .about-hero-quote-cta:hover {
+  border-color: #ffc50a !important;
+  background: #141414 !important;
+  color: #ffffff !important;
+}
+
+.about-page-theme .about-hero-quote-cta svg {
+  color: #ffffff !important;
+}
+
+.about-page-theme section.about-hero-v2 .about-hero-quote-cta svg {
+  color: #ffffff !important;
+}
+
+.about-page-theme .about-hero-stats,
+.about-page-theme .about-hero-stats p,
+.about-page-theme .about-hero-stats span {
+  font-family: "Oswald", sans-serif !important;
+}
+
+.about-page-theme .about-hero-name {
+  font-family: "Oswald", sans-serif !important;
+}
+
+.about-page-theme .about-hero-name-sub {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* Section headers — same cinematic treatment as the home services header. */
+.about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code, #about-cta) .outline-title:not(.section-header-title) {
+  max-width: none !important;
+  font-family: "Oswald", sans-serif !important;
+  font-size: clamp(30px, 4.5vw, 64px) !important;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+.about-page-theme #our-story .about-story-description,
+.about-page-theme #purpose .about-story-description,
+.about-page-theme #global-presence .about-story-description,
+.about-page-theme #beyond-code .about-story-description,
+.about-page-theme #about-cta .about-story-description {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.7 !important;
+  text-transform: none !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+@media (max-width: 767px) {
+  .about-page-theme #our-story .about-story-description,
+  .about-page-theme #purpose .about-story-description,
+  .about-page-theme #global-presence .about-story-description,
+  .about-page-theme #beyond-code .about-story-description,
+  .about-page-theme #about-cta .about-story-description {
+    font-size: 15px !important;
+  }
+}
+
+.about-page-theme #global-presence .gp-stats,
+.about-page-theme #global-presence .gp-stats dt,
+.about-page-theme #global-presence .gp-stats dd,
+.about-page-theme #global-presence .gp-stats span {
+  font-family: "Oswald", sans-serif !important;
+}
+
+.about-page-theme .hand-note {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em !important;
+  text-transform: none !important;
+}
+
+.about-page-theme .about-story-year {
+  font-family: "Oswald", sans-serif !important;
+}
+
+.about-page-theme .about-story-item-desc {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 640px) {
+  .about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code, #about-cta) .outline-title:not(.section-header-title) {
+    font-size: clamp(24px, 6vw, 34px) !important;
+  }
+}
+
 .about-page-theme .about-hero-secondary-cta {
   min-height: 2.75rem;
   padding-right: 1.5rem;
@@ -315,4 +430,347 @@
 
 .about-page-theme [class*="shadow-"] {
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* ---------- About hero v2 ---------- */
+.about-page-theme > section.about-hero-v2 {
+  background: #141414 !important;
+  border-bottom: 0 !important;
+}
+
+.about-page-theme > section.about-hero-v2 > div:last-child {
+  background: none !important;
+  border-color: transparent !important;
+}
+
+.about-page-theme > section.about-hero-v2 svg {
+  color: inherit !important;
+}
+
+@keyframes about-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-hero-v2 .about-hero-in {
+  animation: about-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes about-hero-sweep {
+  0%,
+  55% {
+    transform: translateX(-160%) skewX(-12deg);
+  }
+  85%,
+  100% {
+    transform: translateX(480%) skewX(-12deg);
+  }
+}
+
+.about-hero-v2 .about-hero-sweep {
+  animation: about-hero-sweep 7s ease-in-out infinite;
+}
+
+@keyframes about-hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.about-hero-v2 .about-hero-badge svg {
+  animation: about-hero-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-v2 .about-hero-badge svg {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-v2 .about-hero-sweep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-v2 .about-hero-in {
+    animation: none;
+  }
+}
+
+/* Global Presence — infinite flag marquee */
+@keyframes gp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.about-page-theme .gp-marquee-track {
+  animation: gp-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.about-page-theme .gp-marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .gp-marquee-track {
+    animation: none;
+  }
+}
+
+/* Beyond the Code — gold shimmer on accent word */
+@keyframes bc-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.about-page-theme .bc-shine {
+  background: linear-gradient(
+    110deg,
+    #ffc50a 25%,
+    #fff3c4 45%,
+    #ffc50a 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bc-shine 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-shine {
+    animation: none;
+    background: none;
+    color: #ffc50a;
+  }
+}
+
+/* Portrait panel — metallic gold gradient border */
+.about-hero-v2 .about-hero-panel {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+    linear-gradient(
+        165deg,
+        rgba(255, 197, 10, 0.5),
+        rgba(255, 255, 255, 0.07) 38%,
+        rgba(255, 197, 10, 0.22) 75%,
+        rgba(255, 197, 10, 0.45)
+      )
+      border-box;
+}
+
+/* Hero v2 outline titles — home-section echo style, per-line sizing */
+.about-hero-v2 .outline-title {
+  display: block;
+  font-size: clamp(34px, 4.4vw, 64px);
+}
+
+.about-hero-v2 .outline-title-gold {
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(44px, 5.8vw, 88px);
+  color: #ffc50a;
+}
+
+@media (max-width: 640px) {
+  .about-hero-v2 .outline-title {
+    font-size: clamp(30px, 8.5vw, 44px);
+  }
+
+  .about-hero-v2 .outline-title-gold {
+    font-size: clamp(42px, 12vw, 60px);
+  }
+}
+
+/* Hero mobile/tablet (<1024px): clear the floating navbar, larger type,
+   no rise animation or gold echo behind the heading. */
+@media (max-width: 1023.98px) {
+  .about-page-theme > section.about-hero-v2 {
+    height: auto;
+    min-height: 100svh;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 130px);
+  }
+
+  .about-hero-v2 .about-hero-in {
+    animation: none;
+  }
+
+  .about-hero-v2 .outline-title {
+    font-size: clamp(48px, 13vw, 88px);
+    line-height: 0.95;
+  }
+
+  .about-hero-v2 .outline-title-gold {
+    font-size: clamp(48px, 13vw, 88px);
+    line-height: 0.95;
+  }
+
+  .about-hero-v2 .outline-title::before {
+    opacity: 0.9;
+    transform: translateY(0.15em) scaleX(1.02);
+  }
+}
+
+/* Hero stats — mobile/tablet: outer stack with a dedicated 4-column
+   stats row and thin vertical dividers between items. */
+@media (max-width: 1023.98px) {
+  .about-page-theme .about-hero-stats {
+    display: flex !important;
+    flex-direction: column;
+    width: 100% !important;
+  }
+
+  .about-page-theme .about-hero-stat-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    column-gap: 8px;
+  }
+
+  .about-page-theme .about-hero-stat-grid .about-stat {
+    text-align: center;
+  }
+
+  .about-page-theme .about-hero-stat-grid .about-stat ~ .about-stat {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 10px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .about-page-theme .about-hero-stat-grid {
+    column-gap: 24px;
+  }
+
+  .about-page-theme .about-hero-stat-grid .about-stat ~ .about-stat {
+    padding-left: 16px;
+  }
+}
+
+/* Beyond the Code — slow watermark drift */
+@keyframes bc-watermark-drift {
+  0%,
+  100% {
+    transform: translateX(-2.5%);
+  }
+  50% {
+    transform: translateX(2.5%);
+  }
+}
+
+.about-page-theme .bc-watermark {
+  animation: bc-watermark-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-watermark {
+    animation: none;
+  }
+}
+
+/* Beyond the Code — title underline grow */
+@keyframes bc-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.about-page-theme .bc-line-grow {
+  transform-origin: center;
+  animation: bc-line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-line-grow {
+    animation: none;
+  }
+}
+
+/* Beyond the Code — scanning light on top hairline */
+@keyframes bc-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.about-page-theme .bc-scan {
+  animation: bc-scan 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-scan {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Beyond the Code — rotating conic border on eyebrow pill */
+@property --bc-pill-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes bc-pill-rotate {
+  to {
+    --bc-pill-angle: 360deg;
+  }
+}
+
+.about-page-theme .bc-pill-border {
+  background: conic-gradient(
+    from var(--bc-pill-angle),
+    rgba(255, 197, 10, 0.12),
+    rgba(255, 197, 10, 0.9),
+    rgba(255, 197, 10, 0.12)
+  );
+  animation: bc-pill-rotate 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-pill-border {
+    animation: none;
+  }
+}
+
+/* Beyond the Code — floating plus marks */
+@keyframes bc-plus-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.7;
+  }
+}
+
+.about-page-theme .bc-plus {
+  animation: bc-plus-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page-theme .bc-plus {
+    animation: none;
+  }
 }

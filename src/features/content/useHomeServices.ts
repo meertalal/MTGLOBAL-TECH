@@ -118,6 +118,3 @@ export function useHomeServicesLoading(): boolean {
   return useSyncExternalStore(subscribeHome, getHomeLoading, () => true);
 }
 
-export function getFallbackHomeServices(): HomeService[] {
-  return fallbackHomeServices;
-}

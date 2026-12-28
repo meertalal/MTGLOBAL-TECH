@@ -49,36 +49,36 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F3F7FC] px-4 py-10">
-      <div className="pointer-events-none absolute -left-32 -top-36 h-[440px] w-[440px] rounded-full bg-[#2B7CFF]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 -right-24 h-[520px] w-[520px] rounded-full bg-[#0B3A6B]/10 blur-3xl" />
-      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_30px_90px_rgba(11,45,82,0.14)] motion-safe:animate-page-reveal lg:grid lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#092F58] via-[#0B3A6B] to-[#1766B5] p-10 text-white lg:flex">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#141414] px-4 py-10">
+      <div className="pointer-events-none absolute -left-32 -top-36 h-[440px] w-[440px] rounded-full bg-[#ffc50a]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 -right-24 h-[520px] w-[520px] rounded-full bg-[#ffc50a]/5 blur-3xl" />
+      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white/10 bg-[#0d0d0d] shadow-[0_30px_90px_rgba(0,0,0,0.6)] motion-safe:animate-page-reveal lg:grid lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1b1b1d] via-[#141414] to-[#0d0d0d] p-10 text-white lg:flex">
           <div className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-white/10" />
           <div className="absolute -right-8 top-40 h-56 w-56 rounded-full border border-white/10" />
           <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[#2B7CFF]/20 blur-2xl" />
           <div className="relative flex items-center gap-3">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2B7CFF] to-[#72B3FF] font-montserrat text-sm font-black ring-1 ring-white/20">MT</span>
-            <div><p className="font-montserrat text-sm font-bold">Mir Talal</p><p className="mt-0.5 text-xs text-blue-100/70">Studio workspace</p></div>
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ffc50a] font-oswald text-sm font-bold tracking-wide text-[#141414] ring-1 ring-[#ffc50a]/40">MT</span>
+            <div><p className="font-oswald text-sm font-bold uppercase tracking-[0.14em]">Mir Talal</p><p className="mt-0.5 font-hand text-sm text-white/50">Studio workspace</p></div>
           </div>
           <div className="relative max-w-sm">
-            <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#A9D0FF]"><LockKeyhole size={21} aria-hidden="true" /></span>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A9D0FF]">Welcome back</p>
-            <h2 className="mt-3 font-montserrat text-3xl font-bold leading-tight">Your work, all in one place.</h2>
-            <p className="mt-4 text-sm leading-6 text-blue-50/75">Manage messages and keep your website details up to date from your private workspace.</p>
+            <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#ffc50a]/30 bg-[#ffc50a]/10 text-[#ffc50a]"><LockKeyhole size={21} aria-hidden="true" /></span>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffc50a]">Welcome back</p>
+            <h2 className="mt-3 font-oswald text-3xl font-bold uppercase leading-tight tracking-wide">Your work, all in one place.</h2>
+            <p className="mt-4 text-sm leading-6 text-white/60">Manage messages and keep your website details up to date from your private workspace.</p>
           </div>
-          <p className="relative text-xs text-blue-100/50">A clear view of your studio.</p>
+          <p className="relative text-xs text-white/35">A clear view of your studio.</p>
         </div>
 
         <div className="p-6 sm:p-10 lg:flex lg:flex-col lg:justify-center lg:p-12">
         <div className="mb-8 flex items-center gap-3 lg:hidden">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#2B7CFF] to-[#0B3A6B] font-montserrat text-sm font-bold text-white shadow-md">MT</span>
-          <div><p className="font-montserrat text-sm font-bold text-[#102B4E]">Mir Talal</p><p className="font-inter text-xs text-slate-500">Studio workspace</p></div>
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffc50a] font-oswald text-sm font-bold uppercase tracking-wide text-[#141414] shadow-md">MT</span>
+          <div><p className="font-oswald text-sm font-bold uppercase tracking-[0.14em] text-white">Mir Talal</p><p className="font-inter text-xs text-white/50">Studio workspace</p></div>
         </div>
         <div className="mb-7">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2B7CFF]">Admin workspace</p>
-          <h1 className="mt-2 font-montserrat text-2xl font-bold tracking-tight text-[#102B4E] sm:text-[30px]">Sign in to continue</h1>
-          <p className="mt-2 font-inter text-sm leading-6 text-slate-500">Manage messages and site details securely.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ffc50a]">Admin workspace</p>
+          <h1 className="mt-2 font-oswald text-2xl font-bold uppercase tracking-wide text-white sm:text-[30px]">Sign in to continue</h1>
+          <p className="mt-2 font-inter text-sm leading-6 text-white/55">Manage messages and site details securely.</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -137,7 +137,7 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-        <p className="mt-7 text-center font-inter text-xs text-slate-400">Private access for the Mir Talal team</p>
+        <p className="mt-7 text-center font-inter text-xs text-white/35">Private access for the Mir Talal team</p>
         </div>
       </div>
     </div>

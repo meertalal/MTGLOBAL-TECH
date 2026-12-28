@@ -10,7 +10,7 @@ import { createRedirect, deleteRedirect, listRedirects, listSeoPages, saveSeoPag
 import { adminCardClass, adminDangerButtonClass, adminFieldClass, adminHeadingClass, adminLabelClass, adminPrimaryButtonClass, adminSubheadingClass } from "../admin.styles";
 import AdminSelect from "../components/AdminSelect";
 
-const knownPages = ["/", "/services", "/services/:slug", "/process", "/about", "/portfolio", "/portfolio/:slug", "/contact", "/pricing", "/faq", "/blog", "/blog/:slug", "/privacy", "/terms", "/cookies"];
+const knownPages = ["/", "/services", "/services/:slug", "/about", "/portfolio", "/portfolio/:slug", "/contact", "/pricing", "/faq", "/blog", "/blog/:slug", "/privacy", "/terms", "/cookies"];
 const blankSeo: PageSeoEntry = { path: "/", title: "", description: "", og_title: "", og_description: "", og_image: "" };
 export default function AdminSeoPage() {
   const { token } = useAdminAuth();

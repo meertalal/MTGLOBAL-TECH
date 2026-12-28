@@ -28,15 +28,6 @@ export type BlogPost = {
   takeaways: string[];
 };
 
-export const blogHero = {
-  eyebrow: "Insights",
-  title: "Ideas, Guides and Build Notes",
-  description:
-    "Practical articles on web development, AI automation and building digital products that actually help businesses grow.",
-} as const;
-
-export const blogTopics = ["AI & Automation", "Web Development", "Process", "SaaS"] as const;
-
 export const blogPosts: BlogPost[] = [
   {
     slug: "ai-agents-customer-support",

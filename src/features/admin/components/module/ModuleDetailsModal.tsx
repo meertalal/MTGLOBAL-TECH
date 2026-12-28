@@ -2,7 +2,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 
-export type ModuleDetailField = {
+type ModuleDetailField = {
   label: string;
   value: ReactNode;
   wide?: boolean;

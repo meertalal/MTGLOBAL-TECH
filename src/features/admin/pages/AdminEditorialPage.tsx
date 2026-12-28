@@ -29,7 +29,16 @@ const contentErrorMessage = (cause: unknown, fallback: string) => {
   return cause instanceof Error ? cause.message : fallback;
 };
 
-const blankCase: CaseStudyInput = { slug: "", title: "", excerpt: "", cover_image: "", cover_image_alt: "", body: "", project_type: "Web application", status: "draft", is_published: false, sort_order: 0, client_company: "", client_name: "", client_role: "", client_website: "", challenge: "", solution: "", results: "" };
+const blankCase: CaseStudyInput = { slug: "", title: "", excerpt: "", cover_image: "", cover_image_alt: "", body: "", project_type: "Web application", status: "draft", is_published: false, sort_order: 0, client_company: "", client_name: "", client_role: "", client_website: "", challenge: "", solution: "", results: "", duration: "", results_metrics: [] };
+
+const parseMetrics = (text: string) =>
+  text.split("\n").map((line) => {
+    const [value, ...rest] = line.split("|");
+    return { value: value.trim(), label: rest.join("|").trim() };
+  }).filter((metric) => metric.value !== "");
+
+const formatMetrics = (metrics: { value: string; label: string }[] | undefined) =>
+  (metrics ?? []).map((metric) => (metric.label ? `${metric.value} | ${metric.label}` : metric.value)).join("\n");
 const blankBlog: BlogPostInput = { slug: "", title: "", excerpt: "", cover_image: "", cover_image_alt: "", body: "", category: "Insights", status: "draft", is_published: false, sort_order: 0, author_name: "", author_role: "", author_avatar: "", meta_title: "", meta_description: "", meta_keywords: "" };
 
 export default function AdminEditorialPage({ mode }: { mode: Mode }) {
@@ -40,6 +49,7 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [formGeneration, setFormGeneration] = useState(0);
   const [formOpen, setFormOpen] = useState(false);
+  const [metricsText, setMetricsText] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -59,7 +69,7 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
   }, [token, isBlog]);
   useEffect(() => { refresh(); }, [refresh]);
 
-  const beginCreate = () => { setFormGeneration((generation) => generation + 1); setEditingId(null); setForm(isBlog ? blankBlog : blankCase); setFormOpen(true); setError(""); setNotice(""); };
+  const beginCreate = () => { setFormGeneration((generation) => generation + 1); setEditingId(null); setForm(isBlog ? blankBlog : blankCase); setMetricsText(""); setFormOpen(true); setError(""); setNotice(""); };
   const beginEdit = (item: RecordItem) => {
     setFormGeneration((generation) => generation + 1);
     setEditingId(item.id);
@@ -73,6 +83,7 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
       const input = { ...project };
       delete (input as Partial<AdminCaseStudy>).id;
       setForm(input);
+      setMetricsText(formatMetrics(project.results_metrics));
     }
     setFormOpen(true); setError(""); setNotice("");
   };
@@ -84,7 +95,10 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
     try {
       let saved: RecordItem;
       if (isBlog) saved = (editingId === null ? await createBlogPost(token, form as BlogPostInput) : await updateBlogPost(token, editingId, form as BlogPostInput)).data;
-      else saved = (editingId === null ? await createCaseStudy(token, form as CaseStudyInput) : await updateCaseStudy(token, editingId, form as CaseStudyInput)).data;
+      else {
+        const caseInput: CaseStudyInput = { ...(form as CaseStudyInput), results_metrics: parseMetrics(metricsText) };
+        saved = (editingId === null ? await createCaseStudy(token, caseInput) : await updateCaseStudy(token, editingId, caseInput)).data;
+      }
       setItems((current) => editingId === null ? [saved, ...current] : current.map((item) => item.id === editingId ? saved : item));
       setNotice(`${isBlog ? "Blog post" : "Case study"} saved.`); setFormOpen(false);
     } catch (cause) { setError(contentErrorMessage(cause, "Could not save content.")); }
@@ -162,9 +176,11 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
           return [
             { label: "Client", value: [project.client_name, project.client_role, project.client_company].filter(Boolean).join(" Â· ") },
             { label: "Client website", value: project.client_website },
+            { label: "Timeline", value: project.duration },
             { label: "Challenge", value: project.challenge, wide: true },
             { label: "Solution", value: project.solution, wide: true },
             { label: "Results", value: project.results, wide: true },
+            { label: "Impact metrics", value: formatMetrics(project.results_metrics) || "—", wide: true },
           ];
         })();
     setDetails({
@@ -196,7 +212,13 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
         {field(isBlog ? "category" : "project_type", isBlog ? "Category" : "Project type", { required: true })}{imageField("cover_image", "Cover image path", isBlog ? "blog_post" : "case_study")}
         {field("cover_image_alt", "Cover image alt text")}{field("excerpt", "Short summary", { area: true, wide: true })}
         {field("body", "Full content", { area: true, required: true, wide: true, hint: "Write at least 20 characters." })}
-        {!isBlog && <>{field("client_name", "Client name")}{field("client_company", "Client company")}{field("client_role", "Client role")}{field("client_website", "Client website URL")}{field("challenge", "Challenge", { area: true })}{field("solution", "Solution", { area: true })}{field("results", "Results", { area: true })}</>}
+        {!isBlog && <>{field("client_name", "Client name")}{field("client_company", "Client company")}{field("client_role", "Client role")}{field("client_website", "Client website URL")}{field("duration", "Timeline", { hint: "e.g. 6 weeks, 3 months" })}{field("challenge", "Challenge", { area: true })}{field("solution", "Solution", { area: true })}{field("results", "Results (text)", { area: true })}
+          <label className="block sm:col-span-2">
+            <span className={adminLabelClass}>Results / Impact metrics</span>
+            <textarea value={metricsText} onChange={(event) => setMetricsText(event.target.value)} className={`${adminFieldClass} min-h-28 resize-y`} placeholder={"68% | fewer missed calls\n24/7 | call coverage\n3x | faster bookings"} />
+            <span className="mt-1 block text-xs text-slate-400">One metric per line: value | label. Shown as highlight cards on the case study page.</span>
+          </label>
+        </>}
         {isBlog && <>{field("author_name", "Author name")}{field("author_role", "Author role")}{imageField("author_avatar", "Author avatar path", "blog_post")}{field("meta_title", "SEO title")}{field("meta_description", "SEO description", { area: true })}{field("meta_keywords", "SEO keywords")}</>}
         <label className="block"><span className={adminLabelClass}>Publication status</span><AdminSelect label="Publication status" value={form.status} onChange={(value) => setForm((current) => ({ ...current, status: value as "draft" | "published", is_published: value === "published" }))} options={[{ value: "draft", label: "Draft" }, { value: "published", label: "Published" }]} /></label>
         <label className="block"><span className={adminLabelClass}>Display order</span><input type="number" min="0" className={adminFieldClass} value={form.sort_order} onChange={(e) => setForm((current) => ({ ...current, sort_order: Number(e.target.value) }))} /></label>

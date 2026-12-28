@@ -1,19 +1,10 @@
-import type { LucideIcon } from "lucide-react";
 import {
   Bot,
-  Boxes,
-  CalendarCheck2,
-  ClipboardCheck,
   Clock3,
-  CloudCog,
   Code2,
   Globe2,
   HeartHandshake,
   Layers,
-  PackageCheck,
-  PenTool,
-  ShieldCheck,
-  Smartphone,
   Target,
   Telescope,
   UserRoundCheck,
@@ -28,24 +19,6 @@ export const aboutHero = {
     "I help startups and businesses design, build, and scale modern digital products with a global mindset and a client-first approach.",
   image: "/image/profile.webp",
   experience: { value: "5+ Years", label: "Experience" },
-};
-
-export const aboutHeroServices = [
-  "Web Development",
-  "Mobile Apps",
-  "AI & Automation",
-  "UI/UX Design",
-  "SaaS Products",
-  "Cloud & DevOps",
-] as const;
-
-export const heroServiceIcons: Record<(typeof aboutHeroServices)[number], LucideIcon> = {
-  "Web Development": Code2,
-  "Mobile Apps": Smartphone,
-  "AI & Automation": Bot,
-  "UI/UX Design": PenTool,
-  "SaaS Products": Boxes,
-  "Cloud & DevOps": CloudCog,
 };
 
 export const purposePillars = [
@@ -102,52 +75,6 @@ export const timeline = [
     Icon: Globe2,
   },
 ];
-
-export const aboutTestimonialsCopy = {
-  eyebrow: "Client Feedback",
-  title: "What Clients Say",
-  description:
-    "Direct feedback from the founders and teams behind these products.",
-};
-
-export const aboutHowIWorkCopy = {
-  eyebrow: "How I Work",
-  title: "A Process Built Around Clarity",
-  description:
-    "No black boxes and no silent weeks. You always know what is being built, what comes next and when it lands.",
-  cta: { label: "See the Full Process", href: "/process" },
-};
-
-export const aboutHowIWorkPoints = [
-  {
-    id: "scope",
-    title: "Clear from Day One",
-    description:
-      "Scope, milestones and a fixed quote agreed before any build starts.",
-    Icon: ClipboardCheck,
-  },
-  {
-    id: "momentum",
-    title: "Weekly Momentum",
-    description:
-      "A working demo or written progress update every week, not only at the end.",
-    Icon: CalendarCheck2,
-  },
-  {
-    id: "quality",
-    title: "Tested Before Delivery",
-    description:
-      "Responsive checks, QA and browser testing completed before anything goes live.",
-    Icon: ShieldCheck,
-  },
-  {
-    id: "handover",
-    title: "Clean Handover",
-    description:
-      "Documented code, design files and a walkthrough, with support after launch.",
-    Icon: PackageCheck,
-  },
-] as const;
 
 export const aboutBeyondCopy = {
   eyebrow: "Beyond the Code",

@@ -55,11 +55,13 @@ export type TestimonialInput = {
   is_published: boolean;
 };
 
+type CaseStudyMetric = { value: string; label: string };
 export type AdminCaseStudy = {
   id: number; slug: string; title: string; excerpt: string; cover_image: string;
   cover_image_alt: string; body: string; project_type: string; status: "draft" | "published";
   is_published: boolean; sort_order: number; client_company: string; client_name: string;
   client_role: string; client_website: string; challenge: string; solution: string; results: string;
+  duration: string; results_metrics: CaseStudyMetric[];
 };
 export type CaseStudyInput = Omit<AdminCaseStudy, "id">;
 export type AdminBlogPost = {

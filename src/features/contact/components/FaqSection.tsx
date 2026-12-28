@@ -1,6 +1,22 @@
-import HomeFaqSection from "../../home/components/faq/HomeFaqSection";
+import FaqSectionBase from "../../home/components/faq/FaqSectionBase";
+import {
+  contactFaqCopy,
+  contactSectionFaqs,
+} from "../data/contact-page.data";
 
-/** Reuse the home FAQ content, CMS feed, accordion, and responsive design. */
+/** Contact FAQ — contact-specific questions and copy (not the home feed). */
 export default function FaqSection() {
-  return <HomeFaqSection />;
+  return (
+    <FaqSectionBase
+      id="faq"
+      titleId="contact-faq-title"
+      eyebrow={contactFaqCopy.eyebrow}
+      title={contactFaqCopy.title}
+      description={contactFaqCopy.description}
+      items={contactSectionFaqs}
+      promoDescription={contactFaqCopy.promoDescription}
+      ctaLabel={contactFaqCopy.ctaLabel}
+      ctaHref={contactFaqCopy.ctaHref}
+    />
+  );
 }

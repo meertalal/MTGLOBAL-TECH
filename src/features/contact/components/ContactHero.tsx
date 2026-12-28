@@ -1,6 +1,10 @@
 import LetsTalkSection from "../../home/components/lets-talk/LetsTalkSection";
 
-/** Reuse the complete home contact section so both pages share identical content and layout. */
+/** Contact hero — identical to the home Let's Talk section. */
 export default function ContactHero() {
-  return <LetsTalkSection hero />;
+  return (
+    <div className="pt-4 sm:pt-6 lg:pt-8">
+      <LetsTalkSection cinematicHeader />
+    </div>
+  );
 }

@@ -8,7 +8,11 @@ const aliases: Record<string, string> = {
 };
 
 function countryKey(name: string): string {
-  const normalized = name.trim().toLowerCase();
+  const normalized = name
+    .trim()
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)\s*/g, "")
+    .trim();
   return aliases[normalized] ?? normalized;
 }
 

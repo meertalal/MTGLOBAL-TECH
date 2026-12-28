@@ -1,0 +1,632 @@
+/*
+ * Contact page dark theme — single source of truth for this route.
+ *
+ * Scope: `.contact-page` wraps the page sections; `.contact-route` (body
+ * class set by ContactPage) additionally covers the shared Navbar, Footer,
+ * portaled dropdowns and the cookie banner, so no other page changes.
+ *
+ * Palette (matches the first "Let's Talk" section):
+ *   --contact-bg        #141414  every section + footer background
+ *   --contact-surface   #222222  cards, inputs, accordion items
+ *   --contact-border    rgba(255,255,255,0.1)
+ *   --contact-text      #FFFFFF  headings and main text
+ *   --contact-muted     #EEEEEE  paragraphs, placeholders (lower opacity)
+ *   --contact-accent    #FFC50A  icons, labels, lines, buttons, hover/focus
+ */
+
+.contact-page,
+.contact-route {
+  --contact-bg: #141414;
+  --contact-surface: #222222;
+  --contact-border: rgba(255, 255, 255, 0.1);
+  --contact-text: #ffffff;
+  --contact-muted: #eeeeee;
+  --contact-accent: #ffc50a;
+}
+
+/* Page + overscroll background: no white anywhere on this route. */
+body.contact-route {
+  background: var(--contact-bg);
+}
+
+/* ---------- Section surfaces ---------- */
+/* Distinct color blocks so each section reads as its own panel (home-page rhythm). */
+.contact-page #contact {
+  background: #141414 !important;
+  color: var(--contact-text);
+}
+
+.contact-page #faq {
+  background: #0d0d0d !important;
+  color: var(--contact-text);
+}
+
+.contact-page #offices {
+  background: #1e1e1e !important;
+  color: var(--contact-text);
+}
+
+/* Preserve the legacy heading treatment while section headers use the gold echo. */
+.contact-page .outline-title:not(.section-header-title)::before {
+  opacity: 0 !important;
+}
+
+/* ---------- Headings (Oswald 700, uppercase) ---------- */
+.contact-page header h2 {
+  color: var(--contact-text) !important;
+  font-family: var(--font-oswald) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+.contact-page #contact h3,
+.contact-page #contact h4,
+.contact-page #faq h3,
+.contact-page #faq h4,
+.contact-page #offices h3,
+.contact-page #offices h4 {
+  color: var(--contact-text) !important;
+}
+
+.contact-page #offices h3,
+.contact-page #offices h4 {
+  font-family: var(--font-oswald) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+/* Eyebrow row removed on this route (all section headers). */
+.contact-page header:not(.section-header) > div:first-child {
+  display: none;
+}
+
+/* Section descriptions + step/FAQ body text (Edu VIC WA NT Hand). */
+.contact-page header:not(.section-header) p:not(.fw-eyebrow):not(.fw-description) {
+  color: color-mix(in srgb, var(--contact-muted) 78%, transparent) !important;
+  font-family: var(--font-inter) !important;
+}
+
+.contact-page .hero-description,
+.contact-page #faq .faq-accordion-item p,
+.contact-page #faq .faq-cta-pill {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  text-transform: lowercase !important;
+  word-spacing: 0.18em;
+}
+
+/* Header descriptions: same spacing as the step texts (no subtitle tracking). */
+.contact-page header p.hero-description {
+  letter-spacing: normal !important;
+}
+
+/* Offices description matches the logo tagline: Edu hand font, normal case,
+   letter + word spacing, soft muted tone. */
+.contact-page #offices header p.hero-description {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  text-transform: none !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.14em;
+  color: color-mix(in srgb, var(--contact-muted) 70%, transparent) !important;
+}
+
+.contact-page #offices header p.hero-description::first-letter {
+  font-size: inherit;
+  text-transform: none;
+}
+
+.contact-page .hero-description::first-letter,
+.contact-page #faq .faq-accordion-item p::first-letter,
+.contact-page #faq .faq-cta-pill::first-letter {
+  font-size: 1.45em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero: extra clearance below the fixed navbar ---------- */
+.contact-page #contact {
+  padding-top: 180px !important;
+}
+
+@media (min-width: 640px) {
+  .contact-page #contact {
+    padding-top: 196px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page #contact {
+    padding-top: 176px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .contact-page #contact {
+    padding-top: 192px !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .contact-page #contact {
+    padding-top: 216px !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  .contact-page #contact {
+    padding-top: 224px !important;
+  }
+}
+
+/* Extra breathing room below each section so blocks feel separate. */
+.contact-page #contact {
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .contact-page #contact {
+    padding-bottom: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page #contact {
+    padding-bottom: 5rem;
+  }
+}
+
+/* ---------- Hero + form (dark section, reference theme) ---------- */
+.contact-page #contact form {
+  background: var(--contact-surface) !important;
+  border: 1px solid var(--contact-border) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.contact-page #contact .contact-form-label {
+  color: var(--contact-text) !important;
+  font-family: var(--font-oswald) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em;
+}
+
+.contact-page #contact .contact-form-label span {
+  color: var(--contact-accent) !important;
+}
+
+.contact-page #contact input,
+.contact-page #contact textarea,
+.contact-page #contact .contact-country-trigger,
+.contact-page #contact button[aria-haspopup="listbox"] {
+  background: var(--contact-bg) !important;
+  color: var(--contact-text) !important;
+  border: 1px solid color-mix(in srgb, var(--contact-text) 16%, transparent) !important;
+  border-radius: 9999px !important;
+}
+
+.contact-page #contact textarea {
+  border-radius: 1rem !important;
+}
+
+.contact-page #contact input::placeholder,
+.contact-page #contact textarea::placeholder,
+.contact-page #contact .contact-form-placeholder {
+  color: color-mix(in srgb, var(--contact-muted) 40%, transparent) !important;
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  word-spacing: 0.1em;
+}
+
+.contact-page #contact input:focus,
+.contact-page #contact textarea:focus,
+.contact-page #contact .contact-country-trigger:focus-visible,
+.contact-page #contact button[aria-haspopup="listbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--contact-accent) 40%, transparent) !important;
+  border-color: var(--contact-accent) !important;
+}
+
+.contact-page #contact button[aria-haspopup="listbox"] svg,
+.contact-page #contact .contact-country-trigger svg {
+  color: var(--contact-accent) !important;
+}
+
+/* Submit: mirrors the navbar "Let's Talk" pill — yellow fill, dark text,
+   Oswald uppercase, white hairline border -> yellow on hover, dark hover. */
+.contact-page #contact .contact-form-action {
+  min-height: 3rem !important;
+  border-radius: 9999px !important;
+  background: var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--contact-text) 14%, transparent) !important;
+  font-family: var(--font-oswald) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+
+.contact-page #contact .contact-form-action:not(:disabled):hover {
+  background: var(--contact-bg) !important;
+  color: var(--contact-text) !important;
+  border-color: var(--contact-accent) !important;
+}
+
+/* Arrow sits in a dark circle, like the navbar CTA arrow. */
+.contact-page #contact .contact-form-action svg {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 6px;
+  border-radius: 9999px;
+  background: var(--contact-bg);
+  color: var(--contact-text);
+}
+
+.contact-page #contact .contact-form-action:disabled {
+  opacity: 0.6 !important;
+}
+
+/* Form status feedback inside the dark card. */
+.contact-page #contact form p[role="status"] {
+  border: 1px solid color-mix(in srgb, var(--contact-accent) 45%, transparent);
+  border-radius: 0.75rem;
+}
+
+.contact-page #contact form p[role="status"].bg-emerald-50,
+.contact-page #contact form p[role="status"].bg-emerald-100 {
+  background: color-mix(in srgb, var(--contact-accent) 18%, transparent) !important;
+  color: var(--contact-text) !important;
+}
+
+.contact-page #contact form p[role="status"].bg-rose-50,
+.contact-page #contact form p[role="status"].bg-rose-100 {
+  background: var(--contact-surface) !important;
+  color: var(--contact-text) !important;
+}
+
+/* Nudge the steps list + contact rows up slightly (visual only). */
+.contact-page #contact ul.grid,
+.contact-page #contact ul[aria-label="Contact details"] {
+  transform: translateY(-24px);
+}
+
+/* Left column: step tiles and contact rows (accent fills, dark icons). */
+.contact-page #contact li span.inline-flex {
+  background: var(--contact-accent) !important;
+  border: 1px solid var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+}
+
+.contact-page #contact li h3 {
+  font-family: var(--font-oswald) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-page #contact .contact-info-value {
+  font-family: var(--font-oswald) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.contact-page #contact li p,
+.contact-page #contact .contact-info-value {
+  color: var(--contact-text) !important;
+}
+
+.contact-page #contact .hero-description {
+  color: color-mix(in srgb, var(--contact-muted) 75%, transparent) !important;
+}
+
+/* Hero description: Edu hand font — overrides the generic header Inter rule. */
+.contact-page #contact header p.font-hand {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em;
+}
+
+.contact-page #contact header p.font-hand::first-letter {
+  font-size: 1.45em;
+  text-transform: uppercase;
+}
+
+.contact-page #contact a {
+  color: var(--contact-accent) !important;
+}
+
+.contact-page #contact a:focus-visible,
+.contact-page #faq a:focus-visible,
+.contact-page #offices a:focus-visible {
+  outline: 2px solid var(--contact-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* ---------- Dropdown menus (also covers body-level portals) ---------- */
+.contact-route .contact-select-menu,
+.contact-page .contact-select-menu {
+  background: var(--contact-surface) !important;
+  border: 1px solid color-mix(in srgb, var(--contact-text) 14%, transparent) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important;
+}
+
+.contact-route .contact-select-menu input,
+.contact-page .contact-select-menu input {
+  background: var(--contact-bg) !important;
+  color: var(--contact-text) !important;
+  border: 1px solid color-mix(in srgb, var(--contact-text) 16%, transparent) !important;
+}
+
+.contact-route .contact-select-menu input::placeholder,
+.contact-page .contact-select-menu input::placeholder {
+  color: color-mix(in srgb, var(--contact-muted) 55%, transparent) !important;
+}
+
+.contact-route .contact-select-menu svg,
+.contact-page .contact-select-menu svg {
+  color: var(--contact-accent) !important;
+}
+
+.contact-route .contact-select-menu [role="option"],
+.contact-page .contact-select-menu [role="option"] {
+  background: transparent !important;
+  color: var(--contact-text) !important;
+}
+
+.contact-route .contact-select-menu [role="option"]:hover,
+.contact-route .contact-select-menu [role="option"][aria-selected="true"],
+.contact-page .contact-select-menu [role="option"]:hover,
+.contact-page .contact-select-menu [role="option"][aria-selected="true"] {
+  background: var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+}
+
+/* Dropdown fields + menus use the handwriting font too. */
+.contact-page #contact .contact-country-trigger,
+.contact-page #contact button[aria-haspopup="listbox"],
+.contact-route .contact-select-menu,
+.contact-route .contact-select-menu input,
+.contact-route .contact-select-menu [role="option"],
+.contact-page .contact-select-menu,
+.contact-page .contact-select-menu input,
+.contact-page .contact-select-menu [role="option"] {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.1em;
+}
+
+/* ---------- Offices / Global Coverage ---------- */
+/* Keep the home-page gold echo behind the section title. */
+.contact-page #offices .outline-title::before {
+  opacity: 1 !important;
+}
+
+/* SectionHeading needs breathing room below the hero (>= 80px top). */
+.contact-page #offices {
+  padding-top: 5rem;
+}
+
+@media (min-width: 640px) {
+  .contact-page #offices {
+    padding-top: 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page #offices {
+    padding-top: 6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .contact-page #offices {
+    padding-top: 6.5rem;
+  }
+}
+
+.contact-page #offices {
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 640px) {
+  .contact-page #offices {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page #offices {
+    padding-bottom: 6rem;
+  }
+}
+
+/* FAQ gets the same top gap as offices for an even rhythm. */
+.contact-page #faq {
+  padding-top: 5rem;
+}
+
+@media (min-width: 640px) {
+  .contact-page #faq {
+    padding-top: 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page #faq {
+    padding-top: 6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .contact-page #faq {
+    padding-top: 6.5rem;
+  }
+}
+
+.contact-page #faq {
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-page #faq {
+    padding-bottom: 6rem;
+  }
+}
+
+.contact-page #offices .contact-divider {
+  border-color: var(--contact-border) !important;
+}
+
+/* Offices body text (descriptions, chips, stat values, countries, action
+   titles) uses the handwriting font; Oswald/Grenze labels stay as-is. */
+.contact-page #offices :where(p, span, a) {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.1em;
+}
+
+.contact-page #offices :where(h1, h2, h3, h4, .font-grenze, .font-oswald) {
+  font-family: inherit;
+}
+
+/* Stat values, chips and action titles render lighter (not bold). */
+.contact-page #offices a .truncate,
+.contact-page #offices span[class*="mt-0.5"],
+.contact-page #offices span.rounded-full.px-3,
+.contact-page #offices .backdrop-blur-sm span.font-inter {
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+/* Region card titles (North America, Western Europe, ...) tracking. */
+.contact-page #offices article h3 {
+  letter-spacing: 0.05em;
+}
+
+.contact-page #offices h3,
+.contact-page #offices h4 {
+  font-family: var(--font-oswald) !important;
+}
+
+/* "Remote-first studio" chip: Metal Mania is single-weight, keep it light. */
+.contact-page #offices .font-grenze:has(> svg),
+.contact-page #offices span.font-grenze.uppercase {
+  font-weight: 400 !important;
+}
+
+.contact-page #offices .font-grenze {
+  font-family: "Metal Mania", system-ui, sans-serif !important;
+  letter-spacing: 0.28em !important;
+  font-size: 13px !important;
+  opacity: 0.6;
+  color: var(--contact-accent) !important;
+}
+
+@media (min-width: 640px) {
+  .contact-page #offices .font-grenze {
+    font-size: 15px !important;
+  }
+}
+
+/* ---------- FAQ (surface cards) ---------- */
+.contact-page #faq .faq-accordion-item {
+  background: var(--contact-surface) !important;
+  border: 1px solid var(--contact-border) !important;
+  border-radius: 1rem !important;
+}
+
+.contact-page #faq .faq-accordion-item > button > span:first-child {
+  color: var(--contact-accent) !important;
+  font-family: var(--font-grenze) !important;
+  font-weight: 700 !important;
+}
+
+.contact-page #faq .faq-accordion-item > button > span:nth-child(2) {
+  color: var(--contact-text) !important;
+  font-family: var(--font-oswald) !important;
+  font-weight: 500 !important;
+}
+
+.contact-page #faq .faq-toggle-icon {
+  background: var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+  border-color: var(--contact-accent) !important;
+}
+
+.contact-page #faq .faq-accordion-item p {
+  color: color-mix(in srgb, var(--contact-muted) 75%, transparent) !important;
+}
+
+/* Open accordion panels are never height-clipped. */
+.contact-page #faq .faq-accordion-item > div[class*="grid-rows-[1fr]"] > div {
+  overflow: visible;
+}
+
+.contact-page #faq .faq-cta-pill {
+  background: var(--contact-surface) !important;
+  border: 1px solid var(--contact-border) !important;
+  color: color-mix(in srgb, var(--contact-muted) 80%, transparent) !important;
+}
+
+.contact-page #faq .faq-cta-pill a {
+  color: var(--contact-accent) !important;
+}
+
+.contact-page #faq .faq-cta-pill a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--contact-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Footer theme lives in src/components/layout/footer-theme.css (global). */
+
+/* ---------- Cookie consent banner (contact route only) ---------- */
+.contact-route [role="dialog"][aria-label="Cookie preferences"] {
+  background: var(--contact-surface) !important;
+  border-color: var(--contact-border) !important;
+  color: var(--contact-text);
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] span.bg-\[\#EAF2FF\] {
+  background: var(--contact-bg) !important;
+  color: var(--contact-accent) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] p.font-montserrat {
+  color: var(--contact-text) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] p.font-inter {
+  color: color-mix(in srgb, var(--contact-muted) 75%, transparent) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] a {
+  color: var(--contact-accent) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] button {
+  border-color: color-mix(in srgb, var(--contact-text) 20%, transparent) !important;
+  background: transparent !important;
+  color: var(--contact-text) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] button.bg-\[\#092f58\] {
+  background: var(--contact-accent) !important;
+  border-color: var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+}
+
+.contact-route [role="dialog"][aria-label="Cookie preferences"] button:hover {
+  border-color: var(--contact-accent) !important;
+  color: var(--contact-accent) !important;
+}
+
+/* Let's Talk eyebrow — footer eyebrow tracking, bold weight. */
+.homepage-motion #contact .fw-eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
