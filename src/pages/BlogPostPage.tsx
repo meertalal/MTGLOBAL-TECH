@@ -270,10 +270,7 @@ export default function BlogPostPage() {
         </div>
       </section>
 
-      <CtaBanner
-        showCountryPanel={false}
-        backgroundImage="/image/background-image/around-the-world-landmarks-by-the-water.webp"
-      />
+      <CtaBanner />
     </>
   );
 }

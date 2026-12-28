@@ -58,8 +58,7 @@ export default function ThankYouPage() {
             Thank You — Your Message Is On Its Way
           </h1>
           <p className="mx-auto mt-5 max-w-xl font-inter text-sm leading-relaxed text-slate-600 sm:text-base">
-            Thanks for sharing your project details. I will review everything
-            and get back to you within one business day with next steps.
+            Got it, thanks. We'll get back to you soon.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

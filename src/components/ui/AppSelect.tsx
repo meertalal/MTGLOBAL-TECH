@@ -15,6 +15,9 @@ type AppSelectProps = {
   className?: string;
   triggerClassName?: string;
   menuClassName?: string;
+  optionClassName?: string;
+  indicatorClassName?: string;
+  menuTheme?: "light" | "dark";
   indicatorStyle?: "chevron" | "arrow";
   disabled?: boolean;
   name?: string;
@@ -34,6 +37,9 @@ export function AppSelect({
   className = "",
   triggerClassName = defaultTriggerClass,
   menuClassName = "",
+  optionClassName,
+  indicatorClassName,
+  menuTheme = "light",
   indicatorStyle = "chevron",
   disabled = false,
   name,
@@ -49,19 +55,20 @@ export function AppSelect({
   const [menuStyle, setMenuStyle] = useState<{ top: number; left: number; width: number; maxHeight: number; dropUp: boolean } | null>(null);
   const selected = options.find((option) => option.value === value);
   const selectedLabel = selected?.label ?? options[0]?.label ?? "Select";
+  const indicatorTone = indicatorClassName ?? "text-[#2878D8]";
   const indicator =
     indicatorStyle === "arrow" ? (
       <ArrowDown
         size={16}
         strokeWidth={1.7}
         aria-hidden="true"
-        className={`shrink-0 text-[#2878D8] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        className={`shrink-0 ${indicatorTone} transition-transform duration-200 ${open ? "rotate-180" : ""}`}
       />
     ) : (
       <ChevronDown
         size={16}
         aria-hidden="true"
-        className={`shrink-0 text-[#2878D8] transition ${open ? "rotate-180" : ""}`}
+        className={`shrink-0 ${indicatorTone} transition ${open ? "rotate-180" : ""}`}
       />
     );
 
@@ -167,7 +174,11 @@ export function AppSelect({
             maxHeight: menuStyle.maxHeight,
             zIndex: 90,
           }}
-          className={`overflow-y-auto overscroll-contain rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_18px_48px_rgba(16,43,80,0.16)] ${menuClassName}`}
+          className={`overflow-y-auto overscroll-contain rounded-xl p-1.5 ${
+            menuTheme === "dark"
+              ? "border border-white/10 bg-[#141414] shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
+              : "border border-[#E1EAF6] bg-white shadow-[0_18px_48px_rgba(16,43,80,0.16)]"
+          } ${menuClassName}`}
         >
           {options.map((option, index) => {
             const active = option.value === value;
@@ -182,14 +193,18 @@ export function AppSelect({
                   aria-selected={active}
                   tabIndex={-1}
                   onClick={() => choose(option.value)}
-                  className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 text-left font-inter text-sm transition ${
-                    active
-                      ? "bg-[#EAF2FF] font-semibold text-[#102B50]"
-                      : "text-[#344968] hover:bg-[#F7FAFF] hover:text-[#102B50]"
+                  className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 text-left ${optionClassName ?? "font-inter"} text-sm transition ${
+                    menuTheme === "dark"
+                      ? active
+                        ? "bg-white/10 font-normal text-white"
+                        : "text-white/70 hover:bg-white/[0.06] hover:text-white"
+                      : active
+                        ? "bg-[#EAF2FF] font-semibold text-[#102B50]"
+                        : "text-[#344968] hover:bg-[#F7FAFF] hover:text-[#102B50]"
                   }`}
                 >
                   <span className="truncate">{option.label}</span>
-                  {active && <Check size={15} className="shrink-0 text-[#2878D8]" aria-hidden="true" />}
+                  {active && <Check size={15} className={`shrink-0 ${menuTheme === "dark" ? "text-[#ffc50a]" : "text-[#2878D8]"}`} aria-hidden="true" />}
                 </button>
               </li>
             );
@@ -224,7 +239,7 @@ export function AppSelect({
         className={triggerClassName}
       >
         <span
-          className={`truncate ${value ? "" : "contact-form-placeholder font-medium text-[#94A3B8]"}`}
+          className={`truncate ${value ? "" : "contact-form-placeholder font-normal text-[#94A3B8]"}`}
         >
           {selectedLabel}
         </span>

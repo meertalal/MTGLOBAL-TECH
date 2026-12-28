@@ -1,0 +1,525 @@
+/*
+ * Global cinematic theme — remaps the legacy light palette to the
+ * homepage dark/gold cinematic system for every public page.
+ * Scoped to .main-layout (admin lives outside this tree).
+ * NOTE: Tailwind arbitrary-value class names are case-sensitive; the
+ * selectors below match the exact casing used in the codebase.
+ */
+
+/* ---------- Section chrome: kill light gradients, flat dark bands ---------- */
+.main-layout main section {
+  background-image: none !important;
+}
+
+/* ---------- Headings: Oswald cinematic caps ---------- */
+.main-layout main
+  :is(h1, h2, h3, h4):not(.font-hand):not([class*="font-hand"]):not(.font-kalam):not([class*="font-kalam"]):not(.font-caveat):not([class*="font-caveat"]):not(.font-metal):not([class*="font-metal"]):not(.normal-case):not([class*="normal-case"]) {
+  font-family: "Oswald", sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Text color remap ---------- */
+/* Dark navy headings -> warm white */
+.main-layout main
+  :is(
+    .text-\[\#092f58\], .text-\[\#092F58\], .text-\[\#0b2545\], .text-\[\#0b2c55\],
+    .text-\[\#0b3a6b\], .text-\[\#0f2c56\], .text-\[\#0f3d6e\], .text-\[\#10234b\],
+    .text-\[\#10234B\], .text-\[\#102b4e\], .text-\[\#102B4E\], .text-\[\#102b50\],
+    .text-\[\#102B50\], .text-\[\#17375e\], .text-\[\#17375E\], .text-\[\#183553\],
+    .text-\[\#244563\], .text-\[\#030a10\], .text-\[\#0f2c56\], .text-\[\#0F2C56\]
+  ) {
+  color: #f5f2ea !important;
+}
+
+/* Blues -> cinematic gold */
+.main-layout main
+  :is(
+    .text-\[\#0b5bc4\], .text-\[\#1456c0\], .text-\[\#1670f5\], .text-\[\#1e63d0\],
+    .text-\[\#2878d8\], .text-\[\#2878D8\], .text-\[\#2b7cff\], .text-\[\#315bff\],
+    .text-\[\#3b6ea8\], .text-\[\#4a83e6\], .text-\[\#5882e8\], .text-\[\#7db8ff\],
+    .text-\[\#8fb8ff\], .text-\[\#93c5fd\], .text-\[\#9bc8ff\], .text-\[\#a9c6ec\],
+    .text-\[\#a9d0ff\], .text-\[\#bfd6f5\], .text-\[\#c9deff\], .text-\[\#dce9ff\],
+    .text-blue-600, .text-blue-700
+  ) {
+  color: #ffc50a !important;
+}
+
+/* Muted slate/navy body text -> soft white/gray */
+.main-layout main
+  :is(
+    .text-\[\#344968\], .text-\[\#42546d\], .text-\[\#4a5b73\], .text-\[\#526580\],
+    .text-\[\#526987\], .text-\[\#52698b\], .text-\[\#5b7291\], .text-\[\#64748b\],
+    .text-\[\#64748B\], .text-\[\#71819a\], .text-\[\#7890ac\], .text-\[\#8298b5\],
+    .text-\[\#91a0b5\], .text-\[\#94a3b8\], .text-\[\#a3a3a3\], .text-\[\#8a8a8a\],
+    .text-\[\#c6d6ea\], .text-\[\#c9d8ea\], .text-\[\#e8e8e8\], .text-\[\#525252\],
+    .text-slate-400, .text-slate-500, .text-slate-600
+  ) {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Keep dark text dark (on gold surfaces) */
+.main-layout main :is(.text-\[\#141414\], .text-\[\#0d0d0d\], .text-\[\#1a1a1a\]) {
+  color: #141414 !important;
+}
+
+/* ---------- Background remap ---------- */
+/* Near-white section backgrounds -> cinematic dark */
+.main-layout main
+  :is(
+    .bg-\[\#F7FAFF\], .bg-\[\#F6FAFF\], .bg-\[\#F5F9FF\], .bg-\[\#F1F6FD\],
+    .bg-\[\#F3F8FF\], .bg-\[\#F7FAFE\], .bg-\[\#FAFCFF\], .bg-\[\#EFF6FF\],
+    .bg-\[\#F0F6FF\], .bg-\[\#F8FBFF\], .bg-\[\#FBFDFF\], .bg-\[\#F9FBFE\],
+    .bg-\[\#f7faff\], .bg-\[\#f6faff\], .bg-\[\#f5f9ff\], .bg-\[\#f1f6fd\],
+    .bg-\[\#f3f8ff\], .bg-\[\#f7fafe\], .bg-\[\#f8fafd\], .bg-\[\#f9fbff\],
+    .bg-\[\#fbfdff\], .bg-\[\#f2f7ff\], .bg-\[\#f3f7fc\], .bg-\[\#f4f8ff\],
+    .bg-\[\#eef5ff\], .bg-\[\#e0edff\], .bg-\[\#e8f0fa\], .bg-\[\#F4F8FF\],
+    .bg-slate-50, .bg-gray-50, .bg-blue-50
+  ) {
+  background-color: #141414 !important;
+}
+
+/* White surfaces -> dark cards */
+.main-layout main .bg-white {
+  background-color: #0d0d0d !important;
+}
+
+/* Translucent white surfaces -> dark glass */
+.main-layout main :is(.bg-white\/90, .bg-white\/95, .bg-white\/85, .bg-white\/80, .bg-white\/75, .bg-white\/70, .bg-white\/60) {
+  background-color: rgba(13, 13, 13, 0.9) !important;
+}
+
+/* Light blue chips/icon tiles -> soft gold tint */
+.main-layout main
+  :is(
+    .bg-\[\#EAF2FF\], .bg-\[\#E3EDFB\], .bg-\[\#DCE9FF\], .bg-\[\#DCEBFF\],
+    .bg-\[\#EDF3FB\], .bg-\[\#E6EEF9\], .bg-\[\#E8F0FE\], .bg-\[\#EAF3FF\],
+    .bg-\[\#E9F1FE\], .bg-\[\#eaf2ff\], .bg-\[\#e3edfb\], .bg-\[\#dce9ff\],
+    .bg-\[\#dcebff\], .bg-\[\#edf3fb\], .bg-\[\#e6eef9\], .bg-\[\#e6effb\],
+    .bg-\[\#e7eef8\], .bg-\[\#e7f0fc\], .bg-\[\#e0edff\], .bg-\[\#d9e7fb\],
+    .bg-\[\#c9dcf7\], .bg-\[\#c9deff\], .bg-\[\#b8cfec\], .bg-\[\#b8d3f6\],
+    .bg-\[\#93c5fd\], .bg-blue-100
+  ) {
+  background-color: rgba(255, 197, 10, 0.1) !important;
+}
+
+/* Translucent blue decorative blobs -> gold glow */
+.main-layout main [class*="bg-blue-100/"] {
+  background-color: rgba(255, 197, 10, 0.12) !important;
+}
+
+/* Neutral light surfaces -> faint white */
+.main-layout main :is(.bg-\[\#d7e3f2\], .bg-\[\#D7E3F2\], .bg-\[\#D9E7FB\], .bg-\[\#e8d18a\]) {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Green status text -> brighter for dark bg */
+.main-layout main :is(.text-\[\#138a5b\], .text-\[\#138A5B\], .text-\[\#15803d\], .text-\[\#15803D\]) {
+  color: #34d399 !important;
+}
+.main-layout main :is(.text-\[\#c2410c\], .text-\[\#C2410C\]) {
+  color: #fb923c !important;
+}
+.main-layout main .text-\[\#334155\] {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Dark decorative borders -> visible on dark */
+.main-layout main :is(.border-\[\#243342\], .border-\[\#e8e8e8\]),
+.main-layout main [class*="border-[#243342]/"] {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Tinted semantic borders -> matching dark tints */
+.main-layout main :is(.border-\[\#f3d9d3\], .border-\[\#F3D9D3\], .border-\[\#f3e5e1\], .border-\[\#F3E5E1\]) {
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+.main-layout main :is(.border-\[\#dcefe4\], .border-\[\#DCEFE4\], .border-\[\#cfe3d8\], .border-\[\#CFE3D8\], .border-\[\#bfe3cf\], .border-\[\#BFE3CF\]) {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Tinted alert surfaces -> dark tinted */
+.main-layout main .bg-\[\#ecf8f1\],
+.main-layout main .bg-\[\#f0faf3\] {
+  background-color: rgba(34, 197, 94, 0.1) !important;
+}
+.main-layout main .bg-\[\#fdf0ed\] {
+  background-color: rgba(217, 119, 87, 0.1) !important;
+}
+
+/* Primary dark-blue/bright-blue buttons & badges -> cinematic gold */
+.main-layout main
+  :is(
+    .bg-\[\#102B50\], .bg-\[\#102b50\], .bg-\[\#10234B\], .bg-\[\#10234b\],
+    .bg-\[\#092F58\], .bg-\[\#092f58\], .bg-\[\#17375E\], .bg-\[\#17375e\],
+    .bg-\[\#0B3A6B\], .bg-\[\#0b3a6b\], .bg-\[\#0B2C55\], .bg-\[\#0b2c55\],
+    .bg-\[\#0F3D6E\], .bg-\[\#0f3d6e\], .bg-\[\#2878D8\], .bg-\[\#2878d8\],
+    .bg-\[\#1670F5\], .bg-\[\#1670f5\], .bg-\[\#5882E8\], .bg-\[\#5882e8\],
+    .bg-\[\#2B7CFF\], .bg-\[\#2b7cff\], .bg-\[\#315BFF\], .bg-\[\#315bff\],
+    .bg-blue-600, .bg-blue-700
+  ) {
+  background-color: #ffc50a !important;
+  border-color: #ffc50a !important;
+  color: #141414 !important;
+}
+
+/* Very dark navy surfaces -> deep charcoal (not gold — they're backgrounds) */
+.main-layout main
+  :is(.bg-\[\#06172d\], .bg-\[\#06172D\], .bg-\[\#0B2545\], .bg-\[\#0b2545\]) {
+  background-color: #0d0d0d !important;
+}
+
+/* ---------- Border remap ---------- */
+.main-layout main
+  :is(
+    .border-\[\#E1EAF6\], .border-\[\#E6EEF9\], .border-\[\#EDF3FB\],
+    .border-\[\#D6E4F7\], .border-\[\#DCE9FF\], .border-\[\#D7E3F2\],
+    .border-\[\#B8D3F6\], .border-\[\#D9E7FB\], .border-\[\#E3EDFB\],
+    .border-\[\#EAF2FF\], .border-\[\#e1eaf6\], .border-\[\#e6eef9\],
+    .border-\[\#edf3fb\], .border-\[\#d6e4f7\], .border-\[\#dce9ff\],
+    .border-\[\#d7e3f2\], .border-\[\#b8d3f6\], .border-\[\#d9e7fb\],
+    .border-\[\#e3edfb\], .border-\[\#eaf2ff\], .border-\[\#b8d2f4\],
+    .border-\[\#b8d5fa\], .border-\[\#bfd6f5\], .border-\[\#bfd7f4\],
+    .border-\[\#b9cbe0\], .border-\[\#c9dcf7\], .border-\[\#c9deff\],
+    .border-\[\#d1e2ff\], .border-\[\#d2e2f8\], .border-\[\#dce7f5\],
+    .border-\[\#dce8f8\], .border-\[\#dce9fb\], .border-\[\#dee8f5\],
+    .border-\[\#dfeaf9\], .border-\[\#e2edfa\], .border-\[\#e6effb\],
+    .border-\[\#e7eef8\], .border-\[\#e7f0fc\], .border-\[\#e8f0fa\],
+    .border-\[\#93c5fd\], .border-slate-200, .border-slate-100,
+    .border-gray-200, .border-blue-100
+  ) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Accent borders -> gold */
+.main-layout main
+  :is(
+    .border-\[\#2878D8\], .border-\[\#2878d8\], .border-\[\#1670F5\],
+    .border-\[\#1670f5\], .border-\[\#5882E8\], .border-\[\#5882e8\],
+    .border-\[\#2B7CFF\], .border-\[\#2b7cff\], .border-blue-500, .border-blue-600
+  ) {
+  border-color: #ffc50a !important;
+}
+
+/* Dark navy borders -> soft gold */
+.main-layout main
+  :is(
+    .border-\[\#102B50\], .border-\[\#102b50\], .border-\[\#092F58\],
+    .border-\[\#092f58\], .border-\[\#0B3A6B\], .border-\[\#0b3a6b\],
+    .border-\[\#0B2C55\], .border-\[\#0b2c55\]
+  ) {
+  border-color: rgba(255, 197, 10, 0.55) !important;
+}
+
+/* ---------- Ring remap ---------- */
+.main-layout main
+  :is(
+    .ring-\[\#D6E4F7\], .ring-\[\#D9E7FB\], .ring-\[\#E1EAF6\],
+    .ring-\[\#d6e4f7\], .ring-\[\#d9e7fb\], .ring-\[\#e2ecf9\],
+    .ring-\[\#e6eef9\], .ring-\[\#eaf2ff\], .ring-\[\#dce9ff\],
+    .ring-\[\#cbd8e8\], .ring-slate-200, .ring-blue-100
+  ) {
+  --tw-ring-color: rgba(255, 197, 10, 0.22) !important;
+}
+
+.main-layout main
+  :is(
+    .ring-\[\#2878D8\], .ring-\[\#2878d8\], .ring-\[\#1670F5\], .ring-\[\#1670f5\],
+    .ring-\[\#2B7CFF\], .ring-\[\#2b7cff\], .ring-\[\#5882E8\], .ring-\[\#5882e8\],
+    .ring-blue-500
+  ) {
+  --tw-ring-color: rgba(255, 197, 10, 0.4) !important;
+}
+
+/* ---------- Gradient stops ---------- */
+.main-layout main
+  :is(.from-\[\#eaf2ff\], .from-\[\#EAF2FF\], .from-\[\#f7faff\], .from-\[\#F7FAFF\], .from-blue-50, .from-blue-100) {
+  --tw-gradient-from: rgba(255, 197, 10, 0.16) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(255, 197, 10, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.main-layout main
+  :is(.via-\[\#d6e4f7\], .via-\[\#D6E4F7\], .via-blue-50, .via-blue-100) {
+  --tw-gradient-via: rgba(255, 197, 10, 0.1) var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+.main-layout main
+  :is(.to-\[\#dce9ff\], .to-\[\#DCE9FF\], .to-\[\#f7faff\], .to-\[\#F7FAFF\], .to-blue-50, .to-blue-100) {
+  --tw-gradient-to: rgba(255, 197, 10, 0.16) var(--tw-gradient-to-position) !important;
+}
+
+/* Dark navy gradient stops -> gold ramp */
+.main-layout main
+  :is(.from-\[\#092f58\], .from-\[\#092F58\], .from-\[\#0b3a6b\], .from-\[\#0B3A6B\], .from-\[\#06172d\], .from-\[\#06172D\], .from-\[\#0f3d6e\], .from-\[\#0F3D6E\]) {
+  --tw-gradient-from: #ffc50a var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(255, 210, 63, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.main-layout main
+  :is(.via-\[\#092f58\], .via-\[\#092F58\], .via-\[\#0b3a6b\], .via-\[\#0B3A6B\], .via-\[\#1670f5\], .via-\[\#1670F5\]) {
+  --tw-gradient-via: #ffd23f var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+
+.main-layout main
+  :is(.to-\[\#072444\], .to-\[\#0b3a6b\], .to-\[\#0B3A6B\], .to-\[\#0f3d6e\], .to-\[\#0F3D6E\], .to-\[\#1766b5\], .to-\[\#2b7cff\], .to-\[\#2B7CFF\], .to-\[\#72b3ff\]) {
+  --tw-gradient-to: #ffd23f var(--tw-gradient-to-position) !important;
+}
+
+/* ---------- Inputs / selects ---------- */
+.main-layout main :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
+  background-color: #0d0d0d !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f5f2ea !important;
+}
+
+.main-layout main :is(input, textarea, select)::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ---------- Cards ---------- */
+.main-layout main article.bg-white,
+.main-layout main div.bg-white.rounded-2xl {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---------- Shadows on light surfaces -> dark cinematic ---------- */
+.main-layout main
+  :is(
+    .shadow-\[0_8px_28px_rgba\(15\,48\,91\,0\.05\)\],
+    .shadow-\[0_16px_36px_rgba\(37\,99\,235\,0\.1\)\],
+    .shadow-\[0_8px_30px_rgba\(11\,45\,82\,0\.045\)\],
+    .shadow-\[0_8px_24px_rgba\(15\,48\,91\,0\.08\)\]
+  ) {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ---------- Focus rings -> gold ---------- */
+.main-layout main :focus-visible {
+  outline-color: #ffc50a;
+}
+
+/* ---------- Cinematic page hero helpers ---------- */
+.cph-title-echo {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(196, 154, 20, 0.45);
+  transform: translateY(0.12em);
+}
+
+@media (max-width: 767px) {
+  .cph-title-echo {
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+/* Film-frame corner ticks (global version of .homepage-motion .cine-tick) */
+.cine-tick {
+  position: absolute;
+  z-index: 6;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.cine-tick--tl {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid #ffc50a;
+  border-left: 2px solid #ffc50a;
+}
+
+.cine-tick--tr {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid #ffc50a;
+  border-right: 2px solid #ffc50a;
+}
+
+.cine-tick--bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 2px solid #ffc50a;
+  border-left: 2px solid #ffc50a;
+}
+
+.cine-tick--br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid #ffc50a;
+  border-right: 2px solid #ffc50a;
+}
+
+/* ---------- Arbitrary-value decorative classes (substring match) ---------- */
+/* Light radial glows -> soft gold glow */
+.main-layout main [class*="radial-gradient(circle,#D9E9FF"],
+.main-layout main [class*="radial-gradient(circle, #D9E9FF"],
+.main-layout main [class*="radial-gradient(circle,#DCEBFF"],
+.main-layout main [class*="radial-gradient(circle,#DCE9FF"],
+.main-layout main [class*="radial-gradient(circle,#D6E4F7"],
+.main-layout main [class*="radial-gradient(circle,#C7D9F4"],
+.main-layout main [class*="rgba(220,235,255"],
+.main-layout main [class*="rgba(217,233,255"],
+.main-layout main [class*="radial-gradient(ellipse_at_78%_48%,rgba(217,233,255"] {
+  background: radial-gradient(circle, rgba(255, 197, 10, 0.16), transparent 70%) !important;
+}
+
+/* Light-blue blur halos -> gold halo */
+.main-layout main [class*="bg-[#DCE9FF]/"],
+.main-layout main [class*="bg-[#dce9ff]/"],
+.main-layout main [class*="bg-[#DCEBFF]/"],
+.main-layout main [class*="bg-[#dcebff]/"] {
+  background-color: rgba(255, 197, 10, 0.12) !important;
+}
+
+/* Light linear-gradient chips/icon tiles -> gold tint */
+.main-layout main [class*="linear-gradient(160deg,#EFF5FF"],
+.main-layout main [class*="linear-gradient(150deg,#EAF2FF"],
+.main-layout main [class*="linear-gradient(150deg, #EAF2FF"],
+.main-layout main [class*="linear-gradient(90deg,#9FC2F0"] {
+  background: rgba(255, 197, 10, 0.12) !important;
+}
+
+/* Opacity-modified light surfaces -> gold tint */
+.main-layout main [class*="bg-[#E3EDFB]/"],
+.main-layout main [class*="bg-[#e3edfb]/"],
+.main-layout main [class*="bg-[#EAF2FF]/"],
+.main-layout main [class*="bg-[#eaf2ff]/"],
+.main-layout main [class*="bg-[#DCE9FF]/80"],
+.main-layout main [class*="bg-[#dce9ff]/80"],
+.main-layout main [class*="bg-[#DCEBFF]/80"],
+.main-layout main [class*="bg-[#dcebff]/80"],
+.main-layout main [class*="bg-[#1670F5]/"],
+.main-layout main [class*="bg-[#1670f5]/"],
+.main-layout main [class*="bg-[#2B7CFF]/"],
+.main-layout main [class*="bg-[#2b7cff]/"],
+.main-layout main [class*="bg-[#5882E8]/"],
+.main-layout main [class*="bg-[#5882e8]/"] {
+  background-color: rgba(255, 197, 10, 0.14) !important;
+}
+
+/* Dark navy image overlays -> neutral dark */
+.main-layout main [class*="bg-[#102B50]/"],
+.main-layout main [class*="bg-[#102b50]/"],
+.main-layout main [class*="bg-[#092F58]/"],
+.main-layout main [class*="bg-[#092f58]/"] {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Blue accent opacity variants -> gold */
+.main-layout main [class*="border-[#2878D8]/"],
+.main-layout main [class*="border-[#2878d8]/"],
+.main-layout main [class*="border-[#1670F5]/"],
+.main-layout main [class*="border-[#1670f5]/"] {
+  border-color: #ffc50a !important;
+}
+.main-layout main [class*="text-[#4A83E6]/"],
+.main-layout main [class*="text-[#4a83e6]/"] {
+  color: #ffc50a !important;
+}
+
+/* Faint blueprint grid lines -> subtle gold grid */
+.main-layout main [class*="linear-gradient(to_right,#E3ECF8"],
+.main-layout main [class*="linear-gradient(to_bottom,#E3ECF8"] {
+  background-image:
+    linear-gradient(to right, rgba(255, 197, 10, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 197, 10, 0.05) 1px, transparent 1px) !important;
+}
+
+/* Light circle borders (hero decorations) -> gold tint */
+.main-layout main [class*="border-[#E1EAF6]/"],
+.main-layout main [class*="border-[#EAF2FF]/"],
+.main-layout main [class*="border-[#D6E4F7]/"] {
+  border-color: rgba(255, 197, 10, 0.22) !important;
+}
+
+/* Solid white borders -> subtle white/gold */
+.main-layout main .border-white {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Remaining slate surfaces -> dark tones */
+.main-layout main .bg-slate-100 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+.main-layout main .bg-slate-200 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+.main-layout main .bg-slate-300 {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* White gradient stops -> dark ramp */
+.main-layout main .from-white {
+  --tw-gradient-from: #141414 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(20, 20, 20, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+.main-layout main .via-white {
+  --tw-gradient-via: #1b1b1d var(--tw-gradient-via-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+.main-layout main .to-white {
+  --tw-gradient-to: #141414 var(--tw-gradient-to-position) !important;
+}
+
+/* ---------- Admin + misc gaps ---------- */
+/* Opacity-modified slate borders -> white/10 */
+.main-layout main [class*="border-slate-200/"],
+.main-layout main [class*="border-slate-100/"],
+.main-layout main [class*="divide-slate-"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Stronger slate text -> brighter white */
+.main-layout main .text-slate-700 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+.main-layout main .text-slate-800 {
+  color: #f5f2ea !important;
+}
+
+/* Admin field surface */
+.main-layout main .bg-\[\#F7FAFE\],
+.main-layout main .bg-\[\#F8FAFD\] {
+  background-color: #0d0d0d !important;
+}
+
+/* Tinted status badges -> dark tinted surfaces + bright text */
+.main-layout main .bg-rose-50 { background-color: rgba(244, 63, 94, 0.12) !important; }
+.main-layout main .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.12) !important; }
+.main-layout main .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12) !important; }
+.main-layout main .bg-rose-100 { background-color: rgba(244, 63, 94, 0.16) !important; }
+.main-layout main .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16) !important; }
+.main-layout main .bg-amber-100 { background-color: rgba(245, 158, 11, 0.16) !important; }
+
+.main-layout main .text-rose-700, .main-layout main .text-rose-600 { color: #fb7185 !important; }
+.main-layout main .text-emerald-700, .main-layout main .text-emerald-600 { color: #34d399 !important; }
+.main-layout main .text-amber-700, .main-layout main .text-amber-600 { color: #fbbf24 !important; }
+.main-layout main .border-rose-100 { border-color: rgba(244, 63, 94, 0.25) !important; }
+.main-layout main .border-emerald-100 { border-color: rgba(16, 185, 129, 0.25) !important; }
+.main-layout main .border-amber-100 { border-color: rgba(245, 158, 11, 0.25) !important; }
+
+/* Blue ring opacity variants (admin fields/buttons) -> gold */
+.main-layout main [class*="ring-[#2B7CFF]/"],
+.main-layout main [class*="ring-[#2b7cff]/"],
+.main-layout main [class*="ring-[#1670F5]/"],
+.main-layout main [class*="ring-[#1670f5]/"] {
+  --tw-ring-color: rgba(255, 197, 10, 0.25) !important;
+}
+
+/* SocialFollowRow icon hover: bg-[#092f58] would remap to light cream — keep it
+   dark instead and make the icon gold so the hover reads correctly. */
+.main-layout main [class*="hover\:bg-\[\#092f58\]"]:hover {
+  background-color: #0d0d0d !important;
+  border-color: rgba(255, 197, 10, 0.55) !important;
+}
+.main-layout main [class*="hover\:bg-\[\#092f58\]"]:hover [class*="hover\:text-white"] {
+  color: #ffc50a !important;
+}

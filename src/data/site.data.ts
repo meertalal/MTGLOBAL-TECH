@@ -107,21 +107,6 @@ export const processSteps: {
   },
 ];
 
-export const techStack = [
-  { id: "react", name: "React", color: "#61DAFB" },
-  { id: "nextjs", name: "Next.js", color: "#111827" },
-  { id: "laravel", name: "Laravel", color: "#FF2D20" },
-  { id: "nodejs", name: "Node.js", color: "#339933" },
-  { id: "python", name: "Python", color: "#3776AB" },
-  { id: "aws", name: "AWS", color: "#FF9900" },
-  { id: "mysql", name: "MySQL", color: "#4479A1" },
-  { id: "mongodb", name: "MongoDB", color: "#47A248" },
-  { id: "flutter", name: "Flutter", color: "#02569B" },
-  { id: "docker", name: "Docker", color: "#2496ED" },
-  { id: "figma", name: "Figma", color: "#F24E1E" },
-  { id: "wordpress", name: "WordPress", color: "#21759B" },
-] as const;
-
 export const sharedServices = [
   {
     id: "web-development",

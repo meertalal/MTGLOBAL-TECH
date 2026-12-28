@@ -1,168 +1,132 @@
-import LinkButton from "../ui/LinkButton";
-import PageEyebrow from "./PageEyebrow";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-import { useCountryMarkets } from "../../features/countries/useCountryMarkets";
-import { innerContainerClass, innerSectionClass } from "./section.styles";
+import SectionHeader from "./SectionHeader";
+import "./cta-banner.css";
 
 type CtaBannerProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
   supportNote?: string;
-  centered?: boolean;
-  showCountryPanel?: boolean;
-  backgroundImage?: string;
+  sectionHeaderStyle?: boolean;
 };
 
-function CountryPanel({ supportNote }: { supportNote: string }) {
-  const countries = useCountryMarkets().filter((country) => country.show_in_coverage && country.flag_image.trim());
-
-  return (
-    <div className="rounded-[2rem] border border-[#D6E4F7] bg-white/80 p-5 shadow-[0_20px_50px_rgba(22,112,245,0.12)] backdrop-blur sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <p className="font-playfair text-xs font-semibold uppercase tracking-[0.14em] text-[#5882E8]">
-          Global Collaboration
-        </p>
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5]">
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.8}
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
-          </svg>
-        </span>
-      </div>
-
-      <ul className="mt-5 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3">
-        {countries.map((country) => (
-          <li
-            key={country.name}
-            className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2"
-          >
-            <img
-              src={country.flag_image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              width={24}
-              height={24}
-              className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
-            />
-            <span className="truncate font-inter text-[11px] font-semibold text-slate-700 sm:text-xs">
-              {country.name}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-5 rounded-xl bg-[#EAF2FF] px-3 py-2.5 text-center font-inter text-[11px] font-medium text-[#092f58] sm:text-xs">
-        {supportNote}
-      </p>
-    </div>
-  );
-}
-
+/**
+ * Dark cinematic "Ready to Start?" CTA banner shared by all pages.
+ */
 export default function CtaBanner({
   eyebrow = "Ready to Start?",
   title = "Let's Build Something Amazing Together",
   description = "From idea to global success: websites, apps, AI and automation built for real business impact.",
   supportNote = "Clients across multiple countries and time zones.",
-  centered = false,
-  showCountryPanel = true,
-  backgroundImage,
+  sectionHeaderStyle = false,
 }: CtaBannerProps) {
   return (
-    <section className={`${innerSectionClass} bg-[#F4F8FF]`}>
-      {backgroundImage ? (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <img
-            src={backgroundImage}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover object-right animate-slow-zoom"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 via-55% to-white/15 lg:hidden" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-white/95 via-white/40 to-transparent lg:block" />
-
-        </div>
-      ) : (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-blue-100/70 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-blue-100/80 blur-3xl"
-          />
-        </>
-      )}
-
-      <div
-        className={[
-          "relative z-10",
-          innerContainerClass,
-          centered
-            ? ""
-            : "grid items-center gap-10 lg:grid-cols-[1.05fr_minmax(0,0.95fr)] lg:gap-12",
-        ].join(" ")}
-      >
-        {centered ? (
-          <Reveal>
-            <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-            <div className="flex flex-wrap items-center justify-center gap-3 max-[420px]:gap-2">
-              <LinkButton to="/contact" showArrow>
-                Get a Free Quote
-              </LinkButton>
-              <LinkButton to="/contact" variant="secondary">
-                Schedule a Call
-              </LinkButton>
-            </div>
-          </Reveal>
-        ) : (
-          <>
-            <Reveal>
-              <PageEyebrow>{eyebrow}</PageEyebrow>
-              <h2 className="max-w-xl font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px] min-[1920px]:text-5xl">
-                {title}
-              </h2>
-              <p className="hero-description mt-4 max-w-lg font-inter text-xs leading-relaxed text-[#526987] min-[480px]:text-sm lg:text-base xl:text-lg">
-                {description}
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3 max-[420px]:gap-2">
-                <LinkButton to="/contact" showArrow>
-                  Get a Free Quote
-                </LinkButton>
-                <LinkButton to="/contact" variant="secondary">
-                  Schedule a Call
-                </LinkButton>
-              </div>
-            </Reveal>
-
-            {showCountryPanel && (
-              <Reveal delay={150}>
-                <div
-                  aria-hidden="true"
-                  className="relative mx-auto w-full max-w-md lg:max-w-none"
-                >
-                  <CountryPanel supportNote={supportNote} />
-                </div>
-              </Reveal>
-            )}
-          </>
-        )}
+    <section aria-labelledby={sectionHeaderStyle ? "cta-banner-title" : undefined} className="cta-banner relative isolate w-full overflow-hidden bg-[#0d0d0d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      {/* Background image — dimmed landmarks */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src="/image/background-image/around-the-world-landmarks-dark.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full animate-slow-zoom object-cover object-right opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/70 to-[#0d0d0d]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-[#0d0d0d]/50" />
       </div>
 
-      {backgroundImage && (
-        <div aria-hidden="true" className="h-16 w-full sm:h-20 lg:hidden" />
-      )}
+      {/* Blueprint dot texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:radial-gradient(rgba(255,197,10,0.8)_1px,transparent_1px)] [background-size:22px_22px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-[#ffc50a]/[0.06] blur-3xl"
+      />
+
+      {/* Blueprint corner plus marks */}
+      {[
+        "left-4 top-4",
+        "right-4 top-4",
+        "bottom-4 left-4",
+        "bottom-4 right-4",
+      ].map((pos, i) => (
+        <svg
+          key={pos}
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className={`cta-banner-plus pointer-events-none absolute hidden h-3 w-3 text-[#ffc50a]/30 md:block ${pos}`}
+          style={{ animationDelay: `${i * 0.6}s` }}
+        >
+          <path
+            d="M6 0v12M0 6h12"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </svg>
+      ))}
+
+      <div className="relative w-full">
+        <Reveal>
+          <div className="max-w-3xl">
+            {/* Copy column */}
+            <div>
+              {sectionHeaderStyle ? (
+                <SectionHeader
+                  titleId="cta-banner-title"
+                  eyebrow={eyebrow}
+                  title={title}
+                  description={description}
+                  className="mb-0"
+                />
+              ) : (
+                <>
+                  <div className="mb-3 flex items-center gap-2.5 font-oswald text-[11px] font-medium uppercase tracking-[0.28em] text-[#ffc50a]">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]" />
+                    {eyebrow}
+                    <span aria-hidden="true" className="h-px w-10 bg-white/15" />
+                  </div>
+                  <h2 data-text={title} className="outline-title">
+                    {title}
+                  </h2>
+                  <p className="mt-4 max-w-xl font-hand text-[14px] leading-[1.7] text-white/55 sm:text-[15px]">
+                    {description}
+                  </p>
+                </>
+              )}
+
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                <Link
+                  to="/contact"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white"
+                >
+                  Schedule a Call
+                  <ArrowRight
+                    size={16}
+                    className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+
+              <p className="mt-6 flex items-center gap-2 font-hand text-[11px] font-medium text-white/40 sm:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-1 rotate-45 bg-[#ffc50a]/70"
+                />
+                {supportNote}
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-1 rotate-45 bg-[#ffc50a]/70"
+                />
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

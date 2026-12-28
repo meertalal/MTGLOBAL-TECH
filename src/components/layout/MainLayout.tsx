@@ -7,13 +7,11 @@ import PageLoader from "../shared/PageLoader";
 import CookieConsent from "../shared/CookieConsent";
 import SeoRedirectHandler from "../seo/SeoRedirectHandler";
 import AutoRevealRoot from "../shared/AutoRevealRoot";
+import { navigationLinks, navbarCta } from "../../data/navigation";
 import "../../features/home/styles/home-layout-theme.css";
 
 export default function MainLayout() {
   const location = useLocation();
-  const usesHomeTheme =
-    location.pathname === "/" ||
-    location.pathname.replace(/\/+$/, "") === "/about";
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -41,10 +39,10 @@ export default function MainLayout() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className={usesHomeTheme ? "main-layout main-layout-home" : "main-layout"}>
+    <div className="main-layout main-layout-home">
       <Seo />
       <SeoRedirectHandler />
-      <Navbar />
+      <Navbar links={navigationLinks} cta={navbarCta} currentRoute={location.pathname} />
       <main>
         <Suspense fallback={<PageLoader />}>
           <AutoRevealRoot mode="site">

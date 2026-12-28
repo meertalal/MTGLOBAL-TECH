@@ -13,11 +13,11 @@ type LinkButtonProps = {
 
 const variants = {
   primary:
-    "border border-[#092f58] bg-[#092f58] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] hover:border-[#5882E8] hover:bg-[#5882E8] hover:shadow-[0_12px_28px_rgba(88,130,232,0.35)]",
+    "border border-[#ffc50a] bg-[#ffc50a] text-[#141414] shadow-[0_10px_30px_rgba(255,197,10,0.22)] hover:bg-[#ffd23f] hover:border-[#ffd23f] hover:shadow-[0_14px_36px_rgba(255,197,10,0.3)]",
   secondary:
-    "border border-slate-200 bg-white/95 text-[#092f58] hover:border-[#5882E8] hover:bg-white",
+    "border border-white/15 bg-[#0d0d0d] text-white/85 hover:border-[#ffc50a]/60 hover:bg-[#141414] hover:text-[#ffc50a]",
   ghost:
-    "border border-white/70 bg-white/10 text-white hover:bg-white hover:text-[#092f58]",
+    "border border-white/25 bg-transparent text-white/80 hover:border-[#ffc50a]/60 hover:text-[#ffc50a]",
 };
 
 export default function LinkButton({
@@ -33,7 +33,7 @@ export default function LinkButton({
     "font-inter text-xs font-bold uppercase tracking-wide no-underline",
     "transition-[transform,box-shadow,background-color,border-color,color] duration-300",
     "hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4",
-    "focus-visible:outline-[#5882E8] sm:min-h-12 sm:px-6 sm:text-sm",
+    "focus-visible:outline-[#ffc50a] sm:min-h-12 sm:px-6 sm:text-sm",
     variants[variant],
     className,
   ].join(" ");

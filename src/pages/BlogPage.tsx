@@ -1,16 +1,32 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Lightbulb, Search, TrendingUp } from "lucide-react";
 import { useBlogPosts } from "../features/content/useEditorialContent";
 import { innerContainerClass, pageHeroDirectTopClass } from "../components/shared/section.styles";
 import Reveal from "../components/shared/Reveal";
+import SectionHeader from "../components/shared/SectionHeader";
 import CtaBanner from "../components/shared/CtaBanner";
-import PageHeroBackground from "../components/shared/PageHeroBackground";
 import BlogTopicCta from "../features/blog/components/BlogTopicCta";
-import "../features/pricing/components/pricing-section.css";
+import "../features/services/services-hero.css";
 
 const allTopicsLabel = "All Topics";
-const blogIllustration = "/image/blog-page/blog-laptop-workspace-essentials.webp";
+
+const blogHighlights = [
+  { label: "Practical Guides", Icon: BookOpen },
+  { label: "Expert Tips", Icon: Lightbulb },
+  { label: "Industry Insights", Icon: TrendingUp },
+] as const;
+
+const marqueeItems = [
+  "Web Development",
+  "Mobile Apps",
+  "UI/UX Design",
+  "SEO",
+  "E-Commerce",
+  "AI Tools",
+  "Freelancing",
+  "Business Growth",
+] as const;
 
 export default function BlogPage() {
   const { data: blogPosts } = useBlogPosts();
@@ -51,77 +67,191 @@ export default function BlogPage() {
 
   return (
     <>
+      {/* Hero — identical cinematic banner treatment to the services hero */}
       <section
         aria-labelledby="blog-hero-title"
         data-no-reveal
-        className={`${pageHeroDirectTopClass} relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 pb-8 min-[480px]:px-5 sm:px-6 sm:pb-12 lg:px-8 lg:pb-14 xl:px-12 xl:pb-16`}
+        className={`${pageHeroDirectTopClass} services-hero relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-[#0d0d0d] lg:min-h-[88svh]`}
       >
-        <PageHeroBackground />
+        {/* Full-bleed background image */}
+        <img
+          src="/image/background-image/around-the-world-landmarks-dark.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="services-hero-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+        />
+        {/* Cinematic overlays: top for navbar, left for text, bottom fade into marquee */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/82 to-[#0d0d0d]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-[#0d0d0d]/70"
+        />
+        {/* Warm gold glow top-right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 right-[-8%] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(255,197,10,0.14),transparent_65%)] blur-2xl"
+        />
+        {/* Faint dot texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_35%,black,transparent)]"
+        />
 
-        <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:grid-cols-[1fr_1fr] md:gap-10 lg:gap-8 xl:gap-12">
-          <div className="relative z-10 min-w-0 text-left">
-            <nav aria-label="Breadcrumb" className="hero-stagger-1 mb-6 flex items-center gap-2 font-inter text-xs text-[#526987] sm:text-sm">
-              <Link to="/" className="transition-colors hover:text-[#092F58]">Home</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="font-semibold text-[#10234B]">Blog</span>
-            </nav>
+        {/* Content */}
+        <div className="services-hero-content relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-4 pb-16 pt-10 min-[480px]:px-5 sm:px-6 sm:pb-20 sm:pt-16 lg:px-10 lg:pt-20 xl:px-14 xl:pt-24">
+          {/* Eyebrow */}
+          <p className="services-hero-eyebrow flex items-center gap-3 font-oswald text-[11px] font-semibold uppercase tracking-[0.32em] text-[#ffc50a] sm:text-xs">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]" />
+            Our Blog
+            <span
+              aria-hidden="true"
+              className="h-px w-10 bg-gradient-to-r from-[#ffc50a]/60 to-transparent sm:w-14"
+            />
+          </p>
 
-            <p className="hero-stagger-2 font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">Our Blog</p>
-            <h1 id="blog-hero-title" className="hero-stagger-3 mt-4 max-w-[650px] font-sora text-[2rem] font-bold leading-[1.1] tracking-[-0.035em] text-[#102B50] min-[360px]:text-[2.375rem] sm:text-5xl md:text-[2.5rem] lg:text-[3.5rem] 2xl:text-[4rem]">
-              <span className="block">Insights &amp; Guides</span>
-              <span className="block">for Your Project</span>
-            </h1>
-            <p className="hero-stagger-4 mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7] md:text-[15px] md:leading-7 lg:text-[17px] lg:leading-[1.7]">
-              Explore practical guides, industry insights, and expert tips on web development, mobile apps, design, and growing your business online.
-            </p>
+          {/* Display heading */}
+          <h1
+            id="blog-hero-title"
+            className="mt-5 font-oswald font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white"
+          >
+            <span className="outline-title block" data-text="INSIGHTS &">
+              INSIGHTS &amp;
+            </span>
+            <span className="outline-title block" data-text="GUIDES">
+              GUIDES
+            </span>
+            <span className="services-hero-script mt-3 block font-hand text-[clamp(22px,5vw,48px)] font-normal normal-case leading-[1.1] tracking-normal text-[#ffc50a]/90">
+              for your project
+            </span>
+          </h1>
 
-            <form role="search" onSubmit={handleSearch} className="hero-stagger-5 mx-0 mt-7 flex min-h-14 max-w-[590px] items-center gap-2 rounded-full border border-[#E1EAF6] bg-white p-1.5 pl-4 shadow-[0_12px_30px_rgba(16,43,80,0.09)] transition focus-within:border-[#5882E8] focus-within:shadow-[0_14px_34px_rgba(40,120,216,0.14)] md:min-h-12 md:gap-1.5 md:p-1 md:pl-3 lg:min-h-14 lg:gap-2 lg:p-1.5 lg:pl-4">
-              <Search size={19} strokeWidth={2} className="h-[19px] w-[19px] shrink-0 text-[#7890AC] md:h-4 md:w-4 lg:h-[19px] lg:w-[19px]" aria-hidden="true" />
-              <label htmlFor="blog-search" className="sr-only">Search blog posts</label>
-              <input id="blog-search" type="search" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search blog posts, guides, or topics..." className="min-w-0 flex-1 bg-transparent py-2 font-inter text-sm text-[#102B50] outline-none placeholder:text-[#94A3B8] md:text-[13px] lg:text-sm" />
-              <button type="submit" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] transition-[transform,box-shadow,background-color,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] hover:shadow-[0_12px_28px_rgba(88,130,232,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5882E8] md:min-h-10 md:px-4 md:text-xs lg:min-h-12 lg:px-6 lg:text-sm">
-                Search
-              </button>
-            </form>
+          {/* Description */}
+          <p className="services-hero-desc mt-6 max-w-[560px] font-hand text-[17px] leading-[1.7] text-white/60 sm:text-lg">
+            Explore practical guides, industry insights, and expert tips on
+            web development, mobile apps, design, and growing your business
+            online.
+          </p>
 
-            <div className="hero-stagger-6 mt-7 flex max-w-[650px] flex-wrap items-center gap-2" role="group" aria-label="Popular topics: filter articles by topic">
-              <span className="mr-1 font-inter text-[11px] font-bold uppercase tracking-[0.14em] text-[#526987] md:text-[10px] lg:text-[11px]">Popular Topics:</span>
-              {topicOptions.map((topic) => {
-                const isActive = topic === activeTopic;
-                return (
-                  <button key={topic} type="button" onClick={() => setActiveTopic(topic)} aria-pressed={isActive}
-                    className={`inline-flex min-h-9 items-center rounded-full border px-3.5 font-inter text-xs font-semibold transition-[transform,box-shadow,background-color,border-color,color] duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5882E8] md:min-h-8 md:px-2.5 md:text-[11px] lg:min-h-9 lg:px-3.5 lg:text-xs ${isActive ? "border-[#092F58] bg-[#092F58] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] hover:border-[#5882E8] hover:bg-[#5882E8]" : "border-slate-200 bg-white/95 text-[#092F58] hover:border-[#5882E8] hover:bg-white"}`}>
-                    {topic}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Search */}
+          <form
+            role="search"
+            onSubmit={handleSearch}
+            className="services-hero-cta mt-8 flex min-h-14 max-w-[560px] items-center gap-2 rounded-full border border-white/10 bg-[#1c1c1e]/90 p-1.5 pl-4 shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-sm transition focus-within:border-[#ffc50a]/60 sm:min-h-12 sm:gap-1.5 sm:p-1 sm:pl-3 lg:min-h-14 lg:gap-2 lg:p-1.5 lg:pl-4"
+          >
+            <Search size={19} strokeWidth={2} className="h-[19px] w-[19px] shrink-0 text-white/40 sm:h-4 sm:w-4 lg:h-[19px] lg:w-[19px]" aria-hidden="true" />
+            <label htmlFor="blog-search" className="sr-only">Search blog posts</label>
+            <input
+              id="blog-search"
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search blog posts, guides, or topics..."
+              className="min-w-0 flex-1 bg-transparent py-2 font-hand text-[15px] text-white outline-none placeholder:text-white/35 sm:text-sm lg:text-[15px]"
+            />
+            <button
+              type="submit"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#ffc50a] px-6 font-oswald text-[12px] font-semibold uppercase tracking-[0.08em] text-[#141414] shadow-[0_6px_18px_rgba(255,197,10,0.25)] transition-[transform,box-shadow,background-color,color] duration-300 hover:-translate-y-0.5 hover:bg-[#141414] hover:text-white hover:shadow-[inset_0_0_0_1px_#ffc50a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc50a] sm:min-h-10 sm:px-4 lg:min-h-12 lg:px-6"
+            >
+              Search
+            </button>
+          </form>
+
+          {/* Topic pills */}
+          <div className="services-hero-features mt-5 flex max-w-[640px] flex-wrap items-center gap-2" role="group" aria-label="Popular topics: filter articles by topic">
+            <span className="mr-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45 sm:text-[11px]">Popular Topics:</span>
+            {topicOptions.map((topic) => {
+              const isActive = topic === activeTopic;
+              return (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => setActiveTopic(topic)}
+                  aria-pressed={isActive}
+                  className={`inline-flex min-h-9 items-center rounded-full border px-3.5 font-oswald text-[11px] font-semibold uppercase tracking-[0.06em] transition-[transform,box-shadow,background-color,border-color,color] duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc50a] sm:min-h-8 sm:px-2.5 sm:text-[10px] lg:min-h-9 lg:px-3.5 lg:text-[11px] ${isActive ? "border-[#ffc50a] bg-[#ffc50a] text-[#141414] shadow-[0_6px_18px_rgba(255,197,10,0.25)]" : "border-white/10 bg-[#1c1c1e]/80 text-white/55 hover:border-[#ffc50a]/50 hover:text-[#ffc50a]"}`}
+                >
+                  {topic}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="hero-visual-entrance relative isolate mx-auto hidden w-full max-w-[700px] min-w-0 md:flex md:items-center md:justify-center">
-            <div aria-hidden="true" className="hero-glow-pulse pointer-events-none absolute inset-[12%] z-0 rounded-full bg-[#DCEBFF]/70 blur-3xl" />
-            <img src={blogIllustration} alt="Laptop displaying a blog beside a green plant, coffee, books, notebook and pen" width={1536} height={1024} loading="eager" decoding="async" className="relative z-10 h-auto max-h-[560px] w-full object-contain motion-safe:animate-float-soft md:max-h-[360px] md:w-[88%] lg:max-h-[560px] lg:w-full" />
+          {/* Highlights */}
+          <ul className="services-hero-features mt-8 flex flex-wrap items-center gap-y-3 font-hand text-sm text-white/60 sm:text-base">
+            {blogHighlights.map(({ label, Icon }, index) => (
+              <li key={label} className="flex items-center">
+                <span className="inline-flex items-center gap-2 pr-4 sm:pr-5">
+                  <Icon
+                    size={16}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="shrink-0 text-[#ffc50a]"
+                  />
+                  {label}
+                </span>
+                {index < blogHighlights.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="mr-4 hidden h-4 w-px bg-white/15 sm:mr-5 sm:block"
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Bottom keyword marquee */}
+        <div className="services-hero-marquee relative z-10 border-t border-white/[0.08] bg-[#0d0d0d]/70 backdrop-blur-sm">
+          <div className="services-hero-marquee-viewport flex overflow-hidden py-3.5">
+            <div className="services-hero-marquee-track flex shrink-0 items-center gap-8 pr-8">
+              {[...marqueeItems, ...marqueeItems].map((item, index) => (
+                <span
+                  key={`${item}-${index}`}
+                  className="flex items-center gap-8 whitespace-nowrap font-oswald text-[11px] font-medium uppercase tracking-[0.3em] text-white/40"
+                >
+                  {item}
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]/60"
+                  />
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="articles" className="pricing-outer-surface relative scroll-mt-24 overflow-hidden px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20">
+      {/* Articles */}
+      <section id="articles" className="relative isolate scroll-mt-24 overflow-hidden bg-[#141414] px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-10 h-64 w-64 rounded-full bg-[#ffc50a]/[0.05] blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-white/[0.03] blur-3xl"
+        />
+
         <div className={`relative z-10 ${innerContainerClass}`}>
           <Reveal>
-            <div className="flex flex-col gap-2 border-b border-[#D9E7FB] pb-5 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
-              <div>
-                <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5882E8]">{isAll ? "From the blog" : activeTopic}</p>
-                <h2 className="mt-1.5 font-poppins text-2xl font-semibold tracking-[-0.02em] text-[#10234B] sm:text-3xl">Latest articles</h2>
-              </div>
-              <p className="font-inter text-xs font-medium text-[#8298B5] sm:text-sm">{articles.length} {articles.length === 1 ? "article" : "articles"}</p>
-            </div>
+            <SectionHeader
+              eyebrow={isAll ? "From the blog" : activeTopic}
+              title="Latest articles"
+              description={`${articles.length} ${articles.length === 1 ? "article" : "articles"}`}
+              className="blog-latest-title border-b border-white/10 pb-5 sm:pb-6"
+            />
           </Reveal>
 
           {featured ? (
             <Reveal delay={70}>
               <Link
                 to={`/blog/${featured.slug}`}
-                className="group mt-6 grid overflow-hidden rounded-[22px] bg-white shadow-[0_12px_34px_rgba(9,47,88,0.07)] ring-1 ring-[#D9E7FB] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(9,47,88,0.12)] sm:mt-7 sm:rounded-[26px] lg:grid-cols-[1.05fr_0.95fr]"
+                className="group mt-6 grid overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] shadow-[0_12px_34px_rgba(0,0,0,0.45)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 hover:shadow-[0_22px_55px_rgba(0,0,0,0.55)] sm:mt-7 sm:rounded-[26px] lg:grid-cols-[1.05fr_0.95fr]"
               >
                 <div className={`relative flex min-h-[220px] items-center justify-center overflow-hidden bg-gradient-to-br ${featured.coverClass} lg:min-h-[350px]`}>
                   {featured.coverImage ? (
@@ -129,26 +259,26 @@ export default function BlogPage() {
                   ) : FeaturedIcon ? (
                     <FeaturedIcon size={82} strokeWidth={1.2} className="text-white/30 transition duration-500 group-hover:scale-105" aria-hidden="true" />
                   ) : null}
-                  <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-white/90 px-3 py-1 font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#092F58] shadow-sm">Featured article</span>
+                  <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-[#ffc50a] px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.12em] text-[#141414] shadow-sm">Featured article</span>
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#EAF2FF] px-3 py-1 font-inter text-[11px] font-semibold text-[#1456C0]">{featured.category}</span>
-                    <span className="font-inter text-xs text-[#8298B5]">{featured.readTime}</span>
+                    <span className="rounded-full border border-[#ffc50a]/25 bg-[#ffc50a]/10 px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.1em] text-[#ffc50a]">{featured.category}</span>
+                    <span className="font-hand text-[13px] text-white/45">{featured.readTime}</span>
                   </div>
-                  <h3 className="mt-4 font-poppins text-xl font-semibold leading-snug tracking-[-0.02em] text-[#10234B] transition group-hover:text-[#1456C0] sm:text-2xl lg:text-[1.75rem]">{featured.title}</h3>
-                  <p className="mt-3 line-clamp-3 font-inter text-sm leading-relaxed text-[#526987] sm:text-[15px]">{featured.excerpt}</p>
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E7EEF8] pt-4">
-                    <time dateTime={featured.dateTime} className="font-inter text-xs font-medium text-[#8298B5]">{featured.date}</time>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#092F58] px-4 py-2 font-inter text-xs font-semibold text-white transition group-hover:bg-[#1670F5]">Read article <ArrowUpRight size={14} aria-hidden="true" /></span>
+                  <h3 className="mt-4 font-oswald text-xl font-semibold uppercase leading-snug tracking-[0.03em] text-white transition group-hover:text-[#ffc50a] sm:text-2xl lg:text-[1.6rem]">{featured.title}</h3>
+                  <p className="mt-3 line-clamp-3 font-hand text-[15px] leading-relaxed text-white/55 sm:text-base">{featured.excerpt}</p>
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <time dateTime={featured.dateTime} className="font-hand text-[13px] text-white/45">{featured.date}</time>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#ffc50a] px-4 py-2 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] text-[#141414] transition group-hover:bg-[#141414] group-hover:text-white group-hover:shadow-[inset_0_0_0_1px_#ffc50a]">Read article <ArrowUpRight size={14} aria-hidden="true" /></span>
                   </div>
                 </div>
               </Link>
             </Reveal>
           ) : (
-            <div className="mt-6 rounded-[22px] bg-white px-6 py-14 text-center shadow-[0_8px_24px_rgba(9,47,88,0.05)] ring-1 ring-[#E2ECF9]">
-              <p className="font-poppins text-base font-semibold text-[#10234B]">Nothing here yet</p>
-              <p className="mt-1 font-inter text-sm text-[#526987]">{searchQuery ? `No articles matched "${submittedSearch}". Try another search or topic.` : "No articles in this topic. Try another topic or suggest one."}</p>
+            <div className="mt-6 rounded-[22px] border border-white/10 bg-[#17171a] px-6 py-14 text-center">
+              <p className="font-oswald text-base font-semibold uppercase tracking-[0.04em] text-white">Nothing here yet</p>
+              <p className="mt-1 font-hand text-[15px] text-white/55">{searchQuery ? `No articles matched "${submittedSearch}". Try another search or topic.` : "No articles in this topic. Try another topic or suggest one."}</p>
             </div>
           )}
 
@@ -158,22 +288,22 @@ export default function BlogPage() {
                 const Icon = post.Icon;
                 return (
                   <Reveal key={post.slug} delay={index * 55} className="h-full">
-                    <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_8px_24px_rgba(9,47,88,0.06)] ring-1 ring-[#E2ECF9] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(9,47,88,0.11)] sm:rounded-[22px]">
+                    <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 hover:shadow-[0_16px_34px_rgba(0,0,0,0.55)] sm:rounded-[22px]">
                       <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${post.coverClass}`}>
                         {post.coverImage ? (
                           <img src={post.coverImage} alt={post.coverImageAlt || ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                         ) : (
                           <Icon size={54} strokeWidth={1.25} className="text-white/30 transition duration-500 group-hover:scale-105" aria-hidden="true" />
                         )}
-                        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-inter text-[10px] font-semibold text-[#092F58] shadow-sm">{post.category}</span>
+                        <span className="absolute left-4 top-4 rounded-full border border-[#ffc50a]/25 bg-[#141414]/80 px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.1em] text-[#ffc50a] backdrop-blur-sm">{post.category}</span>
                       </div>
                       <div className="flex flex-1 flex-col p-5 sm:p-6">
-                        <div className="flex items-center gap-2 font-inter text-[11px] font-medium text-[#8298B5]">
+                        <div className="flex items-center gap-2 font-hand text-[13px] text-white/45">
                           <time dateTime={post.dateTime}>{post.date}</time><span aria-hidden="true">·</span><span>{post.readTime}</span>
                         </div>
-                        <h3 className="mt-2 font-poppins text-base font-semibold leading-snug text-[#10234B] transition group-hover:text-[#1456C0] sm:text-lg">{post.title}</h3>
-                        <p className="mt-2 line-clamp-3 font-inter text-xs leading-relaxed text-[#526987] sm:text-sm">{post.excerpt}</p>
-                        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-inter text-xs font-semibold text-[#092F58]">
+                        <h3 className="mt-2 font-oswald text-base font-semibold uppercase leading-snug tracking-[0.03em] text-white transition group-hover:text-[#ffc50a] sm:text-lg">{post.title}</h3>
+                        <p className="mt-2 line-clamp-3 font-hand text-[14px] leading-relaxed text-white/55 sm:text-[15px]">{post.excerpt}</p>
+                        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ffc50a]">
                           Read article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                         </span>
                       </div>
@@ -188,7 +318,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <CtaBanner showCountryPanel={false} backgroundImage="/image/background-image/around-the-world-landmarks-by-the-water.webp" />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

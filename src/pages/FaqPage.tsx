@@ -8,6 +8,8 @@ import type { FaqPageItem } from "../features/faq/data/faq-page.data";
 import { siteUrl } from "../data/seo.data";
 import { innerContainerClass } from "../components/shared/section.styles";
 import { useFaqs } from "../features/faq/useFaqs";
+import "../features/home/styles/homepage-motion.css";
+import "../features/home/styles/home-theme.css";
 
 const categoryIcons = { "Getting Started": Rocket, "Services & Pricing": Wallet, "Process & Communication": MessageSquare, "Support & Aftercare": Headset };
 
@@ -49,7 +51,7 @@ export default function FaqPage() {
 
       <section
         aria-label="FAQ categories"
-        className="border-y border-[#E1EAF6] bg-white"
+        className="border-y border-white/[0.08] bg-[#0d0d0d]"
       >
         <div
           className={`${innerContainerClass} flex flex-wrap items-center justify-center gap-2 py-4`}
@@ -63,7 +65,7 @@ export default function FaqPage() {
               type="button"
               aria-pressed={selectedCategoryId === null}
               onClick={() => setSelectedCategoryId(null)}
-              className={`min-h-10 rounded-full px-4 font-inter text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:px-5 sm:text-sm ${selectedCategoryId === null ? "bg-[#102B50] text-white shadow-sm" : "bg-[#F5F9FF] text-[#526987] ring-1 ring-[#D9E7FB] hover:bg-[#EAF2FF] hover:text-[#102B50]"}`}
+              className={`min-h-10 rounded-full px-4 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:px-5 sm:text-xs ${selectedCategoryId === null ? "bg-[#ffc50a] text-[#141414] shadow-[0_8px_18px_-8px_rgba(255,197,10,0.6)]" : "border border-white/10 bg-[#1c1c1e] text-white/55 hover:border-[#ffc50a]/50 hover:text-[#ffc50a]"}`}
             >
               All Questions
             </button>
@@ -75,7 +77,7 @@ export default function FaqPage() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedCategoryId(category.id)}
-                  className={`min-h-10 rounded-full px-4 font-inter text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:px-5 sm:text-sm ${isSelected ? "bg-[#102B50] text-white shadow-sm" : "bg-[#F5F9FF] text-[#526987] ring-1 ring-[#D9E7FB] hover:bg-[#EAF2FF] hover:text-[#102B50]"}`}
+                  className={`min-h-10 rounded-full px-4 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:px-5 sm:text-xs ${isSelected ? "bg-[#ffc50a] text-[#141414] shadow-[0_8px_18px_-8px_rgba(255,197,10,0.6)]" : "border border-white/10 bg-[#1c1c1e] text-white/55 hover:border-[#ffc50a]/50 hover:text-[#ffc50a]"}`}
                 >
                   {category.title}
                 </button>
@@ -85,7 +87,9 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <FaqSection categories={visibleCategories} />
+      <div className="homepage-motion">
+        <FaqSection categories={visibleCategories} />
+      </div>
     </>
   );
 }

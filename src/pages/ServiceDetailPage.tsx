@@ -6,6 +6,7 @@ import { useServices } from "../features/content/useContent";
 import { getServiceDetail } from "../features/services/data/service-details.data";
 import PageHeroCentered from "../components/shared/PageHeroCentered";
 import ProcessStrip from "../components/shared/ProcessStrip";
+import ProcessChangeControl from "../features/process/components/ProcessChangeControl";
 import CtaBanner from "../components/shared/CtaBanner";
 import LinkButton from "../components/ui/LinkButton";
 import Reveal from "../components/shared/Reveal";
@@ -14,6 +15,7 @@ import NotFoundPage from "./NotFoundPage";
 import usePageSeo from "../hooks/usePageSeo";
 import { breadcrumbSchema, siteName, siteUrl } from "../data/seo.data";
 import { innerContainerClass, innerSectionClass } from "../components/shared/section.styles";
+import "../features/process/process-page.css";
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -227,7 +229,9 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <CtaBanner showCountryPanel={false} />
+      <ProcessChangeControl />
+
+      <CtaBanner />
     </>
   );
 }

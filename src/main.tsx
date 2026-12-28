@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import "./features/home/styles/animations.css";
 import "./styles/shared-animations.css";
+import "./styles/cinematic-theme.css";
 import App from "./App";
 
 const CHUNK_RELOAD_KEY = "vite-preload-reload-at";

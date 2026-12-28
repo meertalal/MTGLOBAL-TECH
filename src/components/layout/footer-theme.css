@@ -1,0 +1,227 @@
+/*
+ * Global footer theme — same look as the Contact page footer, applied on
+ * every route. Values mirror contact-page.css (--contact-*) so the footer
+ * stays in sync with the contact palette.
+ */
+
+#site-footer {
+  --contact-bg: #141414;
+  --contact-surface: #222222;
+  --contact-border: rgba(255, 255, 255, 0.1);
+  --contact-text: #ffffff;
+  --contact-muted: #eeeeee;
+  --contact-accent: #ffc50a;
+
+  background-color: var(--contact-bg) !important;
+  background-image:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 197, 10, 0.07), transparent 70%),
+    linear-gradient(90deg, transparent, rgba(255, 197, 10, 0.4), transparent),
+    linear-gradient(90deg, transparent, rgba(255, 197, 10, 0.4), transparent);
+  background-size: 100% 420px, 100% 1px, 100% 1px;
+  background-position: top, top, bottom;
+  background-repeat: no-repeat;
+  border-top: 1px solid var(--contact-border) !important;
+}
+
+/* Column headings — cinematic gold Oswald caps with diamond bullet. */
+#site-footer .footer-section-title {
+  font-family: "Oswald", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.28em !important;
+  color: var(--contact-accent) !important;
+}
+
+#site-footer .footer-section-title span {
+  background: var(--contact-accent) !important;
+  border-radius: 2px !important;
+  transform: rotate(45deg);
+}
+
+/* No gold underline under column headings (golden line removed). */
+#site-footer .footer-section-title::after {
+  content: none;
+}
+
+/* Nav links: subtle cinematic slide on hover. */
+#site-footer .footer-nav-link {
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease !important;
+}
+
+#site-footer .footer-nav-link:hover {
+  transform: translateX(5px);
+}
+
+/* Countries band: neutral top hairline (gold tint removed). */
+#site-footer .footer-countries {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Availability dot: soft live pulse. */
+#site-footer .footer-availability > span {
+  animation: ft-availability-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ft-availability-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-footer .footer-availability > span {
+    animation: none;
+  }
+}
+
+/* Brand header — cinematic eyebrow + Oswald title + echo (sections style). */
+#site-footer .ft-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--contact-accent) !important;
+}
+
+#site-footer .ft-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff !important;
+}
+
+#site-footer .ft-title-echo {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(196, 154, 20, 0.45);
+  transform: translateY(0.14em);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Small bullet dots inside footer quick links. */
+#site-footer li span.h-1.w-1 {
+  background: var(--contact-accent) !important;
+}
+
+#site-footer a {
+  color: color-mix(in srgb, var(--contact-muted) 72%, transparent) !important;
+}
+
+#site-footer a:hover,
+#site-footer button:hover {
+  color: var(--contact-accent) !important;
+}
+
+/* Brand wordmark stays white; everything else muted -> accent on hover. */
+#site-footer a.font-montserrat,
+#site-footer .footer-contact-value {
+  color: var(--contact-text) !important;
+}
+
+#site-footer a.font-montserrat:hover {
+  color: var(--contact-accent) !important;
+}
+
+#site-footer .footer-services-link,
+#site-footer .footer-work-anywhere-link {
+  color: var(--contact-accent) !important;
+}
+
+#site-footer .footer-services-link:hover,
+#site-footer .footer-work-anywhere-link:hover {
+  color: color-mix(in srgb, var(--contact-accent) 75%, #ffffff) !important;
+}
+
+/* Contact icon chips + social icons: dark chip, gold glyph; hover inverts. */
+#site-footer .footer-contact-icon,
+#site-footer .footer-social-link {
+  background: #0d0d0d !important;
+  border-color: rgba(255, 197, 10, 0.4) !important;
+  color: var(--contact-accent) !important;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+#site-footer .footer-contact-item:hover .footer-contact-icon,
+#site-footer .footer-social-link:hover {
+  background: var(--contact-accent) !important;
+  border-color: var(--contact-accent) !important;
+  color: var(--contact-bg) !important;
+}
+
+#site-footer .footer-social-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Brand watermark: gold cinematic gradient. */
+#site-footer .footer-wordmark {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 197, 10, 0.55),
+    rgba(255, 197, 10, 0.14)
+  ) !important;
+}
+
+/* Country badges: gold hover border. */
+#site-footer .footer-country-badge:hover {
+  border-color: rgba(255, 197, 10, 0.45) !important;
+}
+
+#site-footer .footer-availability {
+  border-color: color-mix(in srgb, var(--contact-accent) 35%, transparent) !important;
+  background: color-mix(in srgb, var(--contact-accent) 10%, transparent) !important;
+  color: var(--contact-accent) !important;
+}
+
+#site-footer .footer-availability span {
+  background: var(--contact-accent) !important;
+}
+
+/* CTA buttons: accent text, accent hover underline (no blue). */
+#site-footer .footer-hero-button {
+  color: var(--contact-accent) !important;
+  font-weight: 400;
+}
+
+#site-footer .footer-hero-button:hover {
+  color: color-mix(in srgb, var(--contact-accent) 75%, #ffffff) !important;
+}
+
+/* Footer decorative glows: drop the blue, keep a faint accent wash. */
+#site-footer [class*="via-white/30"],
+#site-footer [class*="via-white/20"] {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--contact-accent) 35%, transparent),
+    transparent
+  ) !important;
+}
+
+#site-footer [class*="radial-gradient"] {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, var(--contact-accent) 16%, transparent),
+    transparent 55%
+  ) !important;
+}

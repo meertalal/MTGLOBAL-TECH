@@ -9,8 +9,7 @@ export interface NavbarCta {
 }
 
 export interface NavbarProps {
-  brandName?: string;
-  brandSubtitle?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+  links?: NavigationLink[];
+  cta?: NavbarCta;
+  currentRoute?: string;
 }

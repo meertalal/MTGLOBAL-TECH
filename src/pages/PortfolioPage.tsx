@@ -1,18 +1,19 @@
 import PortfolioHero from "../features/portfolio/components/PortfolioHero";
+import "../features/portfolio/portfolio-page.css";
 import PortfolioGrid from "../features/portfolio/components/PortfolioGrid";
-import PortfolioFaq from "../features/portfolio/components/PortfolioFaq";
+import PortfolioResults from "../features/portfolio/components/PortfolioResults";
+import ProcessAfterLaunch from "../features/process/components/ProcessAfterLaunch";
 import CtaBanner from "../components/shared/CtaBanner";
+import "../features/process/process-page.css";
 
 export default function PortfolioPage() {
   return (
     <>
       <PortfolioHero />
       <PortfolioGrid />
-      <PortfolioFaq />
-      <CtaBanner
-        showCountryPanel={false}
-        backgroundImage="/image/background-image/around-the-world-landmarks-by-the-water.webp"
-      />
+      <PortfolioResults />
+      <ProcessAfterLaunch />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

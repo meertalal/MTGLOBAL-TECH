@@ -2,12 +2,10 @@ import ServicesHero from "../features/services/components/ServicesHero";
 import ServicesGrid from "../features/services/components/ServicesGrid";
 import ServicesPricing from "../features/services/components/ServicesPricing";
 import ServicesIncluded from "../features/services/components/ServicesIncluded";
-import ServicesProcess from "../features/services/components/ServicesProcess";
-import ServicesWhyChoose from "../features/services/components/ServicesWhyChoose";
-import ServicesCare from "../features/services/components/ServicesCare";
 import ServicesFeedback from "../features/services/components/ServicesFeedback";
-import ServicesFaq from "../features/services/components/ServicesFaq";
+import ProcessChangeControl from "../features/process/components/ProcessChangeControl";
 import CtaBanner from "../components/shared/CtaBanner";
+import "../features/process/process-page.css";
 
 export default function ServicesPage() {
   return (
@@ -16,15 +14,9 @@ export default function ServicesPage() {
       <ServicesGrid />
       <ServicesPricing />
       <ServicesIncluded />
-      <ServicesProcess />
-      <ServicesWhyChoose />
-      <ServicesCare />
       <ServicesFeedback />
-      <ServicesFaq />
-      <CtaBanner
-        showCountryPanel={false}
-        backgroundImage="/image/background-image/around-the-world-landmarks-by-the-water.webp"
-      />
+      <ProcessChangeControl sectionHeaderStyle />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUp,
   Clock3,
-  Download,
   Mail,
   MapPin,
   MessageCircle,
@@ -11,6 +10,7 @@ import {
 import { useSiteSettings } from "../../features/site-settings/useSiteSettings";
 import { useServices } from "../../features/content/useContent";
 import { useCountryMarkets } from "../../features/countries/useCountryMarkets";
+import { brand } from "../../data/site.data";
 import {
   footerBrand,
   footerQuickLinks,
@@ -19,24 +19,41 @@ import {
 import SocialIcon from "./footer/SocialIcon";
 import CountryMapBadge from "./footer/CountryMapBadge";
 import { contentRailClass } from "../shared/section.styles";
+import "./footer-theme.css";
 
 const columnTitleClass =
-  "flex items-center gap-2 font-playfair text-[11px] font-bold uppercase tracking-[0.16em] text-[#93C5FD]";
+  "flex items-center gap-2 font-metal text-[13px] font-normal uppercase tracking-[0.18em] text-[#93C5FD]";
 
 const footerLinkClass =
-  "group flex min-h-8 items-center gap-2 font-inter text-sm leading-snug text-white/70 transition duration-300 hover:text-white";
+  "footer-nav-link group flex min-h-8 items-center gap-2 font-oswald text-sm font-medium uppercase tracking-[0.04em] leading-snug text-white/70 transition duration-300 hover:text-white";
 
 const contactItemClass =
-  "footer-contact-item group flex min-w-0 items-center gap-3.5 rounded-xl px-2.5 py-2 font-inter text-sm leading-snug text-white/75 transition duration-300 hover:bg-white/5 hover:text-white";
+  "footer-contact-item group flex min-w-0 items-center gap-3.5 rounded-xl px-2.5 py-2 font-oswald text-sm font-medium uppercase tracking-[0.04em] leading-snug text-white/75 transition duration-300 hover:bg-white/5 hover:text-white";
 
 const contactIconClass =
   "footer-contact-icon inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[0.85rem] border border-[#D9B85F] bg-[#D9B85F] text-[#030A10] transition duration-300";
 
 const legalLinkClass =
-  "font-inter text-[13px] text-white/45 transition hover:text-white";
+  "font-oswald text-[13px] uppercase tracking-[0.04em] text-white/45 transition hover:text-white";
+
+/** PayBlink placeholders shown only on the contact route. */
+const payblinkContact = {
+  email: "hello@payblink.com",
+  phone: "+1 (000) 000-0000",
+  whatsappHref: "https://wa.me/10000000000",
+} as const;
 
 export default function Footer() {
+  const location = useLocation();
+  const isContactPage =
+    location.pathname.replace(/\/+$/, "") === "/contact";
   const contact = useSiteSettings();
+  const displayEmail = isContactPage ? payblinkContact.email : contact.email;
+  const displayPhone = isContactPage ? payblinkContact.phone : contact.phone;
+  const displayWhatsapp = isContactPage
+    ? payblinkContact.whatsappHref
+    : contact.whatsappHref;
+  const brandName = footerBrand.name;
   const year = new Date().getFullYear();
   const footerServices = useServices().slice(0, 6);
   const footerCountries = useCountryMarkets().filter(
@@ -74,23 +91,42 @@ export default function Footer() {
           {/* Top columns */}
           <div className="grid gap-x-8 gap-y-10 pb-10 sm:grid-cols-2 sm:pb-12 lg:grid-cols-[1.25fr_0.7fr_1fr_1.15fr] lg:gap-x-10 xl:gap-x-14">
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+              <p className="ft-eyebrow">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]"
+                />
+                {brand.subtitle}
+                <span aria-hidden="true" className="h-px w-10 bg-white/15" />
+              </p>
               <Link
                 to="/"
-                className="inline-flex items-center gap-3 font-montserrat text-xl font-bold tracking-tight text-white transition hover:text-[#BFDBFE] sm:text-2xl"
+                className="ft-title mt-4 inline-flex items-center gap-3 transition hover:text-[#ffc50a]"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2B7CFF] to-[#0B3A6B] text-xs font-black text-white shadow-[0_12px_30px_rgba(8,35,72,0.45)] ring-1 ring-white/15">
-                  MT
+                <img
+                  src="/image/logo/nav-logo.webp"
+                  alt=""
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-11 w-11 rounded-2xl object-contain"
+                />
+                <span className="relative">
+                  <span className="ft-title-echo" aria-hidden="true">
+                    {brandName}
+                  </span>
+                  <span className="relative">{brandName}</span>
                 </span>
-                {footerBrand.name}
               </Link>
 
-              <p className="footer-description mt-4 max-w-sm font-inter text-sm leading-relaxed text-white/70">
+              <p className="footer-description mt-4 max-w-sm font-hand text-sm leading-relaxed text-white/70 [letter-spacing:0.03em] [word-spacing:0.08em]">
                 {footerBrand.description}
               </p>
 
               <Link
                 to="/contact"
-                className="footer-hero-button mt-5 inline-flex items-center justify-center gap-2 font-inter"
+                className="footer-hero-button mt-5 inline-flex items-center justify-center gap-2 font-hand font-light not-italic lowercase opacity-80 [letter-spacing:0.04em] [word-spacing:0.1em]"
               >
                 Start a Project
                 <ArrowRight size={16} aria-hidden="true" />
@@ -111,7 +147,7 @@ export default function Footer() {
                 ))}
               </div>
 
-              <p className="footer-availability mt-5 inline-flex items-center gap-2 rounded-full border border-[#D9B85F]/35 bg-[#D9B85F]/10 px-3.5 py-1.5 font-inter text-xs font-semibold">
+              <p className="footer-availability mt-5 inline-flex items-center gap-2 rounded-full border border-[#D9B85F]/35 bg-[#D9B85F]/10 px-3.5 py-1.5 font-hand text-sm font-normal not-italic lowercase [letter-spacing:0.03em] [word-spacing:0.08em]">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#D9B85F]"
                   aria-hidden="true"
@@ -166,7 +202,7 @@ export default function Footer() {
               </ul>
               <Link
                 to="/services"
-                className="footer-services-link mt-4 inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
+                className="footer-services-link mt-4 inline-flex items-center gap-1.5 font-hand text-sm font-normal not-italic lowercase [letter-spacing:0.04em] [word-spacing:0.1em] text-[#93C5FD] transition hover:text-white"
               >
                 All Services
                 <ArrowRight size={13} aria-hidden="true" />
@@ -184,23 +220,23 @@ export default function Footer() {
               <ul className="mt-4 grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
                 <li>
                   <a
-                    href={`mailto:${contact.email}`}
+                    href={`mailto:${displayEmail}`}
                     className={contactItemClass}
                   >
                     <span className={contactIconClass}>
                       <Mail size={10} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span className="footer-contact-value min-w-0 break-words">
-                      {contact.email}
+                      {displayEmail}
                     </span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href={contact.whatsappHref}
+                    href={displayWhatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`WhatsApp: ${contact.phone}`}
+                    aria-label={`WhatsApp: ${displayPhone}`}
                     className={contactItemClass}
                   >
                     <span className={contactIconClass}>
@@ -210,7 +246,7 @@ export default function Footer() {
                         aria-hidden="true"
                       />
                     </span>
-                    <span className="footer-contact-value">{contact.phone}</span>
+                    <span className="footer-contact-value">{displayPhone}</span>
                   </a>
                 </li>
                 <li className={contactItemClass}>
@@ -228,20 +264,11 @@ export default function Footer() {
                   <span className="footer-contact-value">{contact.location}</span>
                 </li>
               </ul>
-
-              <a
-                href="/mir-talal-cv.pdf"
-                download
-                className="footer-hero-button mt-4 inline-flex items-center gap-2 font-inter"
-              >
-                <Download size={16} aria-hidden="true" />
-                Download CV
-              </a>
             </div>
           </div>
 
           {/* Countries — previous clean layout */}
-          <div className="border-t border-white/10 py-6 sm:py-7">
+          <div className="footer-countries border-t border-white/10 py-6 sm:py-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h3 className={`${columnTitleClass} footer-section-title`}>
@@ -251,14 +278,14 @@ export default function Footer() {
                   />
                   Countries We Serve
                 </h3>
-                <p className="mt-1.5 max-w-md font-inter text-xs leading-relaxed text-white/50">
+                <p className="mt-1.5 max-w-md font-hand text-sm font-normal not-italic lowercase leading-relaxed text-white/50 [letter-spacing:0.04em] [word-spacing:0.1em]">
                   Some of the main markets I work with. Services are delivered
                   anywhere in the world.
                 </p>
               </div>
               <Link
                 to="/contact"
-                className="footer-work-anywhere-link group inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
+                className="footer-work-anywhere-link group inline-flex items-center gap-1.5 font-hand text-sm font-normal not-italic lowercase [letter-spacing:0.04em] [word-spacing:0.1em] text-[#93C5FD] transition hover:text-white"
               >
                 Work with me anywhere
                 <ArrowRight
@@ -293,8 +320,8 @@ export default function Footer() {
             className={`${contentRailClass} px-4 pt-6 pb-2 sm:px-6 sm:pt-7 lg:px-10`}
           >
             <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-inter text-[13px] text-white/45">
-                © {year} Mir Talal Baloch. All rights reserved.
+              <p className="font-oswald text-[13px] uppercase tracking-[0.04em] text-white/45">
+                © {year} {brandName}. All rights reserved.
               </p>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -323,7 +350,7 @@ export default function Footer() {
                   onClick={() =>
                     window.scrollTo({ top: 0, behavior: "smooth" })
                   }
-                  className="inline-flex items-center gap-1.5 font-inter text-[13px] text-white/45 transition hover:text-white"
+                  className="inline-flex items-center gap-1.5 font-oswald text-[13px] uppercase tracking-[0.04em] text-white/45 transition hover:text-white"
                 >
                   Back to top
                   <ArrowUp size={12} aria-hidden="true" />
@@ -340,10 +367,11 @@ export default function Footer() {
 
             <p
               className="
+                footer-wordmark
                 absolute inset-x-0 top-[8%]
                 select-none whitespace-nowrap px-2 text-center
-                font-montserrat font-black leading-none
-                tracking-[-0.045em]
+                font-oswald font-black uppercase leading-none
+                tracking-[0.01em]
                 text-[clamp(2.35rem,11.5vw,9.25rem)]
                 bg-gradient-to-b from-white/85 via-white/35 to-transparent
                 bg-clip-text text-transparent
@@ -351,7 +379,7 @@ export default function Footer() {
                 [-webkit-mask-image:linear-gradient(180deg,#000_0%,#000_40%,transparent_92%)]
               "
             >
-              Mir Talal Baloch
+              {brandName}
             </p>
           </div>
         </div>

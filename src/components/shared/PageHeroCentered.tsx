@@ -106,9 +106,9 @@ export default function PageHeroCentered({
 
       <div className={innerContainerClass + " relative " + pageHeroViewportContentClass}>
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-page-reveal">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#D6E4F7] bg-white/90 px-3.5 py-1.5 shadow-[0_4px_16px_rgba(15,48,91,0.06)] backdrop-blur-sm">
-            <EyebrowIcon size={14} aria-hidden="true" className="text-[#1670F5]" />
-            <span className="font-playfair text-[11px] font-semibold uppercase tracking-[0.16em] text-[#092f58] sm:text-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffc50a]/40 bg-[#0d0d0d]/90 px-3.5 py-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.4)] backdrop-blur-sm">
+            <EyebrowIcon size={14} aria-hidden="true" className="text-[#ffc50a]" />
+            <span className="font-oswald text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ffc50a] sm:text-xs">
               {eyebrow}
             </span>
           </span>

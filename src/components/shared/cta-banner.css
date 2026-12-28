@@ -1,0 +1,65 @@
+.cta-banner .outline-title:not(.section-header-title),
+#about-cta .outline-title.section-header-title {
+  font-size: clamp(20px, 2.8vw, 36px) !important;
+}
+
+/* SectionHeader variant inside the CTA banner — beats the shared
+   .section-header-title !important sizing. */
+.cta-banner .section-header .outline-title.section-header-title {
+  font-size: clamp(20px, 2.8vw, 36px) !important;
+}
+
+/* CTA copy stacks vertically — description sits below the title at
+   every breakpoint (shared header puts it beside the title on lg+). */
+.cta-banner .section-header,
+#about-cta .section-header {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1rem !important;
+}
+
+.cta-banner .section-header-description,
+#about-cta .section-header-description {
+  width: 100% !important;
+  max-width: 28rem !important;
+  flex: none !important;
+  font-size: 15px !important;
+  text-align: left !important;
+}
+
+@media (max-width: 640px) {
+  .cta-banner .section-header-description,
+  #about-cta .section-header-description {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-banner .outline-title:not(.section-header-title),
+  #about-cta .outline-title.section-header-title,
+  .cta-banner .section-header .outline-title.section-header-title {
+    font-size: clamp(18px, 4.5vw, 26px) !important;
+  }
+}
+
+@keyframes cta-banner-plus-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.7;
+  }
+}
+
+.cta-banner-plus {
+  animation: cta-banner-plus-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-banner-plus {
+    animation: none;
+  }
+}

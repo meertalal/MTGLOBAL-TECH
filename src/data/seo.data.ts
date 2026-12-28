@@ -56,14 +56,6 @@ export const routeSeo: Record<string, RouteSeo> = {
     type: "profile",
     breadcrumbs: [{ label: "About", path: "/about" }],
   },
-  "/process": {
-    title: "Our Development Process | Mir Talal",
-    description:
-      "A transparent five-step process covering discovery, planning, development, launch and ongoing support for turning ideas into reliable digital products.",
-    path: "/process",
-    image: "/image/og/process.png",
-    breadcrumbs: [{ label: "Process", path: "/process" }],
-  },
   "/contact": {
     title: "Contact Mir Talal | Start Your Project",
     description:

@@ -1,25 +1,22 @@
-import { NavLink } from "react-router-dom";
 import type { NavigationLink } from "../../../types/navigation";
-import { navLinkClassName } from "./nav.styles";
+import NavLink from "./NavLink";
 
 type NavLinksProps = {
   links: NavigationLink[];
-  mobile?: boolean;
+  currentRoute: string;
 };
-export default function NavLinks({ links, mobile = false }: NavLinksProps) {
+
+/** Center menu: links rendered from the single data array (DRY). */
+export default function NavLinks({ links, currentRoute }: NavLinksProps) {
   return (
-    <>
-      {links.map(({ label, href }) => (
-        <NavLink
-          key={href}
-          to={href}
-          end={href === "/"}
-          className={({ isActive }) => navLinkClassName(isActive, mobile)}
-          style={{ fontFamily: '"Oswald", sans-serif' }}
-        >
-          {label}
-        </NavLink>
-      ))}
-    </>
+    <nav aria-label="Primary navigation" className="min-w-0">
+      <ul className="flex list-none items-center gap-[1px]">
+        {links.map((link) => (
+          <li key={link.href}>
+            <NavLink {...link} currentRoute={currentRoute} />
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
