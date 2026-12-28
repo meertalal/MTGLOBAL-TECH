@@ -1,0 +1,202 @@
+/* Process page — services-page dark cinematic theme.
+   Section headings reuse .outline-title sized like the services page;
+   the FAQ cinematic header borrows the same eyebrow/description
+   treatment used under .homepage-motion. */
+
+.process-outline-title,
+#process-faq .outline-title {
+  font-size: clamp(26px, 4.5vw, 56px);
+}
+
+@media (max-width: 640px) {
+  .process-outline-title,
+  #process-faq .outline-title {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+}
+
+/* Tablet (768px-1024px): same scale as the services page headings. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .process-outline-title,
+  #process-faq .outline-title {
+    font-size: clamp(30px, 4.5vw, 64px);
+  }
+}
+
+/* FAQ + After Launch sections — match the dark home-page headers. */
+#process-faq,
+#after-launch {
+  background-color: #141414 !important;
+}
+
+#process-faq .fw-eyebrow,
+#after-launch .fw-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffc50a;
+}
+
+#process-faq .fw-description,
+#after-launch .fw-description {
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.7;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  word-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 767px) {
+  #process-faq .fw-description,
+  #after-launch .fw-description {
+    font-size: 15px;
+  }
+}
+
+/* Change-control track — animated marching dashes on the rail. */
+.pc-track-dash {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 197, 10, 0.9) 0 9px,
+    transparent 9px 22px
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  animation: pc-track-march 0.9s linear infinite;
+}
+
+@keyframes pc-track-march {
+  to {
+    background-position: 22px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-track-dash {
+    animation: none;
+  }
+}
+
+/* Change-control nodes — slow gold pulse ring. */
+.pc-node-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 197, 10, 0.55);
+  animation: pc-node-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pc-node-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-node-ring {
+    display: none;
+  }
+}
+
+/* After Launch CTA — handwritten label instead of the default Inter uppercase. */
+#after-launch .pal-cta {
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* After Launch — compact desktop height (this section only). */
+@media (min-width: 1024px) {
+  #after-launch {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  #after-launch .process-outline-title {
+    font-size: clamp(28px, 2.9vw, 56px);
+  }
+}
+
+/* After-launch arc timeline — draw + staggered step reveal. */
+.pal-arc-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+}
+
+.pal-in .pal-arc-path {
+  stroke-dashoffset: 0;
+}
+
+.pal-step {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 16px));
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pal-step-mobile {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pal-in .pal-step,
+.pal-in .pal-step-mobile {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.pal-in .pal-step-mobile {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pal-arc-path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .pal-step,
+  .pal-step-mobile {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+

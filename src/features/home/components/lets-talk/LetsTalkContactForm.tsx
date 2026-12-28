@@ -1,4 +1,5 @@
 import type { ChangeEvent, ReactNode, SelectHTMLAttributes } from "react";
+import { useLocation } from "react-router-dom";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { AppSelect } from "../../../../components/ui/AppSelect";
 import { optionsFromNodes } from "../../../../components/ui/selectOptions";
@@ -33,7 +34,7 @@ function SelectControl({
       value={String(value ?? "")}
       onChange={(next) => onChange?.({ target: { value: next } } as ChangeEvent<HTMLSelectElement>)}
       options={optionsFromNodes(children)}
-      triggerClassName="contact-country-trigger flex min-h-12 w-full items-center justify-between gap-2 rounded-full border-0 bg-white px-5 text-left font-inter text-[15px] text-[#10234b] outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#1670F5]/15"
+      triggerClassName="contact-country-trigger flex min-h-12 w-full items-center justify-between gap-2 rounded-full border border-white/15 bg-[#141414] px-5 text-left font-inter text-[15px] text-white outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#ffc50a]/15"
       menuClassName="contact-select-menu"
       indicatorStyle="arrow"
     />
@@ -55,12 +56,15 @@ export default function LetsTalkContactForm() {
     selectPhoneCountry,
     handleSubmit,
   } = useProjectStartForm();
+  const isContactPage =
+    useLocation().pathname.replace(/\/+$/, "") === "/contact";
 
   return (
     <form
+      id="contact-form"
       onSubmit={handleSubmit}
       noValidate
-      className="h-full rounded-[1.35rem] bg-[#EEF4FB] p-6 max-[420px]:p-4 sm:p-7 lg:p-8"
+      className="contact-form-surface h-full rounded-[1.5rem] border border-white/10 bg-[#222222] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.35)] max-[420px]:p-4 sm:p-7 lg:p-8"
       aria-label="Contact form"
     >
       <div className="grid grid-cols-1 gap-x-5 gap-y-3 min-[480px]:grid-cols-2">
@@ -215,8 +219,8 @@ export default function LetsTalkContactForm() {
         disabled={status === "loading"}
         className={`
           contact-form-action group mt-4 inline-flex min-h-12 items-center justify-center gap-2
-          rounded-full bg-[#092f58] px-7 font-inter text-sm font-semibold text-white
-          transition duration-200 hover:bg-[#0f3d6e]
+          rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414]
+          transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white
           disabled:cursor-not-allowed disabled:opacity-70
           max-[767px]:w-full
         `}
@@ -228,10 +232,10 @@ export default function LetsTalkContactForm() {
           </>
         ) : (
           <>
-            Send message
+            {isContactPage ? "Send Message" : "Send message"}
             <ArrowRight
               size={16}
-              className="transition group-hover:translate-x-0.5"
+              className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </>
@@ -243,8 +247,8 @@ export default function LetsTalkContactForm() {
           role="status"
           className={`mt-4 rounded-xl px-3 py-2 font-inter text-sm ${
             status === "success"
-              ? "bg-emerald-50 text-emerald-700"
-              : "bg-rose-50 text-rose-700"
+              ? "bg-emerald-500/15 text-emerald-300"
+              : "bg-rose-500/15 text-rose-300"
           }`}
         >
           {feedback}

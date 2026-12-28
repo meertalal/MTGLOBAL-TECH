@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import LinkButton from "../../../../components/ui/LinkButton";
+import Reveal from "../../../../components/shared/Reveal";
+import SectionHeader from "../../../../components/shared/SectionHeader";
 import { techToolCategories, techToolsCopy } from "../../data/tech-tools.data";
 import "./tech-tools.css";
 
@@ -55,17 +57,17 @@ function OrbitRing({
             className={`absolute -translate-x-1/2 -translate-y-1/2 ${nodeSizeClass}`}
             style={{ left: `${left}%`, top: `${top}%` }}
           >
-            <div className={`${faceClass} h-full w-full`}>
+            <div className={`${faceClass} group relative h-full w-full`}>
               <button
                 type="button"
                 onClick={() => onSelectCategory(tool.categoryIndex)}
                 title={`${tool.name} (${tool.categoryTitle})`}
                 aria-label={`${tool.name} — ${tool.categoryTitle}`}
                 className={[
-                  "tech-orbit-tool grid h-full w-full place-items-center rounded-full border bg-white p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:p-2",
+                  "tech-orbit-tool grid h-full w-full place-items-center rounded-full border bg-[#0d0d0d] p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:p-2",
                   isHighlighted
-                    ? "scale-110 border-[#E8D18A] shadow-[0_12px_28px_rgba(217,184,95,0.28)] ring-4 ring-[#E8D18A]/15"
-                    : "border-[#DCE8F8] shadow-[0_8px_22px_rgba(16,43,80,0.1)] hover:scale-105 hover:border-[#E8D18A] hover:shadow-[0_12px_26px_rgba(217,184,95,0.16)]",
+                    ? "scale-110 border-[#ffc50a] shadow-[0_12px_28px_rgba(255,197,10,0.28)] ring-4 ring-[#ffc50a]/15"
+                    : "border-white/10 shadow-[0_8px_22px_rgba(0,0,0,0.3)] hover:scale-105 hover:border-[#ffc50a] hover:shadow-[0_12px_26px_rgba(255,197,10,0.16)]",
                 ].join(" ")}
               >
                 {tool.image ? (
@@ -77,11 +79,14 @@ function OrbitRing({
                     className="h-[78%] w-[78%] object-contain"
                   />
                 ) : (
-                  <span                   className="font-sora text-xs font-bold text-[#102B50]">
+                  <span                   className="font-sora text-xs font-bold text-white">
                     {tool.name.slice(0, 2)}
                   </span>
                 )}
               </button>
+              <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#ffc50a]/30 bg-[#0d0d0d]/95 px-2 py-0.5 font-oswald text-[8px] font-semibold uppercase tracking-[0.14em] text-[#ffc50a] opacity-0 shadow-[0_8px_20px_rgba(0,0,0,0.5)] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-[9px]">
+                {tool.name}
+              </span>
             </div>
           </div>
         );
@@ -90,10 +95,26 @@ function OrbitRing({
   );
 }
 
+const CATEGORY_STEP_MS = 4500;
+
 export default function TechToolsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const active = techToolCategories[activeIndex] ?? techToolCategories[0];
   const ActiveIcon = active.Icon;
+
+  useEffect(() => {
+    if (paused || techToolCategories.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () =>
+        setActiveIndex(
+          (current) => (current + 1) % techToolCategories.length,
+        ),
+      CATEGORY_STEP_MS,
+    );
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   const goPrev = () =>
     setActiveIndex(
@@ -106,61 +127,65 @@ export default function TechToolsSection() {
     <section
       id="tech-tools"
       aria-labelledby="tech-tools-title"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#F7FAFF_0%,#F3F8FF_100%)] px-4 py-12 min-[480px]:px-5 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#1b1b1d] px-4 py-12 min-[480px]:px-5 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[12%] top-12 -z-10 h-72 w-72 rounded-full bg-[#DCEBFF]/70 blur-3xl"
-      />
-
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 xl:max-w-[1440px] xl:grid-cols-[minmax(0,32rem)_minmax(22rem,1fr)] xl:gap-8 2xl:max-w-[1600px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-10 xl:max-w-[1440px] xl:grid-cols-[minmax(0,32rem)_minmax(22rem,1fr)] xl:gap-8 2xl:max-w-[1600px]">
+        <Reveal>
         <div className="relative z-10 min-w-0">
-          <div className="flex items-center gap-3">
-            {/* Technologies eyebrow removed */}
-
-          </div>
-          <h2
-            id="tech-tools-title"
-            className="mt-3 max-w-xl font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#102B50] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]"
-          >
-            {techToolsCopy.title}
-          </h2>
-          <p className="tech-tools-description text-section-subtitle mt-3 max-w-md text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-base">
-            {techToolsCopy.description}
-          </p>
-          <LinkButton
+          <SectionHeader
+            titleId="tech-tools-title"
+            eyebrow={techToolsCopy.eyebrow}
+            title={techToolsCopy.title}
+            description={techToolsCopy.description}
+          />
+          <Link
             to="/contact"
-            showArrow
-            className="contact-action-match tech-tools-cta mt-8 !min-h-11 !w-full !rounded-full !border-[#E8D18A] !bg-[#E8D18A] !px-5 !text-sm !font-semibold !normal-case !tracking-normal !text-[#030A10] !shadow-none hover:!border-[#E8D18A] hover:!bg-[#E8D18A] hover:!text-[#030A10] hover:!shadow-none max-[1024px]:!min-h-10 max-[1024px]:!w-auto max-[1024px]:!flex-1 max-[1024px]:!px-2.5 max-[1024px]:!text-[11px] min-[768px]:max-[1024px]:!min-h-[52px] min-[768px]:max-[1024px]:!px-5 min-[768px]:max-[1024px]:!text-[13px] min-[1025px]:!w-auto min-[1025px]:!min-h-11 min-[1025px]:!px-6 min-[1025px]:!text-sm min-[1025px]:[&>svg]:h-4 min-[1025px]:[&>svg]:w-4"
+            className="contact-form-action group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white max-[767px]:w-full"
           >
             Contact us
-          </LinkButton>
+            <ArrowRight
+              size={16}
+              className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
 
           <dl className="mt-8 grid w-full max-w-md grid-cols-3 gap-3 sm:gap-4">
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="tech-stat rounded-2xl border border-[#E2ECF8] bg-white/80 px-3.5 py-3 text-center shadow-[0_8px_22px_rgba(15,48,91,0.04)]"
+                className="tt-stat rounded-2xl border border-white/10 bg-[#0d0d0d] px-3.5 py-3 text-center"
               >
-                <dt className="font-sora text-2xl font-bold tracking-tight text-[#102B50] sm:text-3xl">
+                <dt className="tt-stat-value font-oswald text-2xl font-bold tracking-tight text-[#ffc50a] sm:text-3xl">
                   {stat.value}
                 </dt>
-                <dd className="mt-1 font-inter text-xs text-[#526987] sm:text-sm">
+                <dd className="tt-stat-label mt-1 font-oswald text-[10px] font-medium uppercase tracking-[0.14em] text-white/45 sm:text-[11px]">
                   {stat.label}
                 </dd>
               </div>
             ))}
           </dl>
         </div>
+        </Reveal>
 
+        <Reveal delay={120}>
         <div className="tech-orbit-canvas relative mx-auto aspect-square w-full max-w-[22rem] min-[480px]:max-w-[26rem] sm:max-w-[30rem] lg:max-w-[33rem]">
+          {/* Film-frame corner ticks */}
+          <i className="tt-tick tt-tick--tl" aria-hidden="true" />
+          <i className="tt-tick tt-tick--tr" aria-hidden="true" />
+          <i className="tt-tick tt-tick--bl" aria-hidden="true" />
+          <i className="tt-tick tt-tick--br" aria-hidden="true" />
           <div
             aria-hidden="true"
-            className="tech-orbit-track pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-[#DFECFC]/90 shadow-[inset_0_0_40px_rgba(217,184,95,0.08)] sm:border-[16px]"
+            className="tech-orbit-track pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-white/10 shadow-[inset_0_0_40px_rgba(255,197,10,0.08)] sm:border-[16px]"
           />
           <div
             aria-hidden="true"
-            className="tech-orbit-divider pointer-events-none absolute inset-[25.5%] rounded-full border border-dashed border-[#C8B875]"
+            className="tech-orbit-divider pointer-events-none absolute inset-[25.5%] rounded-full border border-dashed border-[#ffc50a]"
           />
 
           <OrbitRing
@@ -187,7 +212,7 @@ export default function TechToolsSection() {
             type="button"
             onClick={goPrev}
             aria-label="Previous technology category"
-            className="tech-orbit-arrow absolute -left-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#E8D18A] bg-[#E8D18A] text-[#030A10] transition-colors hover:bg-[#E8D18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:-left-16"
+            className="tech-orbit-arrow absolute -left-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#ffc50a] bg-[#ffc50a] text-[#141414] transition-colors hover:bg-[#ffc50a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:-left-16"
           >
             <ArrowLeft size={17} aria-hidden="true" />
           </button>
@@ -195,25 +220,66 @@ export default function TechToolsSection() {
             type="button"
             onClick={goNext}
             aria-label="Next technology category"
-            className="tech-orbit-arrow absolute -right-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#E8D18A] bg-[#E8D18A] text-[#030A10] transition-colors hover:bg-[#E8D18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:-right-16"
+            className="tech-orbit-arrow absolute -right-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#ffc50a] bg-[#ffc50a] text-[#141414] transition-colors hover:bg-[#ffc50a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:-right-16"
           >
             <ArrowRight size={17} aria-hidden="true" />
           </button>
 
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#DCE8F8] bg-white/95 px-2 text-center shadow-[0_16px_40px_rgba(9,47,88,0.14)] backdrop-blur-md sm:h-28 sm:w-28">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8D18A] text-[#030A10]">
+            <div className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#ffc50a]/25 bg-[#0d0d0d]/95 px-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.45),0_0_34px_rgba(255,197,10,0.08)] backdrop-blur-md sm:h-28 sm:w-28">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414]">
                 <ActiveIcon size={16} strokeWidth={2} aria-hidden="true" />
               </span>
-              <span className="mt-1.5 line-clamp-1 font-sora text-[10px] font-bold text-[#102B50] sm:text-[11px]">
-                {active.title.split(" ")[0]}
+              <span className="mt-1.5 line-clamp-2 font-oswald text-[10px] font-bold uppercase leading-tight tracking-wide text-[#f5f2ea] sm:text-[11px]">
+                {active.title}
               </span>
-              <span className="font-inter text-[9px] font-medium text-[#64748B] sm:text-[10px]">
+              <span className="font-oswald text-[9px] font-medium uppercase tracking-[0.18em] text-[#ffc50a]/80 sm:text-[10px]">
                 {active.tools.length} Tools
               </span>
             </div>
           </div>
         </div>
+
+        {/* Active category counter */}
+        <p className="tt-cat-counter mt-5 flex items-center justify-center gap-3 font-oswald text-[11px] font-semibold uppercase tracking-[0.25em]">
+          <span className="text-[#ffc50a]">
+            {String(activeIndex + 1).padStart(2, "0")}
+            <span aria-hidden="true" className="mx-1.5 text-[#f5f2ea]/30">—</span>
+            {String(techToolCategories.length).padStart(2, "0")}
+          </span>
+          <span aria-hidden="true" className="h-px w-8 bg-[#ffc50a]/40" />
+          <span className="text-[#f5f2ea]/50">{active.title}</span>
+        </p>
+
+        {/* Category dots + autoplay progress */}
+        <div className="mt-4 flex flex-col items-center gap-3">
+          <div className="flex items-center gap-2">
+            {techToolCategories.map((category, index) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show ${category.title}`}
+                aria-current={index === activeIndex}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  index === activeIndex
+                    ? "w-6 bg-[#ffc50a]"
+                    : "w-1.5 bg-white/20 hover:bg-[#ffc50a]/60"
+                }`}
+              />
+            ))}
+          </div>
+          <div
+            className={`tt-cat-progress h-[2px] w-full max-w-[300px] overflow-hidden rounded-full bg-white/10 ${paused ? "tt-cat-progress--paused" : ""}`}
+            aria-hidden="true"
+          >
+            <span
+              key={activeIndex}
+              className="tt-cat-progress-fill block h-full w-full origin-left bg-gradient-to-r from-[#b8860b] via-[#ffc50a] to-[#ffe08a]"
+            />
+          </div>
+        </div>
+        </Reveal>
 
       </div>
     </section>

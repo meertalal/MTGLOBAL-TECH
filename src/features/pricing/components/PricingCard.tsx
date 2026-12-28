@@ -66,7 +66,7 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
   return (
     <article
       className={[
-        "relative flex h-full flex-col rounded-[20px] p-6 transition-[transform,box-shadow] duration-300 ease-out sm:rounded-[22px] sm:p-8",
+        "pricing-card relative flex h-full flex-col rounded-[20px] p-6 transition-[transform,box-shadow] duration-300 ease-out sm:rounded-[22px] sm:p-8",
         plan.featured
           ? "pricing-card-featured bg-white ring-1 ring-[#D9E7FB]"
           : "bg-[#F7FAFF] ring-1 ring-[#E2ECF9]",
@@ -89,21 +89,21 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
         </span>
 
         {plan.badge && (
-          <span className="inline-flex items-center rounded-full bg-[#EAF2FF] px-3 py-1 font-inter text-[11px] font-semibold tracking-[0.01em] text-[#092F58] ring-1 ring-[#D9E7FB]">
+          <span className="pricing-badge inline-flex items-center rounded-full bg-[#EAF2FF] px-3 py-1 font-inter text-[11px] font-semibold tracking-[0.01em] text-[#092F58] ring-1 ring-[#D9E7FB]">
             {plan.badge}
           </span>
         )}
       </div>
 
-      <h3 className="mt-5 font-poppins text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-[#10234B] sm:text-[1.35rem]">
+      <h3 className="pricing-plan-name mt-5 font-poppins text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-[#10234B] sm:text-[1.35rem]">
         {plan.name}
       </h3>
-      <p className="mt-1 font-inter text-[13.5px] leading-relaxed text-[#526987] sm:text-sm md:min-h-[2.75rem]">
+      <p className="pricing-plan-desc mt-1 font-inter text-[13.5px] leading-relaxed text-[#526987] sm:text-sm md:min-h-[2.75rem]">
         {plan.description}
       </p>
 
       <div className="mt-6 flex items-baseline gap-1.5">
-        <span className="font-poppins text-[2.35rem] font-semibold leading-none tracking-[-0.03em] text-[#092F58] tabular-nums sm:text-[2.7rem]">
+        <span className="pricing-price font-poppins text-[2.35rem] font-semibold leading-none tracking-[-0.03em] text-[#092F58] tabular-nums sm:text-[2.7rem]">
           {formattedPrice}
         </span>
         {plan.originalPrice !== undefined && plan.originalPrice > plan.price && (
@@ -116,12 +116,12 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
             }).format(plan.originalPrice)}
           </s>
         )}
-        <span className="font-inter text-xs font-normal text-[#64748B] sm:text-[13px]">
+        <span className="pricing-price-interval font-inter text-xs font-normal text-[#64748B] sm:text-[13px]">
           {plan.priceInterval}
         </span>
       </div>
       {(plan.alternatePrice || plan.minBillableHours || plan.estimatedHours) && (
-        <p className="mt-2 font-inter text-sm font-medium text-[#526987]">
+        <p className="pricing-plan-meta mt-2 font-inter text-sm font-medium text-[#526987]">
           {[
             plan.alternatePrice,
             plan.minBillableHours ? `Minimum ${plan.minBillableHours} hours` : "",
@@ -132,11 +132,11 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
 
       <div className="my-5 h-px w-full bg-[#D9E7FB]" role="separator" />
 
-      <p className="font-inter text-xs font-semibold tracking-[0.01em] text-[#10234B] sm:text-[13px]">
+      <p className="pricing-features-heading font-inter text-xs font-semibold tracking-[0.01em] text-[#10234B] sm:text-[13px]">
         {plan.featuresHeading}
       </p>
 
-      <ul className="mb-6 mt-3 space-y-2.5">
+      <ul className="pricing-features mb-6 mt-3 space-y-2.5">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
             <span className="mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5]">
@@ -152,7 +152,7 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
       <div className="mt-auto">
         <Link
           to={ctaTarget}
-          className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#092F58] px-6 py-3 font-inter text-[13.5px] font-semibold text-white no-underline transition-colors duration-200 hover:bg-[#1670F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8]"
+          className="pricing-card-cta inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#092F58] px-6 py-3 font-inter text-[13.5px] font-semibold text-white no-underline transition-colors duration-200 hover:bg-[#1670F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8]"
         >
           {plan.ctaLabel}
         </Link>

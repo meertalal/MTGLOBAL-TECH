@@ -1,0 +1,115 @@
+/* Scoped size override for the "Tell Me About Your Experience" heading only —
+   smaller than the global .outline-title clamp used elsewhere. */
+.outline-title.services-feedback-title {
+  font-size: clamp(24px, 4vw, 48px);
+}
+
+@media (max-width: 640px) {
+  .outline-title.services-feedback-title {
+    font-size: clamp(20px, 5vw, 26px);
+  }
+}
+
+/* Send Feedback button — exact same treatment as the home "Send message"
+   (.contact-form-action) pill, including hover and arrow circle. */
+#client-feedback .contact-form-action {
+  min-height: 3rem !important;
+  border-radius: 9999px !important;
+  background: #ffc50a !important;
+  color: #141414 !important;
+  border: 1px solid color-mix(in srgb, #ffffff 14%, transparent) !important;
+  font-family: "Oswald", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+
+#client-feedback .contact-form-action:not(:disabled):hover {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border-color: #ffc50a !important;
+}
+
+#client-feedback .contact-form-action svg {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 6px;
+  border-radius: 9999px;
+  background: #141414;
+  color: #ffffff;
+}
+
+#client-feedback .contact-form-action:disabled {
+  opacity: 0.6 !important;
+}
+
+/* Tablet only (768px-1023px): stacked header, larger track-record card. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  /* 64px gap below the "Fixed, transparent quotes" banner: the included
+     section keeps its 56px bottom padding, so only 8px is needed here. */
+  #client-feedback {
+    padding-top: 8px !important;
+  }
+
+  /* Header — eyebrow, heading, description stacked and centered. */
+  #client-feedback header:not(.section-header) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+  }
+
+  #client-feedback header:not(.section-header) > * + * {
+    margin-top: 20px !important;
+  }
+
+  #client-feedback .services-feedback-eyebrow {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.28em !important;
+  }
+
+  #client-feedback .outline-title.services-feedback-title {
+    font-size: clamp(30px, 4.5vw, 64px) !important;
+    line-height: 1.02 !important;
+  }
+
+  #client-feedback .services-feedback-desc {
+    max-width: 620px !important;
+    font-size: 17px !important;
+  }
+
+  /* Track record card — centered, 700px max, 40px padding. */
+  #client-feedback .services-feedback-stats {
+    width: 100% !important;
+    max-width: 700px !important;
+    margin-inline: auto !important;
+    padding: 40px !important;
+  }
+
+  #client-feedback .services-feedback-stats-grid {
+    gap: 32px !important;
+  }
+
+  #client-feedback .services-feedback-stat-value {
+    font-size: 60px !important;
+  }
+
+  #client-feedback .services-feedback-stat-label {
+    font-size: 20px !important;
+  }
+
+  #client-feedback .services-feedback-stars {
+    font-size: 20px !important;
+  }
+
+  #client-feedback .services-feedback-meta-label {
+    font-size: 14px !important;
+  }
+
+  #client-feedback .services-feedback-note {
+    font-size: 20px !important;
+  }
+}

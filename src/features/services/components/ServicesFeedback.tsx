@@ -1,14 +1,16 @@
 import { useState, type FormEvent } from "react";
 import {
+  ArrowRight,
+  Clock3,
   LoaderCircle,
+  Mail,
+  MapPin,
+  MessageCircle,
   MessageSquareQuote,
-  Quote,
-  Send,
   Star,
 } from "lucide-react";
-import { useServices, useTestimonials } from "../../content/useContent";
+import { useServices } from "../../content/useContent";
 import { servicesFeedbackCopy } from "../data/services-page.data";
-import SectionHeading from "../../../components/shared/SectionHeading";
 import Reveal from "../../../components/shared/Reveal";
 import {
   innerContainerClass,
@@ -16,28 +18,31 @@ import {
 } from "../../../components/shared/section.styles";
 import { submitFeedback } from "../../feedback/feedback.service";
 import { AppSelect } from "../../../components/ui/AppSelect";
-import { useApprovedFeedback } from "../../feedback/useApprovedFeedback";
+import { useSiteSettings } from "../../site-settings/useSiteSettings";
+import SectionHeader from "../../../components/shared/SectionHeader";
+import "../services-feedback.css";
 
 const fieldClass =
-  "w-full min-h-11 rounded-xl border border-slate-200 bg-[#F7FAFF] px-3.5 py-3 text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 sm:text-sm";
+  "w-full min-h-11 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 font-hand text-[15px] tracking-[0.04em] [word-spacing:0.06em] text-white outline-none transition placeholder:text-white/35 focus:border-[#ffc50a]/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-[#ffc50a]/20 sm:text-sm";
+
+const selectTriggerClass =
+  "flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-left font-hand text-[15px] font-light tracking-[0.08em] [word-spacing:0.08em] text-white outline-none transition hover:border-[#ffc50a]/40 focus-visible:border-[#ffc50a] focus-visible:ring-4 focus-visible:ring-[#ffc50a]/15 disabled:cursor-not-allowed disabled:opacity-60";
+
+const labelClass =
+  "mb-1.5 block font-oswald text-[11px] font-light uppercase tracking-[0.1em] [word-spacing:0.08em] text-white/70 sm:text-xs";
 
 const initialForm = { fullName: "", email: "", company: "", designation: "", service: "", message: "" };
 
+const projectStats = [
+  { value: "5+", label: "Years of experience" },
+  { value: "100+", label: "Projects delivered" },
+  { value: "10+", label: "Global markets" },
+  { value: "6", label: "Core services" },
+] as const;
+
 export default function ServicesFeedback() {
   const services = useServices();
-  const testimonials = useTestimonials();
-  const approvedFeedback = useApprovedFeedback();
-  const approvedCards = approvedFeedback.map((item) => ({
-    id: `feedback-${item.id}`,
-    author: item.author,
-    role: item.role || item.service_title,
-    company: item.company,
-    quote: item.message,
-    avatar: item.avatar || "/image/profile.webp",
-    rating: item.rating,
-  }));
-  const clients = [...approvedCards, ...testimonials].slice(0, 8);
-  const featured = approvedCards[0] ?? testimonials[1] ?? testimonials[0];
+  const contact = useSiteSettings();
   const [form, setForm] = useState(initialForm);
   const [rating, setRating] = useState(5);
   const [hovered, setHovered] = useState(0);
@@ -102,113 +107,130 @@ export default function ServicesFeedback() {
     <section
       id="client-feedback"
       aria-labelledby="client-feedback-title"
-      className={`${innerSectionClass} bg-[#EAF2FF]`}
+      className={`${innerSectionClass} relative isolate scroll-mt-20 overflow-hidden bg-[#0d0d0d] sm:scroll-mt-24`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-8 h-64 w-64 rounded-full bg-white/60 blur-3xl motion-safe:animate-float-soft"
+        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#ffc50a]/[0.05] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#DCE9FF]/70 blur-3xl"
+        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-white/[0.03] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-0 h-56 w-[42rem] -translate-x-1/2 rounded-full bg-[#ffc50a]/[0.05] blur-3xl"
       />
 
-      <div
-        className={`relative z-10 ${innerContainerClass} grid items-start gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16`}
-      >
+      <div className={`relative z-10 ${innerContainerClass}`}>
         <Reveal>
-          <SectionHeading
+          <SectionHeader
             titleId="client-feedback-title"
-            align="left"
             eyebrow={servicesFeedbackCopy.eyebrow}
             title={servicesFeedbackCopy.title}
             description={servicesFeedbackCopy.description}
-            className="mb-6 sm:mb-8"
           />
+        </Reveal>
 
-          {featured ? <div className="relative overflow-hidden rounded-[1.75rem] border border-[#E6EEF9] bg-white p-6 shadow-[0_18px_50px_rgba(15,48,91,0.08)] sm:p-7">
-            <Quote
-              size={72}
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-3 -top-3 text-[#EAF2FF]"
-            />
+        <div className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-[#141414] shadow-[0_30px_80px_rgba(0,0,0,0.5)] lg:mt-12">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#ffc50a]/70 to-transparent"
+          />
+          <div className="grid lg:grid-cols-2">
+          <Reveal className="h-full">
+          <div className="services-feedback-stats relative flex h-full flex-col justify-center p-7 sm:p-9 lg:p-10">
+            <div className="services-feedback-meta-row flex items-center justify-between gap-3">
+              <span
+                aria-hidden="true"
+                className="services-feedback-stars flex items-center gap-1 text-sm text-[#ffc50a]"
+              >
+                {"★★★★★"}
+              </span>
+              <span className="services-feedback-meta-label font-oswald text-[10px] font-normal uppercase tracking-[0.3em] text-white/30">
+                Project track record
+              </span>
+            </div>
 
-            <div
-              className="relative flex items-center gap-0.5 text-[#FBBF24]"
-              aria-label={`${featured.rating} out of 5 stars`}
-            >
-              {Array.from({ length: featured.rating }).map((_, starIndex) => (
-                <Star
-                  key={starIndex}
-                  size={15}
-                  fill="currentColor"
-                  strokeWidth={0}
-                  aria-hidden="true"
-                />
+            <div className="services-feedback-stats-grid mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-8">
+              {projectStats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="services-feedback-stat-value font-oswald text-4xl font-medium uppercase leading-none tracking-tight text-[#ffc50a] sm:text-5xl">
+                    {stat.value}
+                  </p>
+                  <p className="services-feedback-stat-label mt-2 font-hand text-[15px] leading-snug tracking-[0.03em] [word-spacing:0.08em] text-white/55">
+                    {stat.label}
+                  </p>
+                </div>
               ))}
             </div>
 
-            <blockquote className="relative mt-4 font-inter text-sm leading-relaxed text-[#334155] sm:text-base">
-              {featured.quote}
-            </blockquote>
-
-            <div className="relative mt-6 flex items-center gap-3 border-t border-[#E6EEF9] pt-5">
-              <img
-                src={featured.avatar}
-                alt={featured.author}
-                loading="lazy"
-                decoding="async"
-                width={48}
-                height={48}
-                className="h-12 w-12 rounded-full object-cover ring-2 ring-[#DCE9FF]"
-              />
-              <div className="min-w-0">
-                <p className="font-montserrat text-sm font-bold text-[#10234B]">
-                  {featured.author}
-                </p>
-                <p className="font-inter text-xs text-[#526987]">
-                  {featured.role}, {featured.company}
-                </p>
-              </div>
-            </div>
-          </div> : <div className="rounded-[1.75rem] border border-[#E6EEF9] bg-white p-6 text-sm text-[#526987]">Client feedback will appear here after approval.</div>}
-
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <div className="flex -space-x-2.5">
-              {clients.map((client) => (
-                <img
-                  key={client.id}
-                  src={client.avatar}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width={36}
-                  height={36}
-                  className="h-9 w-9 rounded-full object-cover ring-2 ring-white"
-                />
-              ))}
-            </div>
-            <p className="font-inter text-xs font-medium text-[#526987] sm:text-sm">
-              Feedback shared by clients after project delivery.
+            <p className="services-feedback-note mt-8 border-t border-white/10 pt-5 font-hand text-[15px] leading-snug tracking-[0.03em] [word-spacing:0.08em] text-white/55">
+              Every project is delivered with clear communication, modern
+              engineering and measurable results.
             </p>
+
+            <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
+              <p className="font-oswald text-[10px] font-normal uppercase tracking-[0.3em] text-[#ffc50a]/80">
+                Get in touch
+              </p>
+              <ul className="mt-4 space-y-3">
+                <li>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="group flex items-center gap-3 font-hand text-[15px] tracking-[0.03em] [word-spacing:0.08em] text-white/70 transition hover:text-white"
+                  >
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffc50a]/25 bg-[#ffc50a]/10 text-[#ffc50a]">
+                      <Mail size={14} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 break-all">{contact.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center gap-3 font-hand text-[15px] tracking-[0.03em] [word-spacing:0.08em] text-white/70 transition hover:text-white"
+                  >
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffc50a]/25 bg-[#ffc50a]/10 text-[#ffc50a]">
+                      <MessageCircle size={14} aria-hidden="true" />
+                    </span>
+                    <span>{contact.phone}</span>
+                  </a>
+                </li>
+                <li className="flex items-center gap-3 font-hand text-[15px] tracking-[0.03em] [word-spacing:0.08em] text-white/70">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffc50a]/25 bg-[#ffc50a]/10 text-[#ffc50a]">
+                    <Clock3 size={14} aria-hidden="true" />
+                  </span>
+                  <span>{contact.hours}</span>
+                </li>
+                <li className="flex items-center gap-3 font-hand text-[15px] tracking-[0.03em] [word-spacing:0.08em] text-white/70">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#ffc50a]/25 bg-[#ffc50a]/10 text-[#ffc50a]">
+                    <MapPin size={14} aria-hidden="true" />
+                  </span>
+                  <span>{contact.location}</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </Reveal>
 
-        <Reveal delay={140}>
+        <Reveal delay={140} className="h-full">
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[1.75rem] border border-[#E6EEF9] bg-white p-5 shadow-[0_18px_50px_rgba(15,48,91,0.08)] sm:p-7 lg:p-8"
+            className="relative flex h-full flex-col border-t border-white/[0.08] p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-9"
           >
             <div className="mb-6 flex items-start gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5]">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414] shadow-[0_8px_20px_rgba(255,197,10,0.25)]">
                 <MessageSquareQuote size={20} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="font-montserrat text-xl font-bold text-[#10234B] sm:text-2xl">
+                <h3 className="font-oswald text-xs font-light uppercase tracking-[0.06em] [word-spacing:0.1em] text-white sm:text-sm">
                   {servicesFeedbackCopy.formTitle}
                 </h3>
-                <p className="mt-1 font-inter text-sm text-slate-500">
+                <p className="mt-1 font-hand text-sm tracking-[0.03em] [word-spacing:0.08em] text-white/50">
                   {servicesFeedbackCopy.formSubtitle}
                 </p>
               </div>
@@ -216,7 +238,7 @@ export default function ServicesFeedback() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Your Name *
                 </span>
                 <input
@@ -233,7 +255,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Email Address *
                 </span>
                 <input
@@ -249,7 +271,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Organization / Company
                 </span>
                 <input
@@ -263,7 +285,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Designation
                 </span>
                 <input
@@ -279,7 +301,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Service Provided
                 </span>
                 <AppSelect
@@ -288,11 +310,15 @@ export default function ServicesFeedback() {
                   value={form.service}
                   onChange={(value) => updateField("service", value)}
                   options={[{ value: "", label: "Select a service" }, ...services.map((service) => ({ value: service.title, label: service.title }))]}
+                  triggerClassName={selectTriggerClass}
+                  optionClassName="font-hand font-light tracking-[0.08em] [word-spacing:0.08em]"
+                  indicatorClassName="text-[#ffc50a]"
+                  menuTheme="dark"
                 />
               </label>
 
               <fieldset className="sm:col-span-2">
-                <legend className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <legend className={labelClass}>
                   Your Rating *
                 </legend>
                 <div
@@ -314,7 +340,7 @@ export default function ServicesFeedback() {
                         onFocus={() => setHovered(value)}
                         onBlur={() => setHovered(0)}
                         onClick={() => setRating(value)}
-                        className="rounded-lg p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1670F5] focus-visible:ring-offset-2"
+                        className="rounded-lg p-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc50a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
                       >
                         <Star
                           size={26}
@@ -322,20 +348,20 @@ export default function ServicesFeedback() {
                           fill={active ? "currentColor" : "none"}
                           strokeWidth={1.6}
                           className={`transition ${
-                            active ? "text-[#FBBF24]" : "text-[#C9D8EA]"
+                            active ? "text-[#ffc50a]" : "text-white/20"
                           }`}
                         />
                       </button>
                     );
                   })}
-                  <span className="ml-2 font-inter text-sm font-semibold text-[#10234B]">
+                  <span className="ml-2 font-oswald text-sm font-light uppercase tracking-[0.1em] [word-spacing:0.08em] text-white">
                     {rating} of 5
                   </span>
                 </div>
               </fieldset>
 
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={labelClass}>
                   Your Feedback *
                 </span>
                 <textarea
@@ -352,7 +378,7 @@ export default function ServicesFeedback() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="group mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#092f58] px-5 font-inter text-sm font-bold text-white transition hover:bg-[#0f3d6e] disabled:cursor-not-allowed disabled:opacity-70"
+              className="contact-form-action group mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white disabled:cursor-not-allowed disabled:opacity-70 max-[767px]:w-full"
             >
               {status === "loading" ? (
                 <>
@@ -362,9 +388,9 @@ export default function ServicesFeedback() {
               ) : (
                 <>
                   Send Feedback
-                  <Send
+                  <ArrowRight
                     size={16}
-                    className="transition group-hover:translate-x-1"
+                    className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </>
@@ -374,10 +400,10 @@ export default function ServicesFeedback() {
             {notice && (
               <p
                 role="status"
-                className={`mt-4 rounded-xl px-3 py-2 text-sm ${
+                className={`mt-4 rounded-xl px-3 py-2 font-hand text-[15px] tracking-[0.03em] [word-spacing:0.08em] ${
                   status === "success"
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-rose-50 text-rose-700"
+                    ? "bg-emerald-400/10 text-emerald-300"
+                    : "bg-rose-400/10 text-rose-300"
                 }`}
               >
                 {notice}
@@ -385,6 +411,8 @@ export default function ServicesFeedback() {
             )}
           </form>
         </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

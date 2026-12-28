@@ -44,6 +44,7 @@ export function useReviewCarousel(count: number) {
   return {
     index: visibleIndex,
     columns,
+    paused,
     pause: () => setPaused(true),
     resume: () => setPaused(false),
     previous: () => step(-1),

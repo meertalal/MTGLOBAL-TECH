@@ -1,74 +1,86 @@
+import { ChevronRight } from "lucide-react";
 import Reveal from "../../../../components/shared/Reveal";
 import SectionHeader from "../../../../components/shared/SectionHeader";
-import {
-  innerContainerClass,
-  innerSectionClass,
-} from "../../../../components/shared/section.styles";
+import { innerContainerClass } from "../../../../components/shared/section.styles";
 import {
   workingProcessCopy,
   workingProcessSteps,
-  type WorkingProcessStep,
 } from "../../data/working-process.data";
 
-function WorkProcessStepItem({ step, title, description, Icon }: WorkingProcessStep) {
-  return (
-    <li className="group flex flex-col items-center text-center">
-      <div className="process-step-icon relative z-[1] inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1670F5] to-[#092f58] text-white ring-8 ring-[#F7FAFF] shadow-[0_12px_28px_rgba(22,112,245,0.24)] transition-transform duration-300 group-hover:-translate-y-1">
-        <Icon size={30} strokeWidth={1.9} aria-hidden="true" />
-        <span className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#F7FAFF] bg-[#092F58] font-inter text-[11px] font-bold tabular-nums text-white shadow-xs">
-          {step}
-        </span>
-      </div>
-
-      <h3 className="mt-5 font-montserrat text-lg font-bold leading-snug text-[#10234B]">
-        {title}
-      </h3>
-      <p className="hero-description text-section-subtitle mt-2 max-w-[16rem] text-sm leading-relaxed text-[#526987] uppercase">
-        {description}
-      </p>
-    </li>
-  );
-}
-
-/**
- * Working Process — out of outer card, matching site SectionHeader and blue/navy theme.
- */
 export default function WorkingProcessSection() {
   return (
     <section
       id="process"
       aria-labelledby="working-process-title"
-      className={`
-        ${innerSectionClass}
-        bg-[#F7FAFF]
-        2xl:px-16
-        min-[1920px]:px-20
-        min-[2560px]:px-24
-      `}
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#141414] px-4 py-12 min-[480px]:px-5 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
     >
       <div className={`relative z-10 ${innerContainerClass}`}>
-        <Reveal className="[&>header]:mb-0">
+        <Reveal>
           <SectionHeader
             titleId="working-process-title"
-
+            eyebrow={workingProcessCopy.eyebrow}
             title={workingProcessCopy.title}
             description={workingProcessCopy.description}
-            descriptionClassName="text-section-subtitle"
           />
         </Reveal>
 
-        <Reveal delay={100}>
-          <div className="relative mt-10 sm:mt-12 lg:mt-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-[12.5%] top-10 hidden h-px bg-[#D6E4F7] lg:block"
-            />
+        <Reveal delay={120}>
+          <div className="wp-reel relative mt-12 rounded-2xl border border-white/10 bg-[#0d0d0d] lg:mt-14">
+            <span aria-hidden="true" className="cine-tick cine-tick--tl" />
+            <span aria-hidden="true" className="cine-tick cine-tick--tr" />
+            <span aria-hidden="true" className="cine-tick cine-tick--bl" />
+            <span aria-hidden="true" className="cine-tick cine-tick--br" />
 
-            <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 xl:gap-8">
+            {/* Reel slate label */}
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-3.5">
+              <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ffc50a]">
+                Process Reel
+              </span>
+              <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
+                01 — {String(workingProcessSteps.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            <ol className="grid divide-y divide-[#ffc50a]/12 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
               {workingProcessSteps.map((item) => (
-                <WorkProcessStepItem key={item.id} {...item} />
+                <li key={item.id} className="wp-step group relative overflow-hidden px-6 py-7">
+                  <span
+                    aria-hidden="true"
+                    className="wp-step-ghost pointer-events-none absolute -bottom-7 -right-3 font-oswald text-[6rem] font-bold leading-none text-transparent"
+                  >
+                    {item.step}
+                  </span>
+                  <div className="relative z-[1]">
+                    <div className="flex items-center justify-between">
+                      <span className="wp-step-icon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#ffc50a]/40 bg-[#ffc50a]/10 text-[#ffc50a] transition-colors duration-300 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414]">
+                        <item.Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                      <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ffc50a]/60">
+                        Step {item.step}
+                      </span>
+                    </div>
+                    <h3 className="wp-step-title mt-4 font-oswald text-base font-semibold uppercase tracking-[0.04em] text-[#f5f2ea]">
+                      {item.title}
+                    </h3>
+                    <p className="wp-step-desc mt-2 text-[15px] leading-relaxed text-white/50">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
               ))}
             </ol>
+
+            {/* Flow chevrons on cell boundaries (desktop) */}
+            {[25, 50, 75].map((pos) => (
+              <span
+                key={pos}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0d0d0d] px-1.5 py-1 lg:block"
+                style={{ left: `${pos}%` }}
+              >
+                <ChevronRight size={16} className="text-[#ffc50a]/80" strokeWidth={2.4} />
+              </span>
+            ))}
           </div>
         </Reveal>
       </div>

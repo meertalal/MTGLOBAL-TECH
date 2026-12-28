@@ -7,17 +7,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const homeFaqCopy = {
-  eyebrow: "Frequently Asked Questions",
-  title: "Have Questions? We've Got Answers",
-  description:
-    "Find quick answers to common questions about my services, process, and collaboration.",
-  promoDescription:
-    "Can't find what you're looking for? Feel free to get in touch. I'm happy to help.",
-  ctaLabel: "Let's Talk",
-  ctaHref: "#contact",
-} as const;
-
 export type HomeFaqItem = {
   id: string;
   question: string;

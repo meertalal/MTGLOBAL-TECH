@@ -1,67 +1,31 @@
-import {
-  Award,
-  Globe2,
-  Layers3,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+// Home hero content — edit text/links here.
+import { sharedServices } from "../../../data/site.data";
 
-// Trust item type
-export type TrustItem = {
-  title: string;
-  description: string;
-  Icon: LucideIcon;
-};
-
-// Trust information
-export const trustItems: TrustItem[] = [
-  {
-    title: "Reliable & Trusted",
-    description: "On-time delivery & quality.",
-    Icon: ShieldCheck,
+export const heroData = {
+  eyebrow: "I'm a",
+  headline: "FULL-STACK DEVELOPER",
+  tags: {
+    left: "MIR TALAL BALOCH",
+    right: "OPEN FOR PROJECTS",
   },
-  {
-    title: "Expert Guidance",
-    description: "Right solution for your needs.",
-    Icon: Users,
+  bio: "I'm Mir Talal, a full-stack developer helping businesses in 8+ countries turn ideas into fast, reliable software. Websites, mobile apps, and AI tools, every pixel intentional, every feature ships.",
+  ctas: [
+    { label: "View My Work", to: "/portfolio", primary: true },
+    { label: "Let's Talk", to: "/contact", primary: true },
+  ],
+  socials: [
+    { label: "LINKEDIN.COM", href: "#" },
+    { label: "GITHUB.COM", href: "#" },
+    { label: "DRIBBBLE.COM", href: "#" },
+  ],
+  marquee: sharedServices.map((service, index) => ({
+    label: service.title,
+    outline: index % 2 === 1,
+  })),
+  visual: {
+    // Full portrait photo (shown in arch frame, bottom fades into background)
+    photoSrc: "/image/profile.webp",
+    photoAlt: "Mir Talal — full-stack developer",
+    badge: "Available for projects",
   },
-  {
-    title: "Global Clients",
-    description: "Serving businesses worldwide.",
-    Icon: Globe2,
-  },
-];
-
-// Floating information cards
-// Positions use Tailwind CSS utility classes.
-// Experience: left side, lower-middle.
-// Projects: left side, near the bottom.
-// Global clients: right side, lower-middle.
-export const floatingCards = [
-  {
-    title: "5+ Years",
-    subtitle: "Experience",
-    icon: "award" as const,
-    className: "left-0 top-[18%] sm:-left-4 2xl:-left-6 min-[1920px]:-left-10 min-[2560px]:-left-14",
-  },
-  {
-    title: "100+",
-    subtitle: "Projects Delivered",
-    icon: "layers" as const,
-    className: "left-0 bottom-[24%] sm:-left-4 2xl:-left-6 min-[1920px]:-left-10 min-[2560px]:-left-14",
-  },
-  {
-    title: "Global Clients",
-    subtitle: "Worldwide",
-    icon: "globe" as const,
-    className: "right-0 top-[40%] sm:-right-4 2xl:-right-6 min-[1920px]:-right-10 min-[2560px]:-right-14",
-  },
-];
-
-// Floating card icons
-export const floatingCardIcons = {
-  award: Award,
-  layers: Layers3,
-  globe: Globe2,
 } as const;

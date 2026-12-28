@@ -25,7 +25,7 @@ export default function LetsTalkField({
       >
         {label}
         {required ? (
-          <span className="normal-case tracking-normal text-[#1670F5]"> *</span>
+          <span className="normal-case tracking-normal text-[#ffc50a]"> *</span>
         ) : null}
       </label>
       {children}

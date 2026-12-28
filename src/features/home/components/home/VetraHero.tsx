@@ -1,259 +1,211 @@
-import { useSyncExternalStore } from "react";
+import { useRef, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Zap } from "lucide-react";
+import { heroData } from "../../data/hero.data";
+import CtaButton from "../../../../components/layout/navbar/CtaButton";
 import { useCountryMarkets } from "../../../countries/useCountryMarkets";
-import { resolveImageUrl } from "../../../../utils/resolveImageUrl";
-import "./vetra-hero.css";
+import "./cine-hero.css";
 
-const mobileCountryList = [
-  {
-    id: "mobile-united-kingdom",
-    name: "United Kingdom (UK)",
-    aliases: ["unitedkingdom", "unitedkingdomuk", "uk"],
-    fallbackFlag: "https://flagcdn.com/w160/gb.webp",
-  },
-  {
-    id: "mobile-new-zealand",
-    name: "New Zealand",
-    aliases: ["newzealand"],
-    fallbackFlag: "https://flagcdn.com/w160/nz.webp",
-  },
-  {
-    id: "mobile-morocco",
-    name: "Morocco",
-    aliases: ["morocco"],
-    fallbackFlag: "https://flagcdn.com/w160/ma.webp",
-  },
-  {
-    id: "mobile-united-states",
-    name: "United States (USA)",
-    aliases: ["unitedstates", "unitedstatesusa", "unitedstatesofamerica", "usa"],
-    fallbackFlag: "https://flagcdn.com/w160/us.webp",
-  },
-  {
-    id: "mobile-canada",
-    name: "Canada",
-    aliases: ["canada"],
-    fallbackFlag: "https://flagcdn.com/w160/ca.webp",
-  },
-] as const;
-
-const mobileViewportQuery = "(max-width: 767px)";
-
-function subscribeToMobileViewport(onChange: () => void) {
-  const query = window.matchMedia(mobileViewportQuery);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function getIsMobileViewport() {
-  return window.matchMedia(mobileViewportQuery).matches;
-}
-
-function useIsMobileViewport() {
-  return useSyncExternalStore(subscribeToMobileViewport, getIsMobileViewport, () => false);
-}
-
-function normalizeCountryName(name: string) {
-  return name.toLowerCase().replace(/[^a-z]/g, "");
-}
-
-function WorldMapBackground() {
-  return (
-    <div className="world-map-background" aria-hidden="true">
-      <img
-        src="/image/home-page/background-images/glowing-global-network-map-ai.png"
-        alt=""
-        draggable={false}
-      />
-    </div>
-  );
-}
-
-function EarthHorizon() {
-  return (
-    <div className="earth-atmosphere" aria-hidden="true" />
-  );
-}
-
-function CountryMarquee({ countries }: {
-  countries: Array<{
-    id: number | string;
-    name: string;
-    flag_image: string;
-    fallback_flag?: string;
-  }>;
-}) {
-  const siteOrigin =
-    (import.meta.env.VITE_SITE_URL as string | undefined) ||
-    window.location.origin;
-  const loop = [...countries, ...countries];
+function ServicesMarquee() {
+  const items = [...heroData.marquee, ...heroData.marquee];
 
   return (
-    <div
-      className="global-presence__viewport"
-      role="list"
-      aria-label="Countries where we work"
-    >
-      <div
-        className="global-presence__track"
-        style={{ animationDuration: `${Math.max(24, countries.length * 3)}s` }}
-      >
-      {loop.map((country, index) => {
-        const duplicate = index >= countries.length;
-
-        return (
-        <span
-          className="global-presence__country"
-          key={`${country.id}-${index}`}
-          title={country.name}
-          aria-hidden={duplicate}
-          role="listitem"
-        >
-          <img
-            src={resolveImageUrl(country.flag_image, siteOrigin)}
-            alt=""
-            loading={country.fallback_flag ? "eager" : "lazy"}
-            decoding="async"
-            onError={(event) => {
-              const fallback = country.fallback_flag;
-              if (fallback && event.currentTarget.src !== fallback) {
-                event.currentTarget.src = fallback;
-              }
-            }}
-          />
-          <span>{country.name}</span>
-        </span>
-        );
-      })}
+    <div className="cine-hero__marquee" aria-hidden="true">
+      <div className="cine-hero__marquee-track">
+        {items.map((item, index) => (
+          <span
+            key={`${item.label}-${index}`}
+            className={
+              item.outline
+                ? "cine-hero__marquee-item cine-hero__marquee-item--outline"
+                : "cine-hero__marquee-item"
+            }
+          >
+            {item.label}
+            <span className="cine-hero__marquee-sep" aria-hidden="true" />
+          </span>
+        ))}
       </div>
     </div>
   );
 }
 
-function GlobalPresence() {
-  const isMobileViewport = useIsMobileViewport();
-  const allMarkets = [...useCountryMarkets()]
-    .sort((a, b) => a.sort_order - b.sort_order);
-  const markets = allMarkets
-    .filter((country) => country.flag_image.trim())
-    .sort((a, b) => a.sort_order - b.sort_order);
 
-  const displayedMarkets = markets;
-  const mobileMarkets = mobileCountryList.map((item) => {
-    const matchingMarket = allMarkets.find((country) =>
-      item.aliases.some((alias) => alias === normalizeCountryName(country.name)),
-    );
-
-    return {
-      id: matchingMarket?.id ?? item.id,
-      name: item.name,
-      flag_image: matchingMarket?.flag_image.trim() || item.fallbackFlag,
-      fallback_flag: item.fallbackFlag,
-    };
-  });
-  const finalMarkets = isMobileViewport ? mobileMarkets : displayedMarkets;
-
-  if (!finalMarkets.length) return null;
-
-  return (
-    <div
-      className="global-presence"
-      aria-label="Global presence"
-      style={{
-        animation: "global-presence-enter 700ms ease-out 450ms both",
-      }}
-    >
-      <p className="global-presence__label text-section-subtitle">Serving clients in these countries</p>
-      <CountryMarquee countries={finalMarkets} />
-    </div>
-  );
-}
 
 export default function VetraHero() {
+  const { eyebrow, headline, bio, ctas, socials, visual, tags } = heroData;
+  const heroCountries = useCountryMarkets().filter(
+    (country) => country.show_in_hero && country.flag_image.trim(),
+  );
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const section = sectionRef.current;
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    section.style.setProperty("--ch-px", `${x * 16}px`);
+    section.style.setProperty("--ch-py", `${y * 12}px`);
+  };
+
   return (
     <section
       id="home"
+      ref={sectionRef}
       aria-labelledby="hero-title"
-      className="vetra-hero"
+      className="cine-hero"
       data-no-reveal
+      onMouseMove={handleMouseMove}
     >
-      <WorldMapBackground />
-      <div className="vetra-hero__stars" aria-hidden="true">
-        <span className="vetra-hero__star" style={{ top: "10%", left: "18%" }} />
-        <span className="vetra-hero__star" style={{ top: "14%", left: "32%" }} />
-        <span className="vetra-hero__star" style={{ top: "7%", left: "48%" }} />
-        <span className="vetra-hero__star" style={{ top: "16%", left: "62%" }} />
-        <span className="vetra-hero__star" style={{ top: "11%", left: "78%" }} />
-        <span className="vetra-hero__star" style={{ top: "4%", left: "88%" }} />
-        <span className="vetra-hero__star" style={{ top: "20%", left: "12%" }} />
-        <span className="vetra-hero__star" style={{ top: "18%", left: "88%" }} />
-      </div>
-      <div className="vetra-hero__glow" aria-hidden="true">
-        <span className="vetra-hero__glow--tl" />
-        <span className="vetra-hero__glow--tr" />
-      </div>
-      <EarthHorizon />
+      <div className="cine-hero__frame">
+        <span className="cine-hero__line cine-hero__line--left" aria-hidden="true" />
+        <span className="cine-hero__line cine-hero__line--right" aria-hidden="true" />
 
-      <div className="vetra-hero__container">
-        <Link
-          to="/services"
-          className="vetra-hero__badge"
-          aria-label="Software development, AI and automation services"
-          style={{
-            animation: "heroStaggerIn 700ms ease-out 0ms both",
-          }}
-        >
-          <span className="vetra-hero__badge-text uppercase">
-            Websites · Mobile Apps · AI Automation
+        <span className="cine-hero__tag cine-hero__tag--left">{tags.left}</span>
+        <span className="cine-hero__tag cine-hero__tag--right">{tags.right}</span>
+
+        <p className="cine-hero__eyebrow">{eyebrow}</p>
+
+        <div className="cine-hero__title-wrap">
+          <h1
+            id="hero-title"
+            className="cine-hero__title"
+            aria-label={headline}
+          >
+            {headline.split("").map((char, index) => (
+              <span
+                key={index}
+                className="cine-hero__letter"
+                style={{ animationDelay: `${index * 45}ms` }}
+                aria-hidden="true"
+              >
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
+          </h1>
+
+          <span className="cine-hero__echo" aria-hidden="true">
+            {headline}
           </span>
-          <span className="vetra-hero__badge-arrow" aria-hidden="true">
-            <ArrowRight />
-          </span>
-        </Link>
-
-        <h1
-          id="hero-title"
-          className="vetra-hero__heading"
-          style={{
-            animation: "heroStaggerIn 700ms ease-out 100ms both",
-          }}
-        >
-          <span className="hero-title-white uppercase">You run the business.</span>{" "}
-          <span className="hero-title-gold uppercase">I'll build the tech.</span>
-        </h1>
-
-        <p
-          className="vetra-hero__subheading hero-description text-intro"
-          style={{
-            animation: "heroStaggerIn 700ms ease-out 200ms both",
-          }}
-        >
-          I&apos;m <span className="vetra-hero__name">Mir Talal</span>, a full-stack developer helping businesses in 8+ countries turn ideas into fast, reliable software.
-        </p>
-
-        <div
-          className="vetra-hero__actions"
-          style={{
-            animation: "heroStaggerIn 700ms ease-out 300ms both",
-          }}
-        >
-          <Link to="/contact" className="hero-btn-primary">
-            <span>Tell Me Your Idea</span>
-            <span className="hero-btn-arrow" aria-hidden="true">
-              <ArrowRight size={13} strokeWidth={2.5} />
-            </span>
-          </Link>
-          <Link to="/portfolio" className="hero-btn-secondary">
-            <span>See My Work</span>
-            <span className="hero-btn-arrow" aria-hidden="true">
-              <ArrowRight size={13} strokeWidth={2.5} />
-            </span>
-          </Link>
         </div>
 
-        <GlobalPresence />
+        <div className="cine-hero__portrait">
+          <div className="cine-hero__portrait-media">
+            <img src={visual.photoSrc} alt={visual.photoAlt} />
+          </div>
+          <i className="cine-hero__tick cine-hero__tick--tl" aria-hidden="true" />
+          <i className="cine-hero__tick cine-hero__tick--tr" aria-hidden="true" />
+          <i className="cine-hero__tick cine-hero__tick--bl" aria-hidden="true" />
+          <i className="cine-hero__tick cine-hero__tick--br" aria-hidden="true" />
+          <svg className="cine-hero__orbit" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <path
+                id="cine-hero-orbit-path"
+                d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+              />
+            </defs>
+            <text>
+              <textPath href="#cine-hero-orbit-path">
+                OPEN FOR PROJECTS • LET&apos;S TALK •
+              </textPath>
+            </text>
+            <circle cx="50" cy="50" r="3" fill="var(--ch-accent, #ffc50a)" />
+          </svg>
+          <span className="cine-hero__portrait-badge">
+            <Zap
+              size={13}
+              strokeWidth={2.2}
+              aria-hidden="true"
+              className="cine-hero__portrait-badge-icon"
+            />
+            <i aria-hidden="true" />
+            {visual.badge}
+          </span>
+        </div>
+
+        <div className="cine-hero__bottom">
+          <div className="cine-hero__intro">
+            <p className="cine-hero__bio">
+              {bio.split("Mir Talal").map((part, index, parts) => (
+                <span key={index}>
+                  {part}
+                  {index < parts.length - 1 && (
+                    <span className="cine-hero__bio-name">Mir Talal</span>
+                  )}
+                </span>
+              ))}
+            </p>
+
+            <div className="cine-hero__ctas">
+              {ctas.map((cta) =>
+                cta.primary ? (
+                  <CtaButton
+                    key={cta.label}
+                    label={cta.label}
+                    href={cta.to}
+                    size="md"
+                  />
+                ) : (
+                  <Link
+                    key={cta.label}
+                    to={cta.to}
+                    className="cine-hero__cta cine-hero__cta--ghost"
+                  >
+                    {cta.label}
+                  </Link>
+                ),
+              )}
+            </div>
+
+          </div>
+
+          <nav className="cine-hero__socials" aria-label="Social links">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel={social.href.startsWith("http") ? "noreferrer" : undefined}
+                className="cine-hero__social"
+              >
+                {social.label}
+                <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="cine-hero__countries-side" aria-label="Countries I work with">
+          <span className="cine-hero__countries-side-label">Working in</span>
+          <div
+            className="cine-hero__countries-viewport"
+            style={{ height: 150 }}
+          >
+            <ul className="cine-hero__countries-track">
+              {[...heroCountries, ...heroCountries].map((country, index) => (
+                <li key={`${country.id}-${index}`}>
+                  <img
+                    src={country.flag_image}
+                    alt=""
+                    loading="lazy"
+                    className="cine-hero__country-flag"
+                  />
+                  <span className="cine-hero__country-name">{country.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="cine-hero__scroll" aria-hidden="true">
+          <span className="cine-hero__scroll-line" />
+          <span className="cine-hero__scroll-text">Scroll</span>
+        </div>
       </div>
+
+      <ServicesMarquee />
     </section>
   );
 }

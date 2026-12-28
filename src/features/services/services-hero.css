@@ -1,0 +1,205 @@
+/* Services hero — full-bleed banner with bottom keyword marquee */
+
+@keyframes services-hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.services-hero-marquee-track {
+  animation: services-hero-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.services-hero-marquee:hover .services-hero-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Soft edge fades on the marquee so keywords dissolve at the sides */
+.services-hero-marquee-viewport {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Display heading — same cinematic outline-title treatment as the
+   home services heading, sized up for the full-bleed banner.
+   display:block forces each word onto its own line (the Tailwind
+   `block` utility loses to the unlayered .outline-title rule). */
+.services-hero .outline-title {
+  display: block;
+  font-size: clamp(30px, 6vw, 72px);
+  line-height: 0.95;
+}
+
+@media (max-width: 640px) {
+  .services-hero .outline-title {
+    font-size: clamp(24px, 6.5vw, 34px);
+  }
+}
+
+/* ---------- Below 1024px (mobile + tablet) ---------- */
+@media (max-width: 1023.98px) {
+  /* Hero: auto height, full viewport, clear of the navbar — no negative
+     margin or upward pull like the desktop page-hero treatment. */
+  .services-hero {
+    height: auto !important;
+    min-height: 100svh !important;
+    margin-top: 0 !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 130px) !important;
+  }
+
+  /* Even spacing (20-28px) between hero blocks. */
+  .services-hero-content > * + * {
+    margin-top: 24px !important;
+  }
+
+  .services-hero-cta a {
+    min-height: 48px;
+  }
+}
+
+/* Mobile (<768px): content top-aligned below the navbar. */
+@media (max-width: 767.98px) {
+  .services-hero-content {
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .services-hero-eyebrow {
+    font-size: 13px !important;
+  }
+
+  .services-hero .outline-title {
+    font-size: clamp(44px, 13vw, 64px) !important;
+  }
+
+  .services-hero-script {
+    font-size: clamp(28px, 8vw, 32px) !important;
+  }
+
+  .services-hero-desc {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Features as a vertical list with a 12px gap. */
+  .services-hero-features {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .services-hero-features li > span[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Tablet (768px-1023px): vertically centered, left-aligned, 48px gutters,
+   everything scaled up. All rules use !important so sm:/md:/lg: utilities
+   can't override them in this range only. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .services-hero-content {
+    justify-content: center !important;
+    padding-top: 0 !important;
+    padding-bottom: 2rem !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+
+  /* 28-32px spacing between hero blocks. */
+  .services-hero-content > * + * {
+    margin-top: 30px !important;
+  }
+
+  .services-hero-eyebrow {
+    font-size: 20px !important;
+    letter-spacing: 0.3em !important;
+  }
+
+  .services-hero-eyebrow > span:first-child {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .services-hero .outline-title {
+    font-size: clamp(88px, 13vw, 124px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .services-hero-script {
+    font-size: clamp(52px, 7.5vw, 70px) !important;
+  }
+
+  .services-hero-desc {
+    max-width: 680px !important;
+    font-size: 25px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Explore Services button — larger pill, bigger arrow circle. */
+  .services-hero-cta a {
+    min-height: 68px !important;
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+    font-size: 19px !important;
+  }
+
+  .services-hero-cta a > span {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .services-hero-cta a svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Feature items — bigger text/icons, 28px gaps, wrap allowed. */
+  .services-hero-features {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    column-gap: 28px !important;
+    row-gap: 16px !important;
+    font-size: 20px !important;
+  }
+
+  .services-hero-features svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+/* Slow cinematic push-in on the cover background */
+@keyframes services-hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.services-hero-bg {
+  animation: services-hero-kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-marquee-track,
+  .services-hero-bg {
+    animation: none;
+  }
+}

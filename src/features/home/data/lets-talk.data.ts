@@ -286,7 +286,7 @@ export const letsTalkCopy = {
   eyebrow: "Let's Talk",
   title: "Let's Build Something Together",
   description:
-    "Have an idea, project, or campaign in mind? Get in touch and let's turn it into a real, results-driven solution.",
+    "Have an idea or project in mind? Let's turn it into a real solution.",
   formTitle: "Start Your Project",
   formSubtitle: "Fill in the details below and I'll get back to you shortly.",
 } as const;

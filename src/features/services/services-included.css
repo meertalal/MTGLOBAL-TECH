@@ -1,0 +1,52 @@
+/* Scoped size override for the "Included in Every Project" heading only. */
+.outline-title.services-included-title {
+  font-size: clamp(26px, 4.5vw, 56px);
+}
+
+@media (max-width: 640px) {
+  .outline-title.services-included-title {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+}
+
+/* The .outline-title h2 is inline-block, so on narrower screens it can share
+   a line with the inline-flex eyebrow. Make the eyebrow a shrink-wrapped
+   block-level flex so the heading always starts on its own line. */
+.services-included-eyebrow {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Tablet only (768px-1023px): "Fixed, transparent quotes" banner matches
+   the feedback track-record card width (700px) with larger text. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  /* Header scale matches the About "Our Story" section on tablet. */
+  .outline-title.services-included-title {
+    font-size: clamp(30px, 4.5vw, 64px) !important;
+  }
+
+  .services-included-eyebrow {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.28em !important;
+  }
+
+  .services-included-desc {
+    font-size: 17px !important;
+  }
+
+  .services-included-note {
+    width: 100%;
+    max-width: 700px;
+    flex-wrap: wrap;
+  }
+
+  .services-included-note-text {
+    font-size: 19px;
+  }
+
+  .services-included-note-badge {
+    font-size: 14px;
+  }
+}

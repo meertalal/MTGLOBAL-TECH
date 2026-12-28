@@ -1,104 +1,17 @@
 import {
-  Eye,
   Clock3,
   Users,
-  Headset,
   MessageSquare,
   Rocket,
   HeartHandshake,
-  CalendarCheck2,
   FolderKanban,
-  MonitorPlay,
   MessagesSquare,
   RefreshCw,
-  Repeat,
-  CheckCircle2,
-  MonitorSmartphone,
-  Gauge,
-  ShieldCheck,
   FileText,
   TriangleAlert,
   Activity,
   GraduationCap,
 } from "lucide-react";
-
-export const processHero = {
-  eyebrow: "Our Process",
-  title: "From Idea to Successful Digital Product",
-  highlight: "Successful Digital Product",
-  description:
-    "A transparent, collaborative process that turns your vision into a polished product, with clear milestones and ongoing support.",
-};
-
-export const processTrust = [
-  { title: "Transparent Process", description: "Clear milestones at every step.", Icon: Eye },
-  { title: "On-Time Delivery", description: "Deadlines we commit to and meet.", Icon: Clock3 },
-  { title: "Experienced Team", description: "Senior developers and designers.", Icon: Users },
-  { title: "Ongoing Support", description: "Guidance after launch.", Icon: Headset },
-];
-
-
-export const processCollabPoints = [
-  {
-    id: "updates",
-    title: "Weekly Updates",
-    description:
-      "A short written update every week: what shipped, what is next and anything that needs your input.",
-    Icon: CalendarCheck2,
-    tag: "Every week",
-  },
-  {
-    id: "workspace",
-    title: "One Shared Workspace",
-    description:
-      "Tasks, files and progress live in one place, so you always know exactly where things stand.",
-    Icon: FolderKanban,
-    tag: "One place",
-  },
-  {
-    id: "demos",
-    title: "Demo at Every Milestone",
-    description:
-      "You review a working build at the end of each stage before we move on to the next one.",
-    Icon: MonitorPlay,
-    tag: "Each milestone",
-  },
-  {
-    id: "direct",
-    title: "Direct Communication",
-    description:
-      "Email, WhatsApp or a call: you work directly with me, not an account manager.",
-    Icon: MessagesSquare,
-    tag: "Direct line",
-  },
-] as const;
-
-export const processClientNeeds = [
-  {
-    id: "goal",
-    title: "A Clear Goal",
-    description:
-      "What the product should achieve, who it is for, and how we will measure success.",
-  },
-  {
-    id: "assets",
-    title: "Brand and Content",
-    description:
-      "Logo, colours, images or existing copy. If you do not have them yet, we can shape them together.",
-  },
-  {
-    id: "contact",
-    title: "One Decision-Maker",
-    description:
-      "A single point of contact for feedback and approvals so nothing gets lost in translation.",
-  },
-  {
-    id: "feedback",
-    title: "Timely Feedback",
-    description:
-      "Replies within 1 to 2 business days keep the timeline and budget on track.",
-  },
-] as const;
 
 export const processFaqs = [
   {
@@ -138,82 +51,6 @@ export const processFaqs = [
   },
 ] as const;
 
-
-export const processEngagementOptions = [
-  {
-    id: "fixed",
-    title: "Fixed-Scope Project",
-    tagline: "Best for launches with a clear finish line and a defined budget.",
-    timelineLabel: "Typical timeline",
-    timeline: "3 to 8 weeks",
-    Icon: Rocket,
-    featured: true,
-    ctaLabel: "Get a Fixed-Scope Quote",
-    includes: [
-      "Discovery, scope and milestone plan",
-      "Design, build and testing",
-      "Weekly updates and milestone demos",
-      "Launch, handover and documentation",
-      "A support window after launch",
-    ],
-  },
-  {
-    id: "ongoing",
-    title: "Ongoing Partnership",
-    tagline: "Best for products that keep growing after the first release.",
-    timelineLabel: "Rolling commitment",
-    timeline: "Month to month",
-    Icon: Repeat,
-    featured: false,
-    ctaLabel: "Discuss an Ongoing Plan",
-    includes: [
-      "Continuous feature development",
-      "Priority fixes and improvements",
-      "Regular planning and progress updates",
-      "Flexible monthly capacity",
-      "No re-onboarding between projects",
-    ],
-  },
-] as const;
-
-export const processQualityCopy = {
-  eyebrow: "Quality Gates",
-  title: "Tested Before It Reaches You",
-  description:
-    "Every milestone passes a set of checks before it is handed over or moved to production.",
-  badge: "Staging review before every handoff",
-};
-
-export const processQualityGates = [
-  {
-    id: "functional",
-    title: "Functional QA",
-    description:
-      "Every flow, form and edge case tested against the agreed scope.",
-    Icon: CheckCircle2,
-  },
-  {
-    id: "responsive",
-    title: "Responsive & Browser Testing",
-    description:
-      "Checked across modern browsers, tablets and mobile devices.",
-    Icon: MonitorSmartphone,
-  },
-  {
-    id: "performance",
-    title: "Performance & Accessibility",
-    description:
-      "Page speed, asset weight and keyboard and screen-reader basics reviewed.",
-    Icon: Gauge,
-  },
-  {
-    id: "security",
-    title: "Security & Launch Checks",
-    description:
-      "Secure configuration, backups and a final launch checklist.",
-    Icon: ShieldCheck,
-  },
-] as const;
 
 export const processPaymentsCopy = {
   eyebrow: "Payment Structure",

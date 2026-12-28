@@ -3,11 +3,10 @@ import {
   type PricingServiceType,
 } from "../data/pricing.data";
 import usePricingPlans from "../usePricingPlans";
-import SectionHeader from "../../../components/shared/SectionHeader";
 import Reveal from "../../../components/shared/Reveal";
 import PricingServiceToggle from "./BillingToggle";
 import PricingCard from "./PricingCard";
-import PricingConsultationBanner from "./PricingConsultationBanner";
+import SectionHeader from "../../../components/shared/SectionHeader";
 import "./pricing-section.css";
 
 /**
@@ -44,13 +43,15 @@ export default function PricingSection() {
       className="pricing-outer-surface scroll-mt-24 relative overflow-x-clip px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20"
     >
       <div className="relative z-10 mx-auto w-full max-w-[1280px]">
-        <SectionHeader
-          titleId="pricing-title"
-          eyebrow="WEBSITE SERVICES | PRICING"
-          title={activeService === "website" ? settings.websiteHeading : settings.hourlyHeading}
-          description={activeService === "website" ? settings.websiteDescription : settings.hourlyDescription}
-          className="mb-0"
-        />
+        <Reveal>
+          <SectionHeader
+            titleId="pricing-title"
+            eyebrow="WEBSITE SERVICES | PRICING"
+            title={activeService === "website" ? settings.websiteHeading : settings.hourlyHeading}
+            description={activeService === "website" ? settings.websiteDescription : settings.hourlyDescription}
+            className="mb-8 lg:mb-10"
+          />
+        </Reveal>
 
         <PricingServiceToggle
           selectedService={activeService}
@@ -61,8 +62,8 @@ export default function PricingSection() {
 
         <div
           className={[
-            "mx-auto mt-7 grid max-w-[1080px] grid-cols-1 items-stretch gap-4",
-            "md:mt-8 md:grid-cols-3 md:gap-5",
+            "pricing-grid mx-auto mt-7 grid max-w-[1080px] grid-cols-1 items-stretch gap-4",
+            "md:mt-8 lg:grid-cols-3 lg:gap-5",
           ].join(" ")}
         >
           {selectedPlans.map((plan, index) => (
@@ -72,12 +73,6 @@ export default function PricingSection() {
           ))}
         </div>
 
-        <Reveal delay={150}>
-          <PricingConsultationBanner
-            ctaLabel={settings.defaultCtaLabel}
-            ctaHref={settings.defaultCtaHref}
-          />
-        </Reveal>
         {settings.disclaimer && (
           <p className="mx-auto mt-5 max-w-3xl text-center font-inter text-xs leading-5 text-[#64748B]">
             {settings.disclaimer}

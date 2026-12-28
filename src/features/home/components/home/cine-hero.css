@@ -1,0 +1,887 @@
+/* ============================================================
+   Cinematic hero — framed layout, oversized headline,
+   overlapping cut-out portrait, bio + socials, services marquee.
+   Palette: #141414 bg / #FFC50A accent / Oswald + Inter + Edu
+   ============================================================ */
+
+.cine-hero {
+  --ch-bg: #141414;
+  --ch-accent: #ffc50a;
+  --ch-text: #ffffff;
+  --ch-muted: rgba(255, 255, 255, 0.55);
+  --ch-line: rgba(255, 255, 255, 0.1);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--ch-bg);
+  color: var(--ch-text);
+}
+
+.homepage-motion #home.cine-hero {
+  min-height: 0;
+  padding: calc(72px + 2rem) 0 0 !important;
+}
+
+/* overrides for legacy #home rules in home-theme.css */
+.homepage-motion #home.cine-hero > div:last-child {
+  padding-bottom: 0 !important;
+}
+
+/* Hero CTAs: match the contact-form submit button exactly.
+   Overrides legacy #home link rules in home-theme.css. */
+.homepage-motion #home.cine-hero .cine-hero__ctas a {
+  border-radius: 9999px !important;
+  letter-spacing: 0.04em !important;
+  background: #ffc50a !important;
+  color: #141414 !important;
+  border-color: color-mix(in srgb, #ffffff 14%, transparent) !important;
+}
+
+.homepage-motion #home.cine-hero .cine-hero__ctas a:hover {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border-color: #ffc50a !important;
+}
+
+.homepage-motion #home.cine-hero .cine-hero__title {
+  max-width: none !important;
+  color: transparent !important;
+  font-size: clamp(2.6rem, 8vw, 8.5rem) !important;
+  font-weight: 700 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.02em !important;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--ch-accent) 55%, #f5a623 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.homepage-motion #home.cine-hero .cine-hero__eyebrow,
+.homepage-motion #home.cine-hero .cine-hero__bio {
+  color: var(--ch-muted) !important;
+}
+
+.homepage-motion #home.cine-hero .cine-hero__bio {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 400 !important;
+  font-size: 18px !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.1em !important;
+  color: rgba(255, 255, 255, 0.38) !important;
+}
+
+.homepage-motion #home.cine-hero .cine-hero__bio-name {
+  color: var(--ch-accent) !important;
+}
+
+/* ---------- frame ---------- */
+.cine-hero__frame {
+  position: relative;
+  height: clamp(540px, calc(100svh - 190px), 960px);
+}
+
+.cine-hero__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ch-line);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: cineHeroLineGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+@keyframes cineHeroLineGrow {
+  to { transform: scaleY(1); }
+}
+
+.cine-hero__line--left { left: 6%; }
+.cine-hero__line--right { right: 6%; }
+
+/* ---------- frame corner tags ---------- */
+.cine-hero__tag {
+  position: absolute;
+  top: 4.5%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Oswald", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  white-space: nowrap;
+}
+
+.cine-hero__tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--ch-accent);
+}
+
+.cine-hero__tag--left { left: 6.8%; }
+.cine-hero__tag--right { right: 6.8%; }
+
+.cine-hero__tag--right::before {
+  animation: cineHeroTagPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cineHeroTagPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ---------- eyebrow ---------- */
+.cine-hero__eyebrow {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ch-muted);
+}
+
+.cine-hero__eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--ch-accent);
+}
+
+/* ---------- headline ---------- */
+.cine-hero__title-wrap {
+  position: absolute;
+  top: 13%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.cine-hero__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ch-accent);
+}
+
+/* ---------- headline letters ---------- */
+.cine-hero__letter {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--ch-accent) 55%, #f5a623 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cineHeroLetter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cineHeroLetter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- viewfinder corner ticks ---------- */
+.cine-hero__tick {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.cine-hero__tick--tl {
+  top: -12px;
+  left: -12px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cine-hero__tick--tr {
+  top: -12px;
+  right: -12px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.cine-hero__tick--bl {
+  bottom: -12px;
+  left: -12px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cine-hero__tick--br {
+  right: -12px;
+  bottom: -12px;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+/* ---------- headline echo (offset outline depth) ---------- */
+.cine-hero__echo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.6rem, 8vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 197, 10, 0.22);
+  transform: translateY(16px);
+  pointer-events: none;
+  user-select: none;
+  animation: cineHeroEchoIn 800ms ease-out 550ms backwards;
+}
+
+@keyframes cineHeroEchoIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- film grain ---------- */
+.cine-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- portrait ---------- */
+.cine-hero__portrait {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  z-index: 2;
+  width: clamp(240px, 22vw, 360px);
+  transform: translateX(-50%)
+    translate3d(var(--ch-px, 0px), var(--ch-py, 0px), 0);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cine-hero__portrait-media {
+  overflow: hidden;
+  aspect-ratio: 3 / 4.4;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px 999px 1.25rem 1.25rem;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+
+.cine-hero__portrait-media::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18% auto;
+  height: 70%;
+  background: radial-gradient(ellipse, rgba(255, 197, 10, 0.16), transparent 65%);
+  pointer-events: none;
+}
+
+.cine-hero__portrait-media {
+  position: relative;
+}
+
+.cine-hero__portrait-media img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  animation: cineHeroKenBurns 18s ease-in-out infinite alternate;
+}
+
+@keyframes cineHeroKenBurns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.07) translateY(-1.5%);
+  }
+}
+
+.cine-hero__portrait-badge {
+  position: absolute;
+  right: -4%;
+  bottom: 14%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 197, 10, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 197, 10, 0.07)
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 26px rgba(255, 197, 10, 0.14);
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  animation: cineHeroFloat 5.5s ease-in-out infinite alternate;
+}
+
+.cine-hero__portrait-badge-icon {
+  flex: none;
+  color: var(--ch-accent);
+  filter: drop-shadow(0 0 6px rgba(255, 197, 10, 0.7));
+}
+
+.cine-hero__portrait-badge i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--ch-accent);
+  box-shadow:
+    0 0 0 3px rgba(255, 197, 10, 0.16),
+    0 0 10px rgba(255, 197, 10, 0.8);
+  animation: cineHeroBadgePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cineHeroBadgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes cineHeroFloat {
+  from { translate: 0 -6px; }
+  to { translate: 0 6px; }
+}
+
+/* ---------- bottom row ---------- */
+.cine-hero__bottom {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  left: 6%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cine-hero__bio {
+  margin: 0;
+  max-width: 36ch;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ch-muted);
+}
+
+.cine-hero__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+  flex: none;
+}
+
+.cine-hero__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Oswald", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+.cine-hero__social:hover {
+  color: var(--ch-accent);
+  transform: translateX(3px);
+}
+
+.cine-hero__social:focus-visible {
+  outline: 2px solid var(--ch-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- intro + CTAs ---------- */
+.cine-hero__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cine-hero__bio-name {
+  font-weight: 600;
+  color: var(--ch-accent);
+}
+
+.cine-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.cine-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ch-text);
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.cine-hero__cta--ghost:hover {
+  border-color: var(--ch-accent);
+  color: var(--ch-accent);
+}
+
+/* ---------- countries side list (right of portrait) ---------- */
+.cine-hero__countries-side {
+  position: absolute;
+  top: 54%;
+  right: 7%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  transform: translateY(-50%);
+  animation: cineHeroIn 700ms ease-out 500ms backwards;
+}
+
+.cine-hero__countries-side-label {
+  font-family: "Oswald", sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ch-accent);
+}
+
+.cine-hero__countries-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+.cine-hero__countries-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+  animation: cineHeroCountriesUp 8s linear infinite;
+}
+
+.cine-hero__countries-side:hover .cine-hero__countries-track {
+  animation-play-state: paused;
+}
+
+@keyframes cineHeroCountriesUp {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.cine-hero__countries-side li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.cine-hero__country-flag {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.cine-hero__country-name {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 250ms ease;
+}
+
+.cine-hero__countries-side li:hover .cine-hero__country-name {
+  color: var(--ch-text);
+}
+
+/* ---------- rotating orbit text ---------- */
+.cine-hero__orbit {
+  position: absolute;
+  top: -7%;
+  right: -13%;
+  z-index: 4;
+  width: 148px;
+  height: 148px;
+  animation: cineHeroSpin 18s linear infinite;
+}
+
+.cine-hero__orbit text {
+  font-family: "Oswald", sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes cineHeroSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- services marquee ---------- */
+.cine-hero__marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--ch-line);
+  border-bottom: 1px solid var(--ch-line);
+  background: #1a1a1a;
+  padding: 1.15rem 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 91%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 91%,
+    transparent
+  );
+}
+
+.cine-hero__marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 3.5rem;
+  will-change: transform;
+  animation: cineHeroMarquee 32s linear infinite;
+}
+
+.cine-hero__marquee:hover .cine-hero__marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes cineHeroMarquee {
+  to { transform: translateX(-50%); }
+}
+
+.cine-hero__marquee-item {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cine-hero__marquee-item--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+}
+
+.cine-hero__marquee-sep {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 3.5rem;
+  border-radius: 2px;
+  background: var(--ch-accent);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+/* ---------- scroll cue ---------- */
+.cine-hero__scroll {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.cine-hero__scroll-line {
+  width: 1px;
+  height: 34px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.cine-hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--ch-accent);
+  animation: cineHeroScrollDrop 1.8s ease-in-out infinite;
+}
+
+.cine-hero__scroll-text {
+  font-family: "Oswald", sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes cineHeroScrollDrop {
+  0% { top: -40%; }
+  60%, 100% { top: 110%; }
+}
+
+/* ---------- entrance ---------- */
+@keyframes cineHeroIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cine-hero__eyebrow { animation: cineHeroIn 700ms ease-out both; }
+.cine-hero__title { animation: cineHeroIn 700ms ease-out 100ms both; }
+.cine-hero__portrait { animation: cineHeroIn 800ms ease-out 200ms backwards; }
+.cine-hero__bottom { animation: cineHeroIn 700ms ease-out 350ms both; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1023px) {
+  .homepage-motion #home.cine-hero {
+    min-height: 0;
+    padding-top: calc(64px + 1.75rem);
+  }
+
+  .cine-hero__frame {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 6% 2.5rem;
+  }
+
+  .cine-hero__line,
+  .cine-hero__tag {
+    display: none;
+  }
+
+  .cine-hero__title-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .cine-hero__eyebrow {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .cine-hero__title {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2rem, 9vw, 3.8rem);
+  }
+
+  .cine-hero__portrait {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(72vw, 300px);
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .cine-hero__portrait-badge {
+    right: 0;
+    bottom: -14px;
+  }
+
+  .cine-hero__orbit {
+    top: -5%;
+    right: -7%;
+    width: 118px;
+    height: 118px;
+  }
+
+  .cine-hero__bottom {
+    position: static;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .cine-hero__socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cine-hero__scroll {
+    display: none;
+  }
+
+  .cine-hero__countries-side {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cine-hero__frame {
+    gap: 1.25rem;
+    padding: 1.5rem 7% 2rem;
+  }
+
+  .cine-hero__title {
+    font-size: clamp(1.6rem, 8.5vw, 3rem);
+  }
+
+  .cine-hero__echo {
+    transform: translateY(10px);
+  }
+
+  .homepage-motion #home.cine-hero .cine-hero__bio {
+    font-size: 16px !important;
+  }
+
+  .cine-hero__intro {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .cine-hero__ctas {
+    flex-direction: column;
+  }
+
+  .cine-hero__ctas a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cine-hero__portrait {
+    width: min(80vw, 280px);
+  }
+
+  .cine-hero__portrait-badge {
+    right: 2%;
+    bottom: -12px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .cine-hero__countries-side {
+    right: 4%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-hero__marquee-track,
+  .cine-hero__portrait-badge,
+  .cine-hero__portrait-badge i,
+  .cine-hero__scroll-line::after,
+  .cine-hero__letter,
+  .cine-hero__line,
+  .cine-hero__portrait-media img,
+  .cine-hero__orbit,
+  .cine-hero__countries-track,
+  .cine-hero__tag--right::before {
+    animation: none;
+  }
+
+  .cine-hero__line {
+    transform: none;
+  }
+
+  .cine-hero__eyebrow,
+  .cine-hero__title,
+  .cine-hero__portrait,
+  .cine-hero__bottom {
+    animation: none;
+  }
+}

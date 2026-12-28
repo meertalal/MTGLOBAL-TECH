@@ -99,12 +99,20 @@ export default function usePricingPlans(): {
           currencyFormat: data.currency_format,
           websiteVisible: data.website_visible,
           hourlyVisible: data.hourly_visible,
-          websiteHeading: data.website_heading,
-          websiteDescription: data.website_description,
-          hourlyHeading: data.hourly_heading,
-          hourlyDescription: data.hourly_description,
-          defaultCtaLabel: data.default_cta_label,
-          defaultCtaHref: data.default_cta_href,
+          websiteHeading:
+            data.website_heading || fallbackPricingSettings.websiteHeading,
+          websiteDescription:
+            data.website_description ||
+            fallbackPricingSettings.websiteDescription,
+          hourlyHeading:
+            data.hourly_heading || fallbackPricingSettings.hourlyHeading,
+          hourlyDescription:
+            data.hourly_description ||
+            fallbackPricingSettings.hourlyDescription,
+          defaultCtaLabel:
+            data.default_cta_label || fallbackPricingSettings.defaultCtaLabel,
+          defaultCtaHref:
+            data.default_cta_href || fallbackPricingSettings.defaultCtaHref,
           disclaimer: data.disclaimer,
         });
       })

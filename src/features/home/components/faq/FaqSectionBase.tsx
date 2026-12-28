@@ -10,18 +10,19 @@ import {
 import type { HomeFaqItem } from "../../data/faq.data";
 import FaqAccordionItem from "./FaqAccordionItem";
 
-export type FaqEntry = Pick<HomeFaqItem, "id" | "question" | "answer">;
+type FaqEntry = Pick<HomeFaqItem, "id" | "question" | "answer">;
 
 type FaqCtaPillProps = {
   promoDescription: string;
   ctaLabel: string;
   ctaHref: string;
+  dark?: boolean;
 };
 
 const ctaLinkClass = `
-  group inline-flex items-center gap-1 font-semibold text-[#092F58]
-  transition hover:text-[#1670F5]
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]
+  group inline-flex items-center gap-1 font-semibold
+  transition hover:text-[#ffc50a]
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a]
 `.trim();
 
 /**
@@ -31,6 +32,7 @@ export function FaqCtaPill({
   promoDescription,
   ctaLabel,
   ctaHref,
+  dark = false,
 }: FaqCtaPillProps) {
   const linkContent = (
     <>
@@ -46,20 +48,21 @@ export function FaqCtaPill({
   return (
     <div className="mx-auto mt-8 flex max-w-3xl justify-center sm:mt-10">
       <p
-        className="
+        className={`
           faq-cta-pill hero-description inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
-          rounded-full border border-[#D6E4F7] bg-white
-          px-4 py-2.5 text-center font-inter text-sm text-[#526987]
-          shadow-[0_6px_18px_rgba(15,48,91,0.04)]
-        "
+          rounded-full border px-4 py-2.5 text-center font-inter text-sm shadow-[0_6px_18px_rgba(0,0,0,0.2)]
+          ${dark
+            ? "border-white/10 bg-[#222222] text-[#eeeeee]"
+            : "border-[#e8e8e8] bg-white text-[#a3a3a3] shadow-[0_6px_18px_rgba(15,48,91,0.04)]"}
+        `}
       >
-        <span>{promoDescription}</span>
+        <span className={dark ? "font-hand" : undefined}>{promoDescription}</span>
         {ctaHref.startsWith("/") ? (
-          <Link to={ctaHref} className={ctaLinkClass}>
+          <Link to={ctaHref} className={`${ctaLinkClass} ${dark ? "font-hand text-[#ffc50a]" : "text-[#1a1a1a]"}`}>
             {linkContent}
           </Link>
         ) : (
-          <a href={ctaHref} className={ctaLinkClass}>
+          <a href={ctaHref} className={`${ctaLinkClass} ${dark ? "font-hand text-[#ffc50a]" : "text-[#1a1a1a]"}`}>
             {linkContent}
           </a>
         )}
@@ -74,11 +77,12 @@ type FaqSectionBaseProps = {
   eyebrow: string;
   title: string;
   description: string;
-  descriptionClassName?: string;
   items: readonly FaqEntry[];
   promoDescription: string;
   ctaLabel: string;
   ctaHref: string;
+  /** "dark" matches the contact page heading style (Oswald white on dark). */
+  theme?: "light" | "dark";
 };
 
 /**
@@ -90,11 +94,11 @@ export default function FaqSectionBase({
   eyebrow,
   title,
   description,
-  descriptionClassName,
   items,
   promoDescription,
   ctaLabel,
   ctaHref,
+  theme = "light",
 }: FaqSectionBaseProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const defaultOpenId = items[0]?.id ?? "";
@@ -111,20 +115,20 @@ export default function FaqSectionBase({
       aria-labelledby={titleId}
       className={`
         ${innerSectionClass}
-        bg-white
+        ${theme === "dark" ? "bg-[#1a1a1a]" : "bg-white"}
         2xl:px-16
         min-[1920px]:px-20
         min-[2560px]:px-24
       `}
     >
       <div className={`relative z-10 ${innerContainerClass}`}>
-        <Reveal className="[&>header]:mb-0">
+        <Reveal className="[&>header]:mb-0 [&>div]:mb-0">
           <SectionHeader
             titleId={titleId}
             eyebrow={eyebrow}
             title={title}
             description={description}
-            descriptionClassName={descriptionClassName}
+            className="mb-0"
           />
         </Reveal>
 
@@ -138,6 +142,7 @@ export default function FaqSectionBase({
                 isOpen={openId === item.id}
                 idPrefix={id ? `${id}-${item.id}` : undefined}
                 onToggle={() => setSelectedId(openId === item.id ? "" : item.id)}
+                dark={theme === "dark"}
               />
             ))}
           </div>
@@ -146,6 +151,7 @@ export default function FaqSectionBase({
             promoDescription={promoDescription}
             ctaLabel={ctaLabel}
             ctaHref={ctaHref}
+            dark={theme === "dark"}
           />
         </Reveal>
       </div>

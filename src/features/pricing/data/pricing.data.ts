@@ -52,13 +52,6 @@ export const fallbackPricingSettings: PricingSettings = {
   disclaimer: "",
 };
 
-export const pricingHeaderCopy = {
-  eyebrow: "WEBSITE SERVICES | PRICING",
-  title: "Plans for Every Stage of Your Business",
-  subtitle:
-    "Choose the business management plan that fits your operation, or switch to hourly development services.",
-} as const;
-
 export const pricingPlans: readonly PricingPlan[] = [
   {
     id: "starter-plan",
@@ -193,11 +186,3 @@ export const pricingPlans: readonly PricingPlan[] = [
   },
 ];
 
-export const pricingConsultationCopy = {
-  avatarSrc: "/image/profile.webp",
-  avatarAlt: "Mir Talal",
-  heading: "Have a website project in mind?",
-  description: "Share your requirements and get a clear estimate.",
-  ctaLabel: "Contact About Your Project",
-  ctaHref: "/contact",
-} as const;

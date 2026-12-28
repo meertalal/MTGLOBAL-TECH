@@ -1,6 +1,14 @@
 import PricingSection from "../../pricing/components/PricingSection";
+import "../services-pricing.css";
 
-/** Keep the Services page pricing section identical to the dedicated Pricing page. */
+/**
+ * Pricing on the Services page — same plans as the Pricing page but with
+ * the dark cinematic theme applied via .services-pricing-theme overrides.
+ */
 export default function ServicesPricing() {
-  return <PricingSection />;
+  return (
+    <div className="services-pricing-theme">
+      <PricingSection />
+    </div>
+  );
 }

@@ -11,8 +11,4 @@ export interface WorkFeature {
   icon: FeatureIcon;
 }
 
-export interface FeatureItemProps {
-  feature: WorkFeature;
-  index: number;
-  stemClassName: string;
-}
+

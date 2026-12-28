@@ -1,0 +1,19 @@
+/* Pricing page — section heading sizes matching the services page scale
+   (.pricing-care-title is used by the care-plans header). */
+
+.pricing-care-title {
+  font-size: clamp(26px, 4.5vw, 56px);
+}
+
+@media (max-width: 640px) {
+  .pricing-care-title {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+}
+
+/* Tablet (768px-1024px): same scale as the services page headings. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pricing-care-title {
+    font-size: clamp(30px, 4.5vw, 64px);
+  }
+}

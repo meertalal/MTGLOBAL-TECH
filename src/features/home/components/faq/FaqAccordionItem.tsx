@@ -3,9 +3,13 @@ import type { HomeFaqItem } from "../../data/faq.data";
 import {
   faqItemBaseClass,
   faqItemClosedClass,
+  faqItemClosedDarkClass,
   faqItemOpenClass,
+  faqItemOpenDarkClass,
   faqToggleClosedClass,
+  faqToggleClosedDarkClass,
   faqToggleOpenClass,
+  faqToggleOpenDarkClass,
 } from "./faq.styles";
 
 type FaqAccordionItemProps = {
@@ -15,6 +19,7 @@ type FaqAccordionItemProps = {
   onToggle: () => void;
   idPrefix?: string;
   anchorId?: string;
+  dark?: boolean;
 };
 
 /** FAQ row: index · question · +/- — expand stays clean (SRP). */
@@ -25,6 +30,7 @@ export default function FaqAccordionItem({
   onToggle,
   idPrefix,
   anchorId,
+  dark = false,
 }: FaqAccordionItemProps) {
   const itemId = idPrefix ?? item.id;
   const panelId = `faq-panel-${itemId}`;
@@ -33,7 +39,7 @@ export default function FaqAccordionItem({
   return (
     <div
       id={anchorId}
-      className={`faq-accordion-item ${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass} ${anchorId ? "scroll-mt-24" : ""}`}
+      className={`faq-accordion-item ${faqItemBaseClass} ${isOpen ? (dark ? faqItemOpenDarkClass : faqItemOpenClass) : (dark ? faqItemClosedDarkClass : faqItemClosedClass)} ${anchorId ? "scroll-mt-24" : ""}`}
     >
       <button
         id={buttonId}
@@ -45,17 +51,17 @@ export default function FaqAccordionItem({
       >
         <span
           aria-hidden="true"
-          className="w-6 shrink-0 font-inter text-sm font-medium tabular-nums text-[#91A0B5] sm:w-7 sm:text-base"
+          className="fq-index w-6 shrink-0 font-inter text-sm font-medium tabular-nums text-[#a3a3a3] sm:w-7 sm:text-base"
         >
-          {index}
+          {String(index).padStart(2, "0")}
         </span>
 
-        <span className="min-w-0 flex-1 font-montserrat text-sm font-bold leading-snug text-[#10234B] sm:text-base">
+        <span className="fq-question min-w-0 flex-1 font-montserrat text-sm font-bold leading-snug text-[#ffffff] sm:text-base">
           {item.question}
         </span>
 
         <span
-          className={`faq-toggle-icon ${isOpen ? faqToggleOpenClass : faqToggleClosedClass}`}
+          className={`faq-toggle-icon ${isOpen ? (dark ? faqToggleOpenDarkClass : faqToggleOpenClass) : (dark ? faqToggleClosedDarkClass : faqToggleClosedClass)}`}
           aria-hidden="true"
         >
           {isOpen ? (
@@ -75,7 +81,7 @@ export default function FaqAccordionItem({
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="hero-description px-4 pb-5 font-inter text-sm leading-relaxed text-[#526987] sm:px-6 sm:pl-[3.5rem] sm:pr-16 sm:pb-6">
+          <p className="fq-answer hero-description px-4 pb-5 font-inter text-sm leading-relaxed text-[#a3a3a3] sm:px-6 sm:pl-[3.5rem] sm:pr-16 sm:pb-6">
             {item.answer}
           </p>
         </div>

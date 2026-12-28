@@ -1,13 +1,8 @@
 import {
-  MessageSquare,
-  Rocket,
-  Cpu,
   Headset,
-  Bot,
-  Code2,
-  Smartphone,
   TrendingUp,
   ClipboardList,
+  ClipboardCheck,
   KeyRound,
   CreditCard,
   RefreshCw,
@@ -15,39 +10,17 @@ import {
   Wrench,
   ShieldCheck,
   HeartHandshake,
+  Search,
+  MonitorSmartphone,
+  Gauge,
+  FolderDown,
 } from "lucide-react";
-
-export const servicesHero = {
-  badge: "Services & Digital Solutions",
-  titleBefore: "Next Generation ",
-  titleAccent: "Digital Solutions",
-  titleAfter: " for Growing Businesses",
-  description:
-    "Complete digital solutions: websites, mobile apps and marketing that help you grow faster.",
-  primaryCta: { label: "Explore Our Services", href: "#services", showArrow: true },
-  secondaryCta: { label: "Get a Free Quote", href: "/contact" },
-  availability: "Serving clients worldwide with remote collaboration.",
-} as const;
-
-export const servicesHeroTrust = [
-  { title: "Web Development", description: "Fast, responsive business websites.", Icon: Code2 },
-  { title: "Mobile Apps", description: "iOS and Android apps built to scale.", Icon: Smartphone },
-  { title: "AI & Automation", description: "Chatbots, agents and smart workflows.", Icon: Bot },
-  { title: "Growth & Support", description: "SEO, marketing and ongoing care.", Icon: TrendingUp },
-];
 
 export const servicesGridCopy = {
   eyebrow: "Our Services",
   title: "End to End Digital Solutions",
   description:
     "Everything you need to build, launch, and grow your business in the digital world.",
-} as const;
-
-export const servicesProcessCopy = {
-  eyebrow: "Our Process",
-  title: "How We Deliver Your Project",
-  description:
-    "A simple, transparent, and proven process to turn your idea into a successful digital product.",
 } as const;
 
 export const servicesFeedbackCopy = {
@@ -59,112 +32,6 @@ export const servicesFeedbackCopy = {
   formSubtitle:
     "Your feedback helps me improve and helps future clients know what to expect.",
 } as const;
-
-export const servicesWhyCopy = {
-  eyebrow: "Why Choose Us",
-  title: "A Reliable Technology Partner",
-  description:
-    "A client focused approach, modern engineering, and dependable delivery on every project.",
-} as const;
-
-export const servicesWhyFeatures = [
-  {
-    id: "communication",
-    title: "Clear Communication",
-    description: "Regular updates and transparent process.",
-    Icon: MessageSquare,
-  },
-  {
-    id: "delivery",
-    title: "On Time Delivery",
-    description: "Committed to timelines and milestones.",
-    Icon: Rocket,
-  },
-  {
-    id: "technology",
-    title: "Modern Technology",
-    description: "Latest tools and best practices.",
-    Icon: Cpu,
-  },
-  {
-    id: "support",
-    title: "Ongoing Support",
-    description: "Support and maintenance after launch.",
-    Icon: Headset,
-  },
-];
-
-export const servicesPricingCopy = {
-  eyebrow: "Pricing",
-  title: "Simple Packages, Clear Value",
-  description:
-    "Transparent starting prices for the most requested projects. Every quote is confirmed after a free discovery call.",
-  note: "Prices are in USD and act as starting points. Final cost depends on scope, features and timeline.",
-} as const;
-
-export const servicesPricing = [
-  {
-    id: "launch",
-    name: "Launch",
-    tagline: "A polished website to get you online",
-    price: "$349",
-    priceNote: "starting at",
-    timeline: "5-7 days",
-    features: [
-      "Up to 3 responsive pages",
-      "Contact form and WhatsApp link",
-      "Basic on-page SEO",
-      "Speed and mobile checks",
-      "1 revision round",
-    ],
-    cta: { label: "Start Your Project", href: "/contact" },
-    highlighted: false,
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    tagline: "For businesses ready to scale",
-    price: "$799",
-    priceNote: "starting at",
-    timeline: "2-3 weeks",
-    features: [
-      "Up to 8 custom pages",
-      "CMS or blog setup",
-      "Advanced SEO and analytics",
-      "Accessibility and performance pass",
-      "2 revision rounds",
-      "30 days of support",
-    ],
-    cta: { label: "Get a Free Quote", href: "/contact" },
-    highlighted: true,
-  },
-  {
-    id: "scale",
-    name: "Scale",
-    tagline: "For custom apps and online stores",
-    price: "$1,499",
-    priceNote: "starting at",
-    timeline: "3-6 weeks",
-    features: [
-      "Custom web app or e-commerce store",
-      "Payments and order management",
-      "Admin dashboard and roles",
-      "API and third-party integrations",
-      "3 revision rounds",
-      "60 days of support",
-    ],
-    cta: { label: "Discuss Your Project", href: "/contact" },
-    highlighted: false,
-  },
-] as const;
-
-export const servicesPricingCustom = {
-  title: "Need something custom?",
-  description:
-    "AI agents, workflow automation, SaaS platforms or a mix of services. I will scope it with you and send a fixed quote.",
-  cta: { label: "Book a Discovery Call", href: "/contact" },
-} as const;
-
 
 export const servicesIncludedCopy = {
   eyebrow: "Always Included",
@@ -181,36 +48,42 @@ export const servicesIncludedItems = [
     title: "Discovery & Scoping",
     description:
       "Goals, requirements and success measures agreed before anything is built.",
+    Icon: Search,
   },
   {
     id: "responsive",
     title: "Responsive Design",
     description:
       "A consistent experience on mobile, tablet and desktop.",
+    Icon: MonitorSmartphone,
   },
   {
     id: "performance",
     title: "Performance & SEO Basics",
     description:
       "Fast pages, clean markup and essential metadata from day one.",
+    Icon: Gauge,
   },
   {
     id: "qa",
     title: "QA & Browser Testing",
     description:
       "Tested across modern browsers and screen sizes before launch.",
+    Icon: ClipboardCheck,
   },
   {
     id: "handover",
     title: "Source Code & Handover",
     description:
       "Full ownership plus a documented handover session at launch.",
+    Icon: FolderDown,
   },
   {
     id: "support",
     title: "Post-Launch Support",
     description:
       "A support window for fixes and questions after go-live.",
+    Icon: Headset,
   },
 ] as const;
 
@@ -228,6 +101,7 @@ export const servicesCarePlans = [
     name: "Essential Care",
     tagline: "Keep your site secure and healthy.",
     Icon: ShieldCheck,
+    quota: "2 hrs / month",
     features: [
       "Security updates and backups",
       "Uptime monitoring and alerts",
@@ -242,6 +116,7 @@ export const servicesCarePlans = [
     name: "Growth Care",
     tagline: "Keep improving after launch.",
     Icon: TrendingUp,
+    quota: "5 hrs / month",
     features: [
       "Everything in Essential Care",
       "Content and image updates",
@@ -257,6 +132,7 @@ export const servicesCarePlans = [
     name: "Partner Care",
     tagline: "A long-term product partner.",
     Icon: HeartHandshake,
+    quota: "Custom hours",
     features: [
       "Everything in Growth Care",
       "Ongoing feature development",
@@ -268,15 +144,6 @@ export const servicesCarePlans = [
     featured: false,
   },
 ] as const;
-
-export const servicesFaqCopy = {
-  eyebrow: "Services FAQ",
-  title: "Questions Before You Start",
-  description:
-    "Straight answers about scope, ownership, payments and what happens after launch.",
-  ctaText: "Ask me anything before you commit — no pressure, no sales script.",
-  cta: { label: "Ask a Question", href: "/contact" },
-} as const;
 
 export const servicesFaqs = [
   {
