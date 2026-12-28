@@ -83,7 +83,7 @@
 
 .about-page-theme [aria-hidden="true"][class*="h-px"],
 .about-page-theme [aria-hidden="true"][class*="w-px"] {
-  background: var(--lux-gold) !important;
+  background: var(--lux-card) !important;
   opacity: 0.72;
 }
 

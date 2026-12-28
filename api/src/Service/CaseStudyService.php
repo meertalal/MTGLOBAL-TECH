@@ -202,6 +202,9 @@ final class CaseStudyService
                 $errors['results_metrics'] = 'Results metrics must be a list.';
             } elseif (is_array($metricsInput)) {
                 $normalized = [];
+                if (count($metricsInput) > 12) {
+                    $errors['results_metrics'] = 'At most 12 metrics are allowed.';
+                }
                 foreach (array_slice($metricsInput, 0, 12) as $metric) {
                     if (!is_array($metric)) {
                         continue;

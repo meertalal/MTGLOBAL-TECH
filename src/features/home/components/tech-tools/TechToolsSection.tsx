@@ -226,7 +226,7 @@ export default function TechToolsSection() {
           </button>
 
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#ffc50a]/25 bg-[#0d0d0d]/95 px-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.45),0_0_34px_rgba(255,197,10,0.08)] backdrop-blur-md sm:h-28 sm:w-28">
+            <div aria-live="polite" className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#ffc50a]/25 bg-[#0d0d0d]/95 px-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.45),0_0_34px_rgba(255,197,10,0.08)] backdrop-blur-md sm:h-28 sm:w-28">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414]">
                 <ActiveIcon size={16} strokeWidth={2} aria-hidden="true" />
               </span>
