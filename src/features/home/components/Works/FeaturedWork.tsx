@@ -225,10 +225,15 @@ function CountryBadge({ project }: { project: Project }) {
   const flagPath = getCountryMarketFlag(markets, project.country);
   const flagImage = flagPath ? resolveImageUrl(flagPath, siteUrl) : "";
   const fallbackFlag = FALLBACK_FLAGS[project.country ?? ""] ?? "";
+  const [flagFailed, setFlagFailed] = useState(false);
+
+  useEffect(() => {
+    setFlagFailed(false);
+  }, [flagImage]);
 
   return (
     <span className="fw-country">
-      {flagImage ? (
+      {flagImage && !flagFailed ? (
         <img
           src={flagImage}
           alt={`${project.country ?? "Country"} flag`}
@@ -236,6 +241,7 @@ function CountryBadge({ project }: { project: Project }) {
           height={22}
           loading="lazy"
           decoding="async"
+          onError={() => setFlagFailed(true)}
           className="h-[22px] w-[22px] rounded-full object-cover"
         />
       ) : (

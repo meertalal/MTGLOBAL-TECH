@@ -34,24 +34,16 @@ final class Version20261220000000 extends AbstractMigration
             INDEX idx_home_services_active (is_active)
         ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci ENGINE = InnoDB');
 
-        $services = [
-            ['Web Development', 'Modern, responsive websites using latest technologies.', '/image/services/serviceWebDevelopment.webp', 'Laptop displaying code in a modern workspace', '/services/web-development', 10],
-            ['Mobile App Development', 'iOS & Android apps tailored to your business needs.', '/image/services/serviceMobileAppDevelopment.webp', 'Smartphone displaying a mobile app beside design sketches', '/services/mobile-app-development', 20],
-            ['AI Agents & Automation', 'AI voice agents, chatbots and workflow automation.', '/image/services/serviceAiAgentsAutomation.webp', 'Glowing AI neural network orb above a laptop', '/services/ai-agents-automation', 30],
-            ['Chatbot Development', 'Smart chatbots for websites, WhatsApp and business platforms.', '/image/services/serviceChatbotDevelopment.webp', 'Smartphone showing a chatbot conversation on a desk', '/services/chatbot-development', 40],
-            ['SaaS & Product Development', 'Scalable SaaS products built for multiple tenants.', '/image/services/serviceSaasProductDevelopment.webp', 'Laptop displaying a SaaS analytics dashboard', '/services/saas-development', 50],
-            ['UI/UX Design', 'Clean, modern designs built to convert.', '/image/services/serviceUiUxDesign.webp', 'Designer wireframes, tablet mockup and blue color swatches', '/services/ui-ux-design', 60],
-            ['Cloud & DevOps', 'Deployment, server setup, CI/CD and maintenance.', '/image/services/serviceCloudDevops.webp', 'Server room with blue-lit racks and cabling', '/services/cloud-devops', 70],
-            ['Digital Marketing', 'SEO, content strategy and social media marketing.', '/image/services/serviceDigitalMarketing.webp', 'Laptop with marketing analytics charts beside a planning notebook', '/services/digital-marketing', 80],
-        ];
-
-        foreach ($services as [$title, $description, $image, $imageAlt, $link, $sortOrder]) {
-            $this->addSql(
-                'INSERT INTO home_services (title, description, image, image_alt, link_url, sort_order, is_active, created_at, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)',
-                [$title, $description, $image, $imageAlt, $link, $sortOrder, $now, $now],
-            );
-        }
+        // Seed home_services from the existing services catalog so published
+        // state, descriptions, images and ordering carry over. link_url is
+        // derived from each service slug.
+        $this->addSql(
+            'INSERT INTO home_services (title, description, image, image_alt, link_url, sort_order, is_active, created_at, updated_at)
+             SELECT title, LEFT(description, 500), image, image_alt,
+                    CONCAT("/services/", slug), sort_order, is_published, ?, ?
+             FROM services',
+            [$now, $now],
+        );
     }
 
     public function down(Schema $schema): void

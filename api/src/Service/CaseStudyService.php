@@ -191,11 +191,16 @@ final class CaseStudyService
             $metricsInput = $input['results_metrics'];
             if (is_string($metricsInput)) {
                 $decoded = json_decode($metricsInput, true);
-                $metricsInput = is_array($decoded) ? $decoded : [];
+                if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
+                    $errors['results_metrics'] = 'Results metrics must be valid JSON list data.';
+                    $metricsInput = null;
+                } else {
+                    $metricsInput = $decoded;
+                }
             }
-            if (!is_array($metricsInput)) {
+            if ($metricsInput !== null && !is_array($metricsInput)) {
                 $errors['results_metrics'] = 'Results metrics must be a list.';
-            } else {
+            } elseif (is_array($metricsInput)) {
                 $normalized = [];
                 foreach (array_slice($metricsInput, 0, 12) as $metric) {
                     if (!is_array($metric)) {

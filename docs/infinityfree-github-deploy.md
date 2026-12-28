@@ -26,6 +26,8 @@ The workflow uploads PHP files; it cannot run Doctrine migrations because Infini
 
 For an existing database, import [`infinityfree-content-module-upgrade.sql`](infinityfree-content-module-upgrade.sql) to add the Blog, Portfolio, and image-upload tables used by the Admin modules. This upgrade only creates the missing tables.
 
+For databases created before the home-services and case-study metrics updates, also import [`infinityfree-home-services-upgrade.sql`](infinityfree-home-services-upgrade.sql) (adds the `home_services` table, the `services` home columns, and the `case_studies` duration/metrics columns) and [`infinityfree-case-study-metrics.sql`](infinityfree-case-study-metrics.sql). Run these **before** the updated API serves requests, otherwise service and case-study queries will fail on missing columns/tables.
+
 To create that account without exposing a plaintext password:
 
 1. Add GitHub Actions repository secrets named `INFINITYFREE_ADMIN_EMAIL`, `INFINITYFREE_ADMIN_PASSWORD` (at least 12 characters), and optionally `INFINITYFREE_ADMIN_NAME`.

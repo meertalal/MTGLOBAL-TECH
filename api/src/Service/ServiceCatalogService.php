@@ -130,12 +130,18 @@ final class ServiceCatalogService
         }
 
         $showOnHome = $this->bool($input['show_on_home'] ?? $service->isShowOnHome());
-        $homeShortText = $this->text($input['home_short_text'] ?? $service->getHomeShortText() ?? '');
+        $homeShortText = $this->text(
+            array_key_exists('home_short_text', $input)
+                ? ($input['home_short_text'] ?? '')
+                : ($service->getHomeShortText() ?? '')
+        );
         if (mb_strlen($homeShortText) > 500) {
             $errors['home_short_text'] = 'Home short text must not exceed 500 characters.';
         }
 
-        $homeOrder = $this->intOrNull($input['home_order'] ?? null) ?? $service->getHomeOrder();
+        $homeOrder = array_key_exists('home_order', $input)
+            ? $this->intOrNull($input['home_order'])
+            : $service->getHomeOrder();
         if ($homeOrder !== null && ($homeOrder < 0 || $homeOrder > 100000)) {
             $errors['home_order'] = 'Home order must be between 0 and 100000.';
         }

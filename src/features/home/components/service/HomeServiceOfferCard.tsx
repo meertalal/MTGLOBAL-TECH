@@ -49,6 +49,8 @@ export default function HomeServiceOfferCard({
 
   return (
     <article
+      onMouseEnter={onOpen}
+      onFocus={onOpen}
       className={`service-article--${open ? "open" : "closed"} service-rail-enter relative shrink-0 overflow-hidden rounded-[1.6rem] bg-[#1a1a1a] transition-[width,flex] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${sizingClass}`}
       style={{ animationDelay: `${index * 70}ms` }}
     >
