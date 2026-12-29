@@ -126,9 +126,12 @@ final class HomeServiceCatalogService
             $errors['link_url'] = 'Page link is too long.';
         }
 
-        $sortOrder = $this->intOrNull($input['sort_order'] ?? null) ?? $homeService->getSortOrder();
-        if ($sortOrder < 0 || $sortOrder > 100000) {
-            $errors['sort_order'] = 'Sort order must be between 0 and 100000.';
+        $sortOrder = $this->optionalInt(
+            array_key_exists('sort_order', $input) ? $input['sort_order'] : $homeService->getSortOrder()
+        );
+        if ($sortOrder === false || $sortOrder === null || $sortOrder < 0 || $sortOrder > 100000) {
+            $errors['sort_order'] = 'Sort order must be a whole number between 0 and 100000.';
+            $sortOrder = $homeService->getSortOrder();
         }
 
         $isActive = $this->bool($input['is_active'] ?? $homeService->isActive());

@@ -21,14 +21,10 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <>
-      <div className="homepage-motion">
-        <ContactHero />
-      </div>
-      <div className="contact-page homepage-motion">
-        <OfficesSection />
-        <FaqSection />
-      </div>
-    </>
+    <div className="contact-page homepage-motion">
+      <ContactHero />
+      <OfficesSection />
+      <FaqSection />
+    </div>
   );
 }

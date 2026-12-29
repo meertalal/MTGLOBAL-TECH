@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Reveal from "../../../../components/shared/Reveal";
 import SectionHeader from "../../../../components/shared/SectionHeader";
 import { innerContainerClass } from "../../../../components/shared/section.styles";
@@ -18,14 +19,16 @@ const iconPaths: Record<FeatureIcon, string> = {
 function MarqueeRow({
   reverse = false,
   hidden = false,
+  paused = false,
 }: {
   reverse?: boolean;
   hidden?: boolean;
+  paused?: boolean;
 }) {
   const items = reverse ? [...workFeatures].reverse() : workFeatures;
   return (
     <div
-      className={`ww-marquee overflow-hidden ${reverse ? "ww-marquee-secondary border-t border-[#ffc50a]/15" : ""} ${hidden ? "hidden lg:block" : ""}`}
+      className={`ww-marquee overflow-hidden ${reverse ? "ww-marquee-secondary border-t border-[#ffc50a]/15" : ""} ${hidden ? "hidden lg:block" : ""} ${paused ? "ww-marquee--paused" : ""}`}
       aria-hidden="true"
     >
       <div
@@ -77,6 +80,8 @@ function MarqueeRow({
  * Reliable Technology Partner — cinematic film-credits marquee.
  */
 export default function WhyWorkWithMe() {
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
   return (
     <section
       id="why-work-with-me"
@@ -104,8 +109,18 @@ export default function WhyWorkWithMe() {
               <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ffc50a]">
                 Our Promise
               </span>
-              <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
-                {String(workFeatures.length).padStart(2, "0")} Pillars
+              <span className="flex items-center gap-4">
+                <span className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-white/40">
+                  {String(workFeatures.length).padStart(2, "0")} Pillars
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMarqueePaused((paused) => !paused)}
+                  aria-pressed={marqueePaused}
+                  className="font-oswald text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ffc50a]/70 transition-colors hover:text-[#ffc50a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a]"
+                >
+                  {marqueePaused ? "Play" : "Pause"}
+                </button>
               </span>
             </div>
 
@@ -118,8 +133,8 @@ export default function WhyWorkWithMe() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0d0d0d] to-transparent"
               />
-              <MarqueeRow />
-              <MarqueeRow reverse hidden />
+              <MarqueeRow paused={marqueePaused} />
+              <MarqueeRow reverse hidden paused={marqueePaused} />
 
               {/* Center emblem on the row divider (desktop, both rows) */}
               <span
@@ -133,6 +148,16 @@ export default function WhyWorkWithMe() {
             </div>
           </div>
         </Reveal>
+
+        {/* The decorative marquee above is aria-hidden; keep an accessible
+            list of the pillars for screen readers. */}
+        <ul className="sr-only">
+          {workFeatures.map((feature) => (
+            <li key={feature.id}>
+              <strong>{feature.title}</strong> — {feature.description}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

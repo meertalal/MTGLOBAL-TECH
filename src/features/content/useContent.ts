@@ -39,7 +39,7 @@ type ServiceResponse = {
   slug: string;
   title: string;
   description: string;
-  short_description?: string;
+  home_short_text?: string | null;
   icon: string;
   image: string;
   image_alt: string;
@@ -119,7 +119,7 @@ async function load() {
       id: String(row.id),
       title: row.title,
       description: row.description,
-      shortDescription: row.short_description,
+      shortDescription: row.home_short_text ?? undefined,
       Icon: iconMap[row.icon] ?? Code2,
       image: row.image,
       imageAlt: row.image_alt,

@@ -35,6 +35,16 @@
     linear-gradient(110deg, #1b1b1d 0%, #141414 55%, #0d0d0d 100%);
 }
 
+/* Light variant for non-pricing surfaces (e.g. blog Key Takeaways), where
+   the dark consultation gradient would make body text unreadable. */
+.blog-takeaways-gradient {
+  background:
+    radial-gradient(circle at 12% 35%, rgba(22, 112, 245, 0.09) 0%, transparent 56%),
+    radial-gradient(circle at 52% 68%, rgba(22, 112, 245, 0.06) 0%, transparent 56%),
+    radial-gradient(circle at 88% 35%, rgba(22, 112, 245, 0.08) 0%, transparent 56%),
+    linear-gradient(110deg, #ffffff 0%, #f5f9ff 55%, #f7faff 100%);
+}
+
 /* Tablet only (768px-1023px): scale the whole pricing section up.
    Everything is scoped under #pricing and uses !important so existing
    sm:/md:/lg: utilities cannot override it in this range. */

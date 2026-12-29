@@ -10,6 +10,10 @@ type MapPinCountry = {
   name: string;
   lon: number;
   lat: number;
+  /** Optional percentage offset applied after the lon/lat fit, used to
+      separate pins whose hit targets would otherwise overlap. */
+  dx?: number;
+  dy?: number;
 };
 
 const MAP_PIN_COUNTRIES: readonly MapPinCountry[] = [
@@ -20,10 +24,10 @@ const MAP_PIN_COUNTRIES: readonly MapPinCountry[] = [
   { name: "Austria", lon: 14, lat: 47.5 },
   { name: "Belgium", lon: 4.5, lat: 50.8 },
   { name: "France", lon: 2.3, lat: 46.6 },
-  { name: "Germany", lon: 10.4, lat: 51.2 },
+  { name: "Germany", lon: 10.4, lat: 51.2, dx: 1.6, dy: -0.9 },
   { name: "Ireland", lon: -8, lat: 53.3 },
   { name: "Luxembourg", lon: 6.1, lat: 49.8 },
-  { name: "Netherlands", lon: 5.3, lat: 52.2 },
+  { name: "Netherlands", lon: 5.3, lat: 52.2, dx: -1.6, dy: 0.9 },
   { name: "Switzerland", lon: 8, lat: 46.8 },
   { name: "United Kingdom (UK)", lon: -1.5, lat: 54 },
   { name: "Denmark", lon: 10, lat: 56 },
@@ -49,8 +53,8 @@ const PIN_X_SCALE = 0.294;
 const PIN_Y_BASE = 62.6;
 const PIN_Y_SCALE = -0.608;
 
-export const mapPins = MAP_PIN_COUNTRIES.map(({ name, lon, lat }) => ({
+export const mapPins = MAP_PIN_COUNTRIES.map(({ name, lon, lat, dx = 0, dy = 0 }) => ({
   name,
-  x: PIN_X_BASE + lon * PIN_X_SCALE,
-  y: PIN_Y_BASE + lat * PIN_Y_SCALE,
+  x: PIN_X_BASE + lon * PIN_X_SCALE + dx,
+  y: PIN_Y_BASE + lat * PIN_Y_SCALE + dy,
 }));

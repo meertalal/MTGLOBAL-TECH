@@ -139,9 +139,14 @@ final class ServiceCatalogService
             $errors['home_short_text'] = 'Home short text must not exceed 500 characters.';
         }
 
-        $homeOrder = array_key_exists('home_order', $input)
-            ? $this->intOrNull($input['home_order'])
-            : $service->getHomeOrder();
+        $homeOrder = $service->getHomeOrder();
+        if (array_key_exists('home_order', $input)) {
+            $homeOrder = $this->optionalInt($input['home_order']);
+            if ($homeOrder === false) {
+                $errors['home_order'] = 'Home order must be a whole number or empty.';
+                $homeOrder = null;
+            }
+        }
         if ($homeOrder !== null && ($homeOrder < 0 || $homeOrder > 100000)) {
             $errors['home_order'] = 'Home order must be between 0 and 100000.';
         }

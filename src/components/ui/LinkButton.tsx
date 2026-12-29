@@ -33,7 +33,7 @@ export default function LinkButton({
     "font-inter text-xs font-bold uppercase tracking-wide no-underline",
     "transition-[transform,box-shadow,background-color,border-color,color] duration-300",
     "hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4",
-    "focus-visible:outline-[#ffc50a] sm:min-h-12 sm:px-6 sm:text-sm",
+    "focus-visible:outline-[#5882E8] sm:min-h-12 sm:px-6 sm:text-sm",
     variants[variant],
     className,
   ].join(" ");

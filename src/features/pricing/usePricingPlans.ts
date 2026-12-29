@@ -102,12 +102,12 @@ export default function usePricingPlans(): {
           websiteHeading:
             data.website_heading || fallbackPricingSettings.websiteHeading,
           websiteDescription:
-            data.website_description ||
+            data.website_description ??
             fallbackPricingSettings.websiteDescription,
           hourlyHeading:
             data.hourly_heading || fallbackPricingSettings.hourlyHeading,
           hourlyDescription:
-            data.hourly_description ||
+            data.hourly_description ??
             fallbackPricingSettings.hourlyDescription,
           defaultCtaLabel:
             data.default_cta_label || fallbackPricingSettings.defaultCtaLabel,

@@ -43,16 +43,17 @@ export default function Navbar({
         <CtaButton label={cta.label} href={cta.href} />
       </div>
 
-      <div className="flex items-center min-[1240px]:hidden">
-        <MobileToggle open={menuOpen} onToggle={toggleMenu} />
-      </div>
-
       <MobileMenu
         open={menuOpen}
         onClose={closeMenu}
         links={links}
         currentRoute={currentRoute}
         cta={cta}
+        toggle={
+          <div className="flex items-center min-[1240px]:hidden">
+            <MobileToggle open={menuOpen} onToggle={toggleMenu} />
+          </div>
+        }
       />
     </header>
   );

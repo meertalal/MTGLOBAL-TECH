@@ -25,6 +25,8 @@ export type SiteCaseStudy = CaseStudy & {
   clientRole: string;
   clientWebsite: string;
   managedByCms: boolean;
+  /** Narrative results text kept alongside structured impact metrics. */
+  resultsText?: string;
 };
 
 type BlogRow = {
@@ -37,7 +39,7 @@ type CaseStudyRow = {
   id: number; slug: string; title: string; excerpt: string; cover_image: string; cover_image_alt: string;
   body: string; icon: string; project_type: string; client_company: string; client_name: string;
   client_role: string; client_website: string; challenge: string; solution: string; results: string;
-  duration?: string; results_metrics?: { value?: unknown; label?: unknown }[] | null;
+  duration?: string; year?: string | null; results_metrics?: { value?: unknown; label?: unknown }[] | null;
   created_at: string; updated_at: string;
 };
 
@@ -172,8 +174,6 @@ async function loadCaseStudyFeed() {
         if (!row?.slug || !row.title) return [];
         const projectType = row.project_type ?? "";
         const tags = projectType.split(/[,|]/).map((tag) => tag.trim()).filter(Boolean);
-        const updated = new Date(row.updated_at);
-        const year = Number.isNaN(updated.getTime()) ? "" : String(updated.getFullYear());
         const metrics = Array.isArray(row.results_metrics)
           ? row.results_metrics
               .map((metric) => ({ value: String(metric?.value ?? "").trim(), label: String(metric?.label ?? "").trim() }))
@@ -184,10 +184,11 @@ async function loadCaseStudyFeed() {
           id: row.slug, slug: row.slug, title: row.title, excerpt: row.excerpt,
           coverImage: row.cover_image, coverImageAlt: row.cover_image_alt,
           body: row.body,
-          industry: projectType || "Project", year,
+          industry: projectType || "Project", year: row.year ?? "",
           duration: row.duration ?? "", services: tags, overview: row.body || row.excerpt,
           challenge: row.challenge, challengePoints: [], solution: row.solution,
           solutionPoints: [], stack: [], results: metrics.length ? metrics : legacyResults,
+          resultsText: row.results ?? "",
           deliverables: [], testimonialId: "", projectType,
           clientCompany: row.client_company, clientName: row.client_name,
           clientRole: row.client_role, clientWebsite: row.client_website,

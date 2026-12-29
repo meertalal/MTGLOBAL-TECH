@@ -82,16 +82,23 @@ function CmsCaseStudyPage({ study }: { study: SiteCaseStudy }) {
               <div>
                 <h2 className="font-montserrat text-xl font-bold text-[#10234B]">Results</h2>
                 {showResultMetrics ? (
-                  <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-                    {study.results.map((result) => (
-                      <div key={`${result.value}-${result.label}`} className="rounded-2xl border border-[#E6EEF9] bg-[#F7FAFF] px-4 py-5 text-center">
-                        <dd className="font-montserrat text-2xl font-bold text-[#10234B]">{result.value}</dd>
-                        {result.label && (
-                          <dt className="mt-1 font-inter text-[11px] font-medium uppercase tracking-[0.08em] text-[#8298B5]">{result.label}</dt>
-                        )}
-                      </div>
-                    ))}
-                  </dl>
+                  <>
+                    <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+                      {study.results.map((result) => (
+                        <div key={`${result.value}-${result.label}`} className="rounded-2xl border border-[#E6EEF9] bg-[#F7FAFF] px-4 py-5 text-center">
+                          <dd className="font-montserrat text-2xl font-bold text-[#10234B]">{result.value}</dd>
+                          {result.label && (
+                            <dt className="mt-1 font-inter text-[11px] font-medium uppercase tracking-[0.08em] text-[#8298B5]">{result.label}</dt>
+                          )}
+                        </div>
+                      ))}
+                    </dl>
+                    {study.resultsText && (
+                      <p className="mt-4 whitespace-pre-line font-inter text-sm leading-7 text-[#526987] sm:text-base">
+                        {study.resultsText}
+                      </p>
+                    )}
+                  </>
                 ) : (
                   <p className="mt-3 whitespace-pre-line font-inter text-sm leading-7 text-[#526987] sm:text-base">
                     {study.results.map((result) => result.value).join("\n")}

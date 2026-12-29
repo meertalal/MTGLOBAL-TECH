@@ -178,7 +178,7 @@ export default function BlogPostPage() {
           </div>
 
           <Reveal delay={80}>
-          <div className="pricing-consultation-gradient mt-10 rounded-[22px] border border-[#D9E7FB] p-5 sm:rounded-[26px] sm:p-7">
+          <div className="blog-takeaways-gradient mt-10 rounded-[22px] border border-[#D9E7FB] p-5 sm:rounded-[26px] sm:p-7">
             <h2 className="font-poppins text-lg font-semibold text-[#10234B]">Key Takeaways</h2>
             <ul className="mt-3 space-y-2.5">
               {post.takeaways.map((takeaway) => (

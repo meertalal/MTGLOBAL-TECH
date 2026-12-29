@@ -25,12 +25,13 @@ function load() {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
+  const onFocus = () => void load();
   void load();
-  window.addEventListener("focus", load);
+  window.addEventListener("focus", onFocus);
 
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("focus", load);
+    window.removeEventListener("focus", onFocus);
   };
 }
 

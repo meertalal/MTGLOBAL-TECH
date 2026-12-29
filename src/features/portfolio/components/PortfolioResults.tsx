@@ -104,7 +104,7 @@ export default function PortfolioResults() {
 
   useEffect(() => {
     const element = sectionRef.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

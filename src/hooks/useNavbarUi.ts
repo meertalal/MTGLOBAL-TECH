@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-const DESKTOP_NAV_QUERY = "(min-width: 1280px)";
+const DESKTOP_NAV_QUERY = "(min-width: 1240px)";
 /** Expand pill bar slightly after this scroll offset. */
 const SCROLL_EXPAND_AT = 40;
 

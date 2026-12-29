@@ -281,3 +281,65 @@
   text-transform: none;
   letter-spacing: 0.02em;
 }
+
+/* Tablet only (768px-1023px): restore the shared pricing-section.css
+   tablet scale. The !important theme rules above have higher specificity
+   than #pricing .pricing-* selectors, so they are re-declared here at the
+   end of the file where equal-specificity ties resolve in our favour. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .services-pricing-theme #pricing .pricing-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 640px !important;
+    gap: 28px !important;
+  }
+
+  .services-pricing-theme #pricing .pricing-card {
+    padding: 38px !important;
+  }
+
+  .services-pricing-theme #pricing article h3.pricing-plan-name {
+    font-size: 32px !important;
+  }
+
+  .services-pricing-theme #pricing article p.pricing-plan-desc {
+    font-size: 20px !important;
+  }
+
+  .services-pricing-theme #pricing article [class*="tabular-nums"].pricing-price {
+    font-size: 60px !important;
+  }
+
+  .services-pricing-theme #pricing article .pricing-price-interval,
+  .services-pricing-theme #pricing article p.pricing-plan-meta,
+  .services-pricing-theme #pricing article .pricing-price ~ s {
+    font-size: 15px !important;
+  }
+
+  .services-pricing-theme #pricing article span.pricing-badge,
+  .services-pricing-theme #pricing article p.pricing-features-heading {
+    font-size: 15px !important;
+  }
+
+  .services-pricing-theme #pricing .pricing-features li + li {
+    margin-top: 16px !important;
+  }
+
+  .services-pricing-theme #pricing .pricing-features li > span:first-child {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .services-pricing-theme #pricing .pricing-features li > span:first-child svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  .services-pricing-theme #pricing .pricing-features li > span:last-child {
+    font-size: 20px !important;
+  }
+
+  .services-pricing-theme #pricing article a.pricing-card-cta {
+    min-height: 62px !important;
+    font-size: 18px !important;
+  }
+}

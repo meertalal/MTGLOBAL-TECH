@@ -83,6 +83,9 @@ class CaseStudy
     #[ORM\Column(type: 'string', length: 80, options: ['default' => ''])]
     private string $duration = '';
 
+    #[ORM\Column(type: 'string', length: 4, nullable: true)]
+    private ?string $year = null;
+
     /** @var list<array{value: string, label: string}>|null */
     #[ORM\Column(name: 'results_metrics', type: 'json', nullable: true)]
     private ?array $resultsMetrics = null;
@@ -306,6 +309,16 @@ class CaseStudy
         $this->duration = $duration;
     }
 
+    public function getYear(): ?string
+    {
+        return $this->year;
+    }
+
+    public function setYear(?string $year): void
+    {
+        $this->year = $year;
+    }
+
     /** @return list<array{value: string, label: string}> */
     public function getResultsMetrics(): array
     {
@@ -358,6 +371,7 @@ class CaseStudy
             'solution' => $this->solution,
             'results' => $this->results,
             'duration' => $this->duration,
+            'year' => $this->year,
             'results_metrics' => $this->resultsMetrics ?? [],
             'created_at' => $this->createdAt->format(\DATE_ATOM),
             'updated_at' => $this->updatedAt->format(\DATE_ATOM),

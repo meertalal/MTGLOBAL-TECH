@@ -1,11 +1,13 @@
-/* Services grid — smaller cinematic header type */
-.services-grid-theme .outline-title:not(.section-header-title) {
-  font-size: clamp(26px, 4.5vw, 56px);
+/* Services grid — smaller cinematic header type.
+   Targets the classes actually emitted by SectionHeader
+   (.section-header-title / .section-header-eyebrow / .section-header-description). */
+.services-grid-theme .section-header .outline-title.section-header-title {
+  font-size: clamp(26px, 4.5vw, 56px) !important;
 }
 
 @media (max-width: 640px) {
-  .services-grid-theme .outline-title:not(.section-header-title) {
-    font-size: clamp(22px, 6vw, 32px);
+  .services-grid-theme .section-header .outline-title.section-header-title {
+    font-size: clamp(22px, 6vw, 32px) !important;
   }
 }
 
@@ -13,17 +15,17 @@
    section — small Oswald eyebrow, clamp(30px,4.5vw,64px) heading, 17px
    handwritten description. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .services-grid-theme .outline-title:not(.section-header-title) {
+  .services-grid-theme .section-header .outline-title.section-header-title {
     font-size: clamp(30px, 4.5vw, 64px) !important;
   }
 
-  .services-grid-eyebrow {
+  .services-grid-theme .section-header-eyebrow {
     font-size: 11px !important;
     font-weight: 500 !important;
     letter-spacing: 0.28em !important;
   }
 
-  .services-grid-desc {
+  .services-grid-theme .section-header-description {
     font-size: 17px !important;
   }
 }

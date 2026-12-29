@@ -1365,7 +1365,9 @@
   animation-duration: 36s;
 }
 
-.homepage-motion #why-work-with-me .ww-marquee:hover .ww-marquee-track {
+.homepage-motion #why-work-with-me .ww-marquee:hover .ww-marquee-track,
+.homepage-motion #why-work-with-me .ww-marquee--paused .ww-marquee-track,
+.homepage-motion #why-work-with-me .ww-marquee:focus-within .ww-marquee-track {
   animation-play-state: paused;
 }
 

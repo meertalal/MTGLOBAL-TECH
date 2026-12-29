@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { NavigationLink, NavbarCta } from "../../../types/navigation";
 import NavLink from "./NavLink";
 import CtaButton from "./CtaButton";
@@ -9,6 +9,8 @@ type MobileMenuProps = {
   links: NavigationLink[];
   currentRoute: string;
   cta: NavbarCta;
+  /** Rendered inside the outside-click boundary (e.g. the mobile toggle). */
+  toggle?: ReactNode;
 };
 
 /**
@@ -21,6 +23,7 @@ export default function MobileMenu({
   links,
   currentRoute,
   cta,
+  toggle,
 }: MobileMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -57,6 +60,7 @@ export default function MobileMenu({
 
   return (
     <div ref={containerRef} className="hidden max-[1239px]:contents">
+      {toggle}
       <nav
         id="mobile-navigation"
         aria-label="Mobile navigation"

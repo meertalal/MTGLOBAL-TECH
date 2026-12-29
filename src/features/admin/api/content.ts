@@ -61,7 +61,7 @@ export type AdminCaseStudy = {
   cover_image_alt: string; body: string; project_type: string; status: "draft" | "published";
   is_published: boolean; sort_order: number; client_company: string; client_name: string;
   client_role: string; client_website: string; challenge: string; solution: string; results: string;
-  duration: string; results_metrics: CaseStudyMetric[];
+  duration: string; year: string | null; results_metrics: CaseStudyMetric[];
 };
 export type CaseStudyInput = Omit<AdminCaseStudy, "id">;
 export type AdminBlogPost = {

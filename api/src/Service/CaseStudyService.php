@@ -186,6 +186,15 @@ final class CaseStudyService
             $errors['duration'] = 'Timeline is too long.';
         }
 
+        $year = $this->text(
+            array_key_exists('year', $input)
+                ? ($input['year'] ?? '')
+                : ($caseStudy->getYear() ?? '')
+        );
+        if ($year !== '' && !preg_match('/^(19|20)\d{2}$/', $year)) {
+            $errors['year'] = 'Delivery year must be a four-digit year (e.g. 2025).';
+        }
+
         $resultsMetrics = $caseStudy->getResultsMetrics();
         if (array_key_exists('results_metrics', $input)) {
             $metricsInput = $input['results_metrics'];
@@ -274,6 +283,7 @@ final class CaseStudyService
         $caseStudy->setSolution($solution);
         $caseStudy->setResults($results);
         $caseStudy->setDuration($duration);
+        $caseStudy->setYear($year === '' ? null : $year);
         $caseStudy->setResultsMetrics($resultsMetrics);
         $caseStudy->setStatus($status);
         $caseStudy->setIsPublished($isPublished);

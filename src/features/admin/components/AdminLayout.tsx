@@ -170,7 +170,7 @@ export default function AdminLayout() {
                 aria-label="Search admin pages"
                 aria-expanded={searchOpen}
                 placeholder="Search anything…"
-                className="h-10 w-full rounded-xl border border-white/12 bg-[#141414] pl-10 pr-16 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#ffc50a] focus:ring-4 focus:ring-[#ffc50a]/15"
+                className="h-10 w-full rounded-xl border border-white/12 bg-[#141414] pl-10 pr-16 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-[#ffc50a] focus:ring-4 focus:ring-[#ffc50a]/15"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-white/12 bg-[#141414] px-1.5 py-0.5 text-[10px] font-semibold text-white/40">Ctrl K</span>
               {searchOpen && (

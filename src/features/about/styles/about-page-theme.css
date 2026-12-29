@@ -53,7 +53,9 @@
   font-family: "Inter", sans-serif;
 }
 
-.about-page-theme p {
+/* Default body-paragraph tone only — paragraphs carrying an explicit
+   text-color utility (arbitrary values or named colors) keep their color. */
+.about-page-theme p:not([class*="text-["]):not([class*="text-white"]):not([class*="text-slate-"]):not([class*="text-gray-"]):not([class*="text-zinc-"]):not([class*="text-neutral-"]):not([class*="text-stone-"]):not([class*="text-black"]) {
   color: var(--lux-muted);
 }
 

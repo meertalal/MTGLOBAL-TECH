@@ -4,6 +4,7 @@ import { ArrowUpRight, Zap } from "lucide-react";
 import { heroData } from "../../data/hero.data";
 import CtaButton from "../../../../components/layout/navbar/CtaButton";
 import { useCountryMarkets } from "../../../countries/useCountryMarkets";
+import { useSiteSettings } from "../../../site-settings/useSiteSettings";
 import "./cine-hero.css";
 
 function ServicesMarquee() {
@@ -34,6 +35,13 @@ function ServicesMarquee() {
 
 export default function VetraHero() {
   const { eyebrow, headline, bio, ctas, socials, visual, tags } = heroData;
+  const siteSettings = useSiteSettings();
+  const socialLinks = socials
+    .map((social) => ({
+      label: social.label,
+      href: siteSettings.social[social.key] ?? "",
+    }))
+    .filter((social) => social.href !== "");
   const heroCountries = useCountryMarkets().filter(
     (country) => country.show_in_hero && country.flag_image.trim(),
   );
@@ -162,7 +170,7 @@ export default function VetraHero() {
           </div>
 
           <nav className="cine-hero__socials" aria-label="Social links">
-            {socials.map((social) => (
+            {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}

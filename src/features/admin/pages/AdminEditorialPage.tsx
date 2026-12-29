@@ -29,7 +29,7 @@ const contentErrorMessage = (cause: unknown, fallback: string) => {
   return cause instanceof Error ? cause.message : fallback;
 };
 
-const blankCase: CaseStudyInput = { slug: "", title: "", excerpt: "", cover_image: "", cover_image_alt: "", body: "", project_type: "Web application", status: "draft", is_published: false, sort_order: 0, client_company: "", client_name: "", client_role: "", client_website: "", challenge: "", solution: "", results: "", duration: "", results_metrics: [] };
+const blankCase: CaseStudyInput = { slug: "", title: "", excerpt: "", cover_image: "", cover_image_alt: "", body: "", project_type: "Web application", status: "draft", is_published: false, sort_order: 0, client_company: "", client_name: "", client_role: "", client_website: "", challenge: "", solution: "", results: "", duration: "", year: "", results_metrics: [] };
 
 const parseMetrics = (text: string) =>
   text.split("\n").map((line) => {
@@ -177,6 +177,7 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
             { label: "Client", value: [project.client_name, project.client_role, project.client_company].filter(Boolean).join(" Â· ") },
             { label: "Client website", value: project.client_website },
             { label: "Timeline", value: project.duration },
+            { label: "Delivery year", value: project.year ?? "" },
             { label: "Challenge", value: project.challenge, wide: true },
             { label: "Solution", value: project.solution, wide: true },
             { label: "Results", value: project.results, wide: true },
@@ -212,7 +213,7 @@ export default function AdminEditorialPage({ mode }: { mode: Mode }) {
         {field(isBlog ? "category" : "project_type", isBlog ? "Category" : "Project type", { required: true })}{imageField("cover_image", "Cover image path", isBlog ? "blog_post" : "case_study")}
         {field("cover_image_alt", "Cover image alt text")}{field("excerpt", "Short summary", { area: true, wide: true })}
         {field("body", "Full content", { area: true, required: true, wide: true, hint: "Write at least 20 characters." })}
-        {!isBlog && <>{field("client_name", "Client name")}{field("client_company", "Client company")}{field("client_role", "Client role")}{field("client_website", "Client website URL")}{field("duration", "Timeline", { hint: "e.g. 6 weeks, 3 months" })}{field("challenge", "Challenge", { area: true })}{field("solution", "Solution", { area: true })}{field("results", "Results (text)", { area: true })}
+        {!isBlog && <>{field("client_name", "Client name")}{field("client_company", "Client company")}{field("client_role", "Client role")}{field("client_website", "Client website URL")}{field("duration", "Timeline", { hint: "e.g. 6 weeks, 3 months" })}{field("year", "Delivery year", { hint: "e.g. 2025" })}{field("challenge", "Challenge", { area: true })}{field("solution", "Solution", { area: true })}{field("results", "Results (text)", { area: true })}
           <label className="block sm:col-span-2">
             <span className={adminLabelClass}>Results / Impact metrics</span>
             <textarea value={metricsText} onChange={(event) => setMetricsText(event.target.value)} className={`${adminFieldClass} min-h-28 resize-y`} placeholder={"68% | fewer missed calls\n24/7 | call coverage\n3x | faster bookings"} />

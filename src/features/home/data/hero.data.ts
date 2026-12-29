@@ -14,9 +14,9 @@ export const heroData = {
     { label: "Let's Talk", to: "/contact", primary: true },
   ],
   socials: [
-    { label: "LINKEDIN.COM", href: "#" },
-    { label: "GITHUB.COM", href: "#" },
-    { label: "DRIBBBLE.COM", href: "#" },
+    { label: "LINKEDIN.COM", key: "linkedin" },
+    { label: "GITHUB.COM", key: "github" },
+    { label: "INSTAGRAM.COM", key: "instagram" },
   ],
   marquee: sharedServices.map((service, index) => ({
     label: service.title,

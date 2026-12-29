@@ -5,9 +5,11 @@ import { useAdminAuth } from "../context/adminAuth";
 import { ApiError } from "../api/client";
 import {
   adminFieldClass,
-  adminLabelClass,
   adminPrimaryButtonClass,
 } from "../admin.styles";
+
+const adminLoginLabelClass =
+  "mb-1.5 block font-inter text-sm font-semibold text-white/75";
 
 export default function AdminLoginPage() {
   const { status, signIn } = useAdminAuth();
@@ -83,7 +85,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <label className="block">
-            <span className={adminLabelClass}>Email</span>
+            <span className={adminLoginLabelClass}>Email</span>
             <input
               required
               type="email"
@@ -97,7 +99,7 @@ export default function AdminLoginPage() {
           </label>
 
           <label className="block">
-            <span className={adminLabelClass}>Password</span>
+            <span className={adminLoginLabelClass}>Password</span>
             <input
               required
               type="password"
