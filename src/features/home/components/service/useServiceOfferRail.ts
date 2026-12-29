@@ -7,11 +7,11 @@ export function useServiceOfferRail(count: number) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(min-width: 1025px)").matches,
+    typeof window !== "undefined" && window.matchMedia("(min-width: 1200px)").matches,
   );
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1025px)");
+    const media = window.matchMedia("(min-width: 1200px)");
     const update = () => setIsDesktop(media.matches);
     update();
     media.addEventListener("change", update);

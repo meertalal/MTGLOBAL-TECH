@@ -1,10 +1,11 @@
 import { useEffect, useState, type RefObject } from "react";
 
 const revealBaseClass =
-  "transition-[opacity,transform] duration-700 ease-out will-change-transform motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none";
+  "transition-[opacity,transform] duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none";
 
 /**
- * Bidirectional reveal — replays when scrolling up or down into view.
+ * Reveal once — animates the first time the element scrolls into view,
+ * then stays visible (no replay on subsequent scrolls).
  */
 export function useReveal<T extends HTMLElement>(
   ref: RefObject<T | null>,
@@ -23,7 +24,10 @@ export function useReveal<T extends HTMLElement>(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
       },
       { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
     );
@@ -38,7 +42,9 @@ export function useReveal<T extends HTMLElement>(
   return {
     style: { transitionDelay: `${delay}ms` },
     className: `${revealBaseClass} ${
-      visible ? "translate-y-0 opacity-100" : `${hiddenTransform} opacity-0`
+      visible ? "" : "will-change-transform"
+    } ${
+      visible ? "opacity-100" : `${hiddenTransform} opacity-0`
     }`,
   };
 }

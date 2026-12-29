@@ -58,7 +58,7 @@ export default function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-[#141414] px-4 py-12 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#141414] px-5 py-12 sm:scroll-mt-24 sm:px-5 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
     >
       <div className="relative mx-auto w-full max-w-[1280px] xl:max-w-[1440px] 2xl:max-w-[1600px]">
         <Reveal>
@@ -71,7 +71,7 @@ export default function ServicesSection() {
         </Reveal>
 
         <Reveal delay={120}>
-        <div className="mt-8 min-[1025px]:hidden">
+        <div className="mt-8 min-[1200px]:hidden">
           <HomeServiceOfferCard
             key={activeService.id}
             service={activeService}
@@ -80,8 +80,8 @@ export default function ServicesSection() {
             onOpen={() => goTo(activeIndex)}
             carousel
           />
-          <div className="mx-auto mt-4 flex w-full max-w-[38rem] items-center justify-between">
-            <span className="font-oswald text-xs font-medium uppercase tracking-[0.22em] text-[#8a8a8a]" aria-live="polite">
+          <div className="mx-auto mt-4 flex w-full max-w-[680px] items-center justify-between">
+            <span className="font-oswald text-xs font-medium uppercase tracking-[0.22em] text-[#8a8a8a] min-[768px]:max-[1199px]:text-[18px]" aria-live="polite">
               <strong className="font-semibold text-[#ffc50a]">
                 {String(activeIndex + 1).padStart(2, "0")}
               </strong>
@@ -113,7 +113,7 @@ export default function ServicesSection() {
         </Reveal>
 
         <Reveal delay={160}>
-        <div className="mt-8 hidden overflow-x-auto pb-2 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)] [&::-webkit-scrollbar]:hidden min-[1025px]:block" onMouseLeave={resume}>
+        <div className="mt-8 hidden overflow-x-auto pb-2 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)] [&::-webkit-scrollbar]:hidden min-[1200px]:block" onMouseLeave={resume}>
           <div className="flex w-max min-w-full items-stretch gap-3 sm:gap-3.5 lg:w-full lg:gap-4">
             {services.map((service, index) => (
               <HomeServiceOfferCard

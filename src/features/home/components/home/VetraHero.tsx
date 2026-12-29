@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent } from "react";
+import { Fragment, useRef, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Zap } from "lucide-react";
 import { heroData } from "../../data/hero.data";
@@ -45,6 +45,28 @@ export default function VetraHero() {
   const heroCountries = useCountryMarkets().filter(
     (country) => country.show_in_hero && country.flag_image.trim(),
   );
+  const socialHref = (value: string, fallback: string) => {
+    const href = value.trim() || fallback;
+    return /^https?:\/\//i.test(href) ? href : `https://${href}`;
+  };
+  const countrySocials = [
+    {
+      label: "LinkedIn.com",
+      href: socialHref(siteSettings.social.linkedin, "linkedin.com"),
+    },
+    {
+      label: "GitHub.com",
+      href: socialHref(siteSettings.social.github, "github.com"),
+    },
+    {
+      label: "Instagram.com",
+      href: socialHref(siteSettings.social.instagram, "instagram.com"),
+    },
+    {
+      label: "WhatsApp",
+      href: socialHref(siteSettings.whatsappHref, "wa.me/14389054165"),
+    },
+  ];
   const sectionRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
@@ -82,20 +104,33 @@ export default function VetraHero() {
             className="cine-hero__title"
             aria-label={headline}
           >
-            {headline.split("").map((char, index) => (
-              <span
-                key={index}
-                className="cine-hero__letter"
-                style={{ animationDelay: `${index * 45}ms` }}
-                aria-hidden="true"
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
+            {headline.split("").map((char, index) =>
+              char === " " ? (
+                <Fragment key={index}>
+                  {" "}
+                  <br className="cine-hero__br" />
+                </Fragment>
+              ) : (
+                <span
+                  key={index}
+                  className="cine-hero__letter"
+                  style={{ animationDelay: `${index * 45}ms` }}
+                  aria-hidden="true"
+                >
+                  {char}
+                </span>
+              ),
+            )}
           </h1>
 
           <span className="cine-hero__echo" aria-hidden="true">
-            {headline}
+            {headline.split(" ").map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && " "}
+                {index > 0 && <br className="cine-hero__br" />}
+                {word}
+              </Fragment>
+            ))}
           </span>
         </div>
 
@@ -185,7 +220,8 @@ export default function VetraHero() {
           </nav>
         </div>
 
-        <div className="cine-hero__countries-side" aria-label="Countries I work with">
+        <div className="cine-hero__side-wrap">
+          <div className="cine-hero__countries-side" aria-label="Countries I work with">
           <span className="cine-hero__countries-side-label">Working in</span>
           <div
             className="cine-hero__countries-viewport"
@@ -205,6 +241,22 @@ export default function VetraHero() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <nav className="cine-hero__side-socials" aria-label="Social profiles">
+          {countrySocials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              className="cine-hero__countries-social"
+            >
+              {social.label}
+              <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
         </div>
 
         <div className="cine-hero__scroll" aria-hidden="true">
