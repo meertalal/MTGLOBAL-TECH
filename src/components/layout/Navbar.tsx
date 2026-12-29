@@ -24,12 +24,13 @@ export default function Navbar({
   return (
     <header
       className={[
-        "fixed left-1/2 top-3 z-[1000] flex h-[68px]",
+        "fixed left-1/2 top-3 z-[1000] flex h-[68px] min-[768px]:max-[1199px]:h-[80px]",
         "-translate-x-1/2 items-center justify-between",
         "gap-2 rounded-full bg-[var(--dark-gray)] pb-nav-border navbar-pill",
         "px-4 min-[560px]:px-5 min-[1240px]:px-5 min-[1440px]:px-8",
         "transition-[width] duration-500 ease-out",
-        isScrolled ? "w-[min(94%,1280px)]" : "w-[min(80%,1040px)]",
+        "w-[min(92%,1040px)] min-[1240px]:w-[min(80%,1040px)]",
+        isScrolled && "min-[1240px]:w-[min(94%,1280px)]",
       ].join(" ")}
     >
       <Logo href="/" />

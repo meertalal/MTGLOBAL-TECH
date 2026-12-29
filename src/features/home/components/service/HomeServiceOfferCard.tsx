@@ -84,11 +84,11 @@ export default function HomeServiceOfferCard({
               {service.title}
             </h3>
             {isMobile && service.shortDescription ? (
-              <p className="service-item-enter text-service-desc-card w-fit relative z-20 mt-3 max-w-[18rem] leading-6" style={{ animationDelay: "170ms" }}>
+              <p className="service-item-enter text-service-desc-card w-fit relative z-20 mt-3 max-w-[18rem] leading-6 max-md:line-clamp-4 min-[768px]:max-[1199px]:line-clamp-6" style={{ animationDelay: "170ms" }}>
                 {service.shortDescription}
               </p>
             ) : (
-              <p className="service-item-enter text-service-desc-card w-fit relative z-20 mt-3 max-w-[18rem] leading-6" style={{ animationDelay: "170ms" }}>
+              <p className="service-item-enter text-service-desc-card w-fit relative z-20 mt-3 max-w-[18rem] leading-6 max-md:line-clamp-4 min-[768px]:max-[1199px]:line-clamp-6" style={{ animationDelay: "170ms" }}>
                 {service.description}
               </p>
             )}

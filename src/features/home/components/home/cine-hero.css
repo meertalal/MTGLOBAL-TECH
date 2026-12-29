@@ -1032,7 +1032,8 @@
   .cine-hero__eyebrow,
   .cine-hero__title,
   .cine-hero__portrait,
-  .cine-hero__bottom {
+  .cine-hero__bottom,
+  .cine-hero__side-socials {
     animation: none;
   }
 }
