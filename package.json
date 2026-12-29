@@ -9,7 +9,6 @@
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc -b --pretty false",
-    "og:images": "node scripts/generate-og.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

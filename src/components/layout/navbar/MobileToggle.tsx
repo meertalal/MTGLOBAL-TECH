@@ -15,15 +15,15 @@ export default function MobileToggle({ open, onToggle }: MobileToggleProps) {
       aria-controls="mobile-navigation"
       onClick={onToggle}
       className={[
-        "inline-flex h-10 w-10 items-center justify-center rounded-full",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full min-[768px]:max-[1199px]:h-12 min-[768px]:max-[1199px]:w-12",
         "text-[var(--white)] pb-nav-border pb-nav-border-hover",
         "transition-colors duration-200 hover:text-[var(--yellow)] focus-visible:pb-focus",
       ].join(" ")}
     >
       {open ? (
-        <X size={20} strokeWidth={2} aria-hidden="true" />
+        <X size={20} strokeWidth={2} aria-hidden="true" className="h-5 w-5 min-[768px]:max-[1199px]:h-6 min-[768px]:max-[1199px]:w-6" />
       ) : (
-        <Menu size={20} strokeWidth={2} aria-hidden="true" />
+        <Menu size={20} strokeWidth={2} aria-hidden="true" className="h-5 w-5 min-[768px]:max-[1199px]:h-6 min-[768px]:max-[1199px]:w-6" />
       )}
     </button>
   );
