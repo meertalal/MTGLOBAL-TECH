@@ -8,6 +8,7 @@ import type { FaqPageItem } from "../features/faq/data/faq-page.data";
 import { siteUrl } from "../data/seo.data";
 import { innerContainerClass } from "../components/shared/section.styles";
 import { useFaqs } from "../features/faq/useFaqs";
+import CtaBanner from "../components/shared/CtaBanner";
 import "../features/home/styles/homepage-motion.css";
 import "../features/home/styles/home-theme.css";
 
@@ -90,6 +91,8 @@ export default function FaqPage() {
       <div className="homepage-motion">
         <FaqSection categories={visibleCategories} />
       </div>
+
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

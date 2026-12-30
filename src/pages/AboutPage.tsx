@@ -3,7 +3,7 @@ import AboutStory from "../features/about/components/AboutStory";
 import MissionVisionValues from "../features/about/components/MissionVisionValues";
 import GlobalPresence from "../features/about/components/GlobalPresence";
 import AboutBeyondCode from "../features/about/components/AboutBeyondCode";
-import AboutCta from "../features/about/components/AboutCta";
+import CtaBanner from "../components/shared/CtaBanner";
 import "../features/home/styles/home-theme.css";
 import "../features/about/styles/about-page-theme.css";
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <MissionVisionValues />
       <GlobalPresence />
       <AboutBeyondCode />
-      <AboutCta />
+      <CtaBanner sectionHeaderStyle />
     </div>
   );
 }

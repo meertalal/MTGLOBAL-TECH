@@ -1,0 +1,499 @@
+/* Featured Work — home section, cinematic dark theme (#141414 / #222 / #ffc50a) */
+
+.homepage-motion .fwp-section {
+  background: #141414;
+  padding: 3rem 0;
+}
+
+@media (min-width: 640px) {
+  .homepage-motion .fwp-section {
+    padding: 4rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .homepage-motion .fwp-section {
+    padding: 5rem 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .homepage-motion .fwp-section {
+    padding: 6rem 0;
+  }
+}
+
+/* Header — same centered-below-1200px behaviour as the Services section. */
+@media (max-width: 1199px) {
+  .homepage-motion .fwp-section .section-header {
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .homepage-motion .fwp-section .section-header .section-header-eyebrow {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .homepage-motion .fwp-section .section-header .outline-title.section-header-title {
+    text-align: center !important;
+  }
+
+  .homepage-motion .fwp-section .section-header-description {
+    width: 100%;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center !important;
+  }
+}
+
+.homepage-motion .fwp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .homepage-motion .fwp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .homepage-motion .fwp-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .homepage-motion .fwp-grid {
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+}
+
+.homepage-motion .fwp-carousel-nav {
+  display: none;
+}
+
+/* Mobile carousel — one card at a time, swipe or arrow to change. */
+@media (max-width: 767px) {
+  .homepage-motion .fwp-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.5rem;
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .homepage-motion .fwp-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .homepage-motion .fwp-item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .homepage-motion .fwp-carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.homepage-motion .fwp-item {
+  display: flex;
+  min-width: 0;
+}
+
+.homepage-motion .fwp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #242424 0%, #222222 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.homepage-motion .fwp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 197, 10, 0.9),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.homepage-motion .fwp-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.homepage-motion .fwp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.homepage-motion .fwp-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, #242424 0%, rgba(36, 36, 36, 0) 100%);
+  pointer-events: none;
+}
+
+.homepage-motion .fwp-index {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  bottom: 0.85rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 197, 10, 0.65);
+  pointer-events: none;
+  user-select: none;
+}
+
+.homepage-motion .fwp-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ffc50a;
+  color: #141414;
+  box-shadow: 0 10px 24px rgba(255, 197, 10, 0.25);
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease;
+  pointer-events: none;
+}
+
+.homepage-motion .fwp-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.7rem;
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.homepage-motion .fwp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.homepage-motion .fwp-chip {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 197, 10, 0.35);
+  background: rgba(13, 13, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: "Oswald", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #ffc50a;
+  pointer-events: none;
+}
+
+.homepage-motion .fwp-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  transform: rotate(45deg);
+  background: #ffc50a;
+}
+
+.homepage-motion .fwp-year,
+.homepage-motion .fwp-duration {
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.homepage-motion .fwp-duration {
+  text-transform: uppercase;
+}
+
+.homepage-motion .fwp-card-title {
+  margin: 0;
+  font-family: "Oswald", sans-serif !important;
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em !important;
+  line-height: 1.15 !important;
+  color: #fff !important;
+}
+
+.homepage-motion .fwp-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Edu VIC WA NT Hand — same hand-written voice as the Services card copy. */
+.homepage-motion .fwp-card .fwp-description {
+  margin: 0;
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+@media (max-width: 767px) {
+  .homepage-motion .fwp-card .fwp-description {
+    font-size: 15px !important;
+  }
+}
+
+.homepage-motion .fwp-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.45rem 1.1rem;
+  margin-top: auto;
+  padding: 0.9rem 0 0;
+  list-style: none;
+}
+
+.homepage-motion .fwp-tag {
+  position: relative;
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 200ms ease;
+}
+
+.homepage-motion .fwp-tag:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -0.62rem;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: rgba(255, 197, 10, 0.55);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .homepage-motion .fwp-tag {
+    font-size: 11px;
+  }
+}
+
+.homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) .fwp-tag {
+  color: rgba(255, 197, 10, 0.9);
+}
+
+.homepage-motion .fwp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 38px;
+}
+
+.homepage-motion .fwp-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.homepage-motion .fwp-geo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.homepage-motion .fwp-flag {
+  width: 22px;
+  height: 14px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.homepage-motion .fwp-country {
+  font-family: "Oswald", sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.homepage-motion .fwp-case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ffc50a;
+  text-decoration: none;
+  transition: gap 200ms ease;
+}
+
+.homepage-motion .fwp-case-link:hover {
+  gap: 0.6rem;
+}
+
+.homepage-motion .fwp-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.homepage-motion .fwp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.homepage-motion .fwp-link:hover {
+  color: #141414;
+  background: #ffc50a;
+  border-color: #ffc50a;
+  transform: translateY(-2px);
+}
+
+.homepage-motion .fwp-nav-btn {
+  padding: 0;
+  cursor: pointer;
+}
+
+.homepage-motion .fwp-media:focus-visible,
+.homepage-motion .fwp-card-link:focus-visible,
+.homepage-motion .fwp-case-link:focus-visible,
+.homepage-motion .fwp-link:focus-visible {
+  outline: 2px solid #ffc50a;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) {
+    border-color: rgba(255, 197, 10, 0.45);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+  }
+
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover))::before {
+    opacity: 1;
+  }
+
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) .fwp-image {
+    transform: scale(1.06);
+  }
+
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) .fwp-arrow {
+    transform: translateY(-3px) scale(1.06);
+    background: #ffd23f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-motion .fwp-card,
+  .homepage-motion .fwp-image,
+  .homepage-motion .fwp-link,
+  .homepage-motion .fwp-tag,
+  .homepage-motion .fwp-arrow,
+  .homepage-motion .fwp-case-link {
+    transition: none;
+  }
+
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)),
+  .homepage-motion .fwp-link:hover,
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) .fwp-arrow {
+    transform: none;
+  }
+
+  .homepage-motion .fwp-card:hover:not(:has(.fwp-card-link:hover)) .fwp-image {
+    transform: none;
+  }
+}

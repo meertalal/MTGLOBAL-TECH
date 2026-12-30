@@ -270,7 +270,7 @@ export default function BlogPostPage() {
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

@@ -264,7 +264,7 @@
 }
 
 /* Section headers — same cinematic treatment as the home services header. */
-.about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code, #about-cta) .outline-title:not(.section-header-title) {
+.about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code) .outline-title:not(.section-header-title) {
   max-width: none !important;
   font-family: "Oswald", sans-serif !important;
   font-size: clamp(30px, 4.5vw, 64px) !important;
@@ -278,8 +278,7 @@
 .about-page-theme #our-story .about-story-description,
 .about-page-theme #purpose .about-story-description,
 .about-page-theme #global-presence .about-story-description,
-.about-page-theme #beyond-code .about-story-description,
-.about-page-theme #about-cta .about-story-description {
+.about-page-theme #beyond-code .about-story-description {
   font-family: "Edu VIC WA NT Hand", cursive !important;
   font-size: 17px !important;
   font-weight: 400 !important;
@@ -295,8 +294,7 @@
   .about-page-theme #our-story .about-story-description,
   .about-page-theme #purpose .about-story-description,
   .about-page-theme #global-presence .about-story-description,
-  .about-page-theme #beyond-code .about-story-description,
-  .about-page-theme #about-cta .about-story-description {
+  .about-page-theme #beyond-code .about-story-description {
     font-size: 15px !important;
   }
 }
@@ -306,6 +304,27 @@
 .about-page-theme #global-presence .gp-stats dd,
 .about-page-theme #global-presence .gp-stats span {
   font-family: "Oswald", sans-serif !important;
+}
+
+/* Centered header copy — matches the centered stats/flags in
+   Global Presence and the centered column in Beyond the Code. */
+.about-page-theme :is(#global-presence, #beyond-code) .section-header {
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.about-page-theme :is(#global-presence, #beyond-code) .section-header-eyebrow {
+  justify-content: center;
+}
+
+.about-page-theme :is(#global-presence, #beyond-code) .section-header .outline-title.section-header-title {
+  text-align: center !important;
+}
+
+.about-page-theme :is(#global-presence, #beyond-code) .section-header-description {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center !important;
 }
 
 .about-page-theme .hand-note {
@@ -331,8 +350,19 @@
 }
 
 @media (max-width: 640px) {
-  .about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code, #about-cta) .outline-title:not(.section-header-title) {
+  .about-page-theme :is(#our-story, #purpose, #global-presence, #beyond-code) .outline-title:not(.section-header-title) {
     font-size: clamp(24px, 6vw, 34px) !important;
+  }
+}
+
+/* Mobile/tablet — gold echo layer behind section headings,
+   matching the About hero treatment. */
+@media (max-width: 1023.98px) {
+  .about-page-theme
+    :is(#our-story, #purpose, #global-presence, #beyond-code)
+    .section-header-title::before {
+    opacity: 1;
+    -webkit-text-stroke: 1.5px rgba(255, 197, 10, 0.6);
   }
 }
 
@@ -596,32 +626,85 @@
   }
 }
 
+/* Echo layer is mobile/tablet only — hidden on desktop where per-word
+   ::before echoes are used. */
+.about-hero-v2 .about-hero-title-echo {
+  display: none;
+}
+
 /* Hero mobile/tablet (<1024px): clear the floating navbar, larger type,
    no rise animation or gold echo behind the heading. */
 @media (max-width: 1023.98px) {
   .about-page-theme > section.about-hero-v2 {
     height: auto;
     min-height: 100svh;
-    padding-top: calc(env(safe-area-inset-top, 0px) + 130px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
   }
 
   .about-hero-v2 .about-hero-in {
     animation: none;
   }
 
-  .about-hero-v2 .outline-title {
-    font-size: clamp(48px, 13vw, 88px);
-    line-height: 0.95;
+  .about-hero-v2 #about-hero-title {
+    position: relative;
+    isolation: isolate;
+    font-size: 0;
+    white-space: nowrap;
+    text-align: center !important;
   }
 
+  .about-hero-v2 .outline-title,
   .about-hero-v2 .outline-title-gold {
-    font-size: clamp(48px, 13vw, 88px);
-    line-height: 0.95;
+    display: inline;
+    margin-inline: 0.16em;
+    font-size: clamp(18px, 6vw, 44px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em;
   }
 
+  /* Single gold echo behind the whole one-line heading — same look as
+     the Our Story section title. Per-word ::before echoes are off. */
   .about-hero-v2 .outline-title::before {
-    opacity: 0.9;
-    transform: translateY(0.15em) scaleX(1.02);
+    display: none;
+  }
+
+  .about-hero-v2 .about-hero-title-echo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    margin: 0;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(18px, 6vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 197, 10, 0.6);
+    transform: translateY(0.16em) scaleX(1.022);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .about-hero-v2 .about-hero-echo-word {
+    display: inline-block;
+    margin-inline: 0.16em;
+  }
+}
+
+/* Tablet — bigger echo sitting clearly below the one-line heading */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .about-hero-v2 .about-hero-title-echo {
+    font-size: clamp(20px, 7vw, 52px);
+    letter-spacing: 0;
+    transform: translateY(0.32em) scaleX(1.022);
+  }
+
+  .about-hero-v2 .about-hero-echo-word {
+    margin-inline: 0.24em;
   }
 }
 

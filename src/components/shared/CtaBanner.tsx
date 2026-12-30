@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
@@ -22,8 +23,9 @@ export default function CtaBanner({
   supportNote = "Clients across multiple countries and time zones.",
   sectionHeaderStyle = false,
 }: CtaBannerProps) {
+  const titleId = useId();
   return (
-    <section aria-labelledby={sectionHeaderStyle ? "cta-banner-title" : undefined} className="cta-banner relative isolate w-full overflow-hidden bg-[#0d0d0d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+    <section aria-labelledby={sectionHeaderStyle ? titleId : undefined} className="cta-banner relative isolate w-full overflow-hidden bg-[#0d0d0d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       {/* Background image — dimmed landmarks */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
@@ -76,7 +78,7 @@ export default function CtaBanner({
             <div>
               {sectionHeaderStyle ? (
                 <SectionHeader
-                  titleId="cta-banner-title"
+                  titleId={titleId}
                   eyebrow={eyebrow}
                   title={title}
                   description={description}
@@ -101,7 +103,7 @@ export default function CtaBanner({
               <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                 <Link
                   to="/contact"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white"
+                  className="about-hero-quote-cta group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-7 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white"
                 >
                   Schedule a Call
                   <ArrowRight

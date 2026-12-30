@@ -3,6 +3,7 @@ import "../features/home/styles/homepage-motion.css";
 import "../features/home/styles/home-theme.css";
 import Hero from "../features/home/components/home/VetraHero";
 import Service from "../features/home/components/service/ServicesSection";
+import FeaturedWorkSection from "../features/home/components/featured-work/FeaturedWorkSection";
 import HomeTestimonialsSection from "../features/home/components/testimonials/HomeTestimonialsSection";
 import TechToolsSection from "../features/home/components/tech-tools/TechToolsSection";
 import WorkingProcessSection from "../features/home/components/working-process/WorkingProcessSection";
@@ -17,6 +18,7 @@ export default function HomePage() {
         <Hero />
       </Reveal>
       <Service />
+      <FeaturedWorkSection />
       <Reveal className="homepage-motion-section">
         <HomeTestimonialsSection />
       </Reveal>

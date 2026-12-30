@@ -1,24 +1,9 @@
-/* Services grid — smaller cinematic header type.
-   Targets the classes actually emitted by SectionHeader
-   (.section-header-title / .section-header-eyebrow / .section-header-description). */
-.services-grid-theme .section-header .outline-title.section-header-title {
-  font-size: clamp(26px, 4.5vw, 56px) !important;
-}
+/* Services grid — tablet-only header tweaks.
+   Section title uses the shared section-header scale (index.css). */
 
-@media (max-width: 640px) {
-  .services-grid-theme .section-header .outline-title.section-header-title {
-    font-size: clamp(22px, 6vw, 32px) !important;
-  }
-}
-
-/* Tablet only (768px-1023px): header scale matches the About "Our Story"
-   section — small Oswald eyebrow, clamp(30px,4.5vw,64px) heading, 17px
-   handwritten description. */
+/* Tablet only (768px-1023px): small Oswald eyebrow and 17px
+   handwritten description; heading follows the shared scale. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .services-grid-theme .section-header .outline-title.section-header-title {
-    font-size: clamp(30px, 4.5vw, 64px) !important;
-  }
-
   .services-grid-theme .section-header-eyebrow {
     font-size: 11px !important;
     font-weight: 500 !important;

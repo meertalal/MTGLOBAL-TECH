@@ -43,15 +43,15 @@ export default function AboutHero() {
           {/* Intro + heading — top-left */}
           <div className="about-hero-in relative z-20 lg:row-start-1 lg:col-start-1 lg:pr-12" style={{ animationDelay: "80ms" }}>
             {/* Same eyebrow pattern as home page sections */}
-            <div className="mb-4 flex items-center gap-2.5 font-oswald text-[clamp(14px,3.5vw,18px)] font-medium uppercase tracking-[0.3em] text-[#ffc50a] lg:text-[11px] lg:tracking-[0.28em]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]" />
-              About Us
+            <div className="about-hero-eyebrow mb-4 flex items-center justify-center gap-2.5 font-oswald text-[clamp(14px,3.5vw,18px)] font-medium uppercase tracking-[0.3em] text-[#ffc50a] lg:justify-start lg:text-[11px] lg:tracking-[0.28em]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a] max-lg:translate-y-2" />
+              <span className="inline-block max-lg:translate-y-2">About Us</span>
               <span aria-hidden="true" className="h-px w-10 bg-white/15" />
             </div>
 
             <h1
               id="about-hero-title"
-              className="font-oswald text-[clamp(48px,13vw,88px)] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white lg:text-[clamp(40px,4.4vw,64px)] lg:leading-[0.98]"
+              className="text-center font-oswald text-[clamp(48px,13vw,88px)] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white lg:text-left lg:text-[clamp(40px,4.4vw,64px)] lg:leading-[0.98]"
             >
               <span className="outline-title block" data-text="BUILDING">
                 BUILDING
@@ -61,6 +61,11 @@ export default function AboutHero() {
               </span>
               <span className="outline-title block" data-text="PRODUCTS">
                 PRODUCTS
+              </span>
+              <span className="about-hero-title-echo" aria-hidden="true">
+                <span className="about-hero-echo-word">BUILDING</span>
+                <span className="about-hero-echo-word">digital</span>
+                <span className="about-hero-echo-word">PRODUCTS</span>
               </span>
             </h1>
           </div>

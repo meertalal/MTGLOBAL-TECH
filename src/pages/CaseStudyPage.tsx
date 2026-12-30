@@ -116,7 +116,7 @@ function CmsCaseStudyPage({ study }: { study: SiteCaseStudy }) {
           </aside>
         </div>
       </section>
-      <CtaBanner />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }
@@ -461,7 +461,7 @@ export default function CaseStudyPage() {
         </section>
       )}
 
-      <CtaBanner />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }
