@@ -4,8 +4,12 @@
 
 /* SectionHeader variant inside the CTA banner — beats the shared
    .section-header-title !important sizing. */
-.cta-banner .section-header .outline-title.section-header-title {
+.cta-banner .section-header .section-header-copy h2.outline-title.section-header-title {
   font-size: clamp(20px, 2.8vw, 36px) !important;
+}
+
+.cta-banner .section-header .section-header-copy p.section-header-eyebrow {
+  font-size: 11px !important;
 }
 
 /* CTA copy stacks vertically — description sits below the title at
@@ -16,7 +20,7 @@
   gap: 1rem !important;
 }
 
-.cta-banner .section-header-description {
+.cta-banner .section-header > p.section-header-description {
   width: 100% !important;
   max-width: 28rem !important;
   flex: none !important;
@@ -25,14 +29,14 @@
 }
 
 @media (max-width: 640px) {
-  .cta-banner .section-header-description {
+  .cta-banner .section-header > p.section-header-description {
     font-size: 14px !important;
   }
 }
 
 @media (max-width: 640px) {
   .cta-banner .outline-title:not(.section-header-title),
-  .cta-banner .section-header .outline-title.section-header-title {
+  .cta-banner .section-header .section-header-copy h2.outline-title.section-header-title {
     font-size: clamp(18px, 4.5vw, 26px) !important;
   }
 }

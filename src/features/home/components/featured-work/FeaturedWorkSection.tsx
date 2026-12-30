@@ -51,7 +51,8 @@ export default function FeaturedWorkSection() {
     if (!grid) return;
     const card = grid.querySelector<HTMLElement>(".fwp-item");
     const step = card ? card.offsetWidth + 24 : grid.clientWidth;
-    grid.scrollBy({ left: direction * step, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    grid.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
   };
   const flags = new Map(
     featuredWorkProjects.map((project) => [

@@ -657,8 +657,8 @@
   .about-hero-v2 .outline-title-gold {
     display: inline;
     margin-inline: 0.16em;
-    font-size: clamp(18px, 6vw, 44px);
-    line-height: 1.2;
+    font-size: clamp(18px, 6vw, 44px) !important;
+    line-height: 1.2 !important;
     letter-spacing: -0.01em;
   }
 
