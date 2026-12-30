@@ -969,8 +969,8 @@
   }
 
   .cine-hero__echo {
-    transform: translateY(2px);
-    -webkit-text-stroke: 1.5px rgba(255, 197, 10, 0.35);
+    transform: translateY(0.15em);
+    -webkit-text-stroke: 1.5px rgba(255, 197, 10, 0.6);
   }
 
   .homepage-motion #home.cine-hero .cine-hero__bio {

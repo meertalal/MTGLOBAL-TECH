@@ -231,7 +231,7 @@ export default function ServiceDetailPage() {
 
       <ProcessChangeControl />
 
-      <CtaBanner />
+      <CtaBanner sectionHeaderStyle />
     </>
   );
 }

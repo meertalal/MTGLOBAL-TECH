@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
@@ -22,8 +23,9 @@ export default function CtaBanner({
   supportNote = "Clients across multiple countries and time zones.",
   sectionHeaderStyle = false,
 }: CtaBannerProps) {
+  const titleId = useId();
   return (
-    <section aria-labelledby={sectionHeaderStyle ? "cta-banner-title" : undefined} className="cta-banner relative isolate w-full overflow-hidden bg-[#0d0d0d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+    <section aria-labelledby={sectionHeaderStyle ? titleId : undefined} className="cta-banner relative isolate w-full overflow-hidden bg-[#0d0d0d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       {/* Background image — dimmed landmarks */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <img
@@ -76,7 +78,7 @@ export default function CtaBanner({
             <div>
               {sectionHeaderStyle ? (
                 <SectionHeader
-                  titleId="cta-banner-title"
+                  titleId={titleId}
                   eyebrow={eyebrow}
                   title={title}
                   description={description}

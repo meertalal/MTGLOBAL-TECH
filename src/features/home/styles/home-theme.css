@@ -1396,8 +1396,8 @@
   --tw-ring-color: rgba(217, 184, 95, 0.24) !important;
 }
 
-.homepage-motion article:not(#services article):not(.testimonial-card):hover,
-.homepage-motion [class*="card"]:not(#services article):not(.text-service-desc-card):not([class*="testimonial-card"]):not([class*="tech-card"]):hover {
+.homepage-motion article:not(#services article):not(.testimonial-card):not(.fwp-card):hover,
+.homepage-motion [class*="card"]:not(#services article):not(.text-service-desc-card):not([class*="testimonial-card"]):not([class*="tech-card"]):not(.fwp-card):not([class*="fwp-card"]):hover {
   transform: translateY(-6px);
   border-color: rgba(217, 184, 95, 0.48) !important;
   box-shadow: 0 30px 74px rgba(0, 0, 0, 0.42) !important;
