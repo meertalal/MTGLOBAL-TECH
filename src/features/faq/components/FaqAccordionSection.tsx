@@ -6,6 +6,7 @@ import {
 import FaqAccordionItem from "../../home/components/faq/FaqAccordionItem";
 import { FaqCtaPill } from "../../home/components/faq/FaqSectionBase";
 import { useFaqPageData } from "../useFaqPageData";
+import { resolveFaqOpenId } from "./faqAccordion.utils";
 
 type FaqAccordionSectionProps = {
   ctaHref?: string;
@@ -16,10 +17,11 @@ export default function FaqAccordionSection({ ctaHref = "/contact" }: FaqAccordi
   const { faqItems } = useFaqPageData();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const defaultOpenId = faqItems[0]?.id ?? "";
-  const openId =
-    selectedId === null || !faqItems.some((item) => item.id === selectedId)
-      ? defaultOpenId
-      : selectedId;
+  const openId = resolveFaqOpenId(
+    selectedId,
+    faqItems.map((item) => item.id),
+    defaultOpenId,
+  );
 
   return (
     <section

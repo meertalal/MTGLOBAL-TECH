@@ -24,6 +24,7 @@ type HomeServiceRow = {
   image_alt: string;
   href: string;
   sort_order: number;
+  home_order: number | null;
   is_published: boolean;
   show_on_home: boolean;
   updated_at: string;
@@ -73,7 +74,7 @@ async function loadHomeServices() {
           image: row.image,
           imageAlt: row.image_alt,
           link: row.href,
-          sortOrder: row.sort_order,
+          sortOrder: row.home_order ?? row.sort_order,
           isActive: row.show_on_home && row.is_published,
           updatedAt: row.updated_at,
         }))

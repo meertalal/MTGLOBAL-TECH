@@ -116,7 +116,7 @@ body:has(.admin-panel) .hover\:bg-\[\#F6FAFF\]:hover,
 body:has(.admin-panel) .hover\:bg-\[\#F1F6FD\]:hover,
 body:has(.admin-panel) .hover\:bg-\[\#EAF2FF\]:hover { background-color: #262626; }
 body:has(.admin-panel) .hover\:bg-\[\#DCE9FF\]:hover { background-color: #2e2e2e; }
-body:has(.admin-panel) .hover\:bg-\[\#2878D8\]:hover { background-color: #ffd23f; }
+body:has(.admin-panel) .hover\:bg-\[\#2878D8\]:hover { background-color: #ffd23f; color: #141414; }
 body:has(.admin-panel) .hover\:bg-rose-50:hover { background-color: rgba(244, 63, 94, 0.18); }
 body:has(.admin-panel) .hover\:border-\[\#B8D3F6\]:hover { border-color: rgba(255, 197, 10, 0.5); }
 body:has(.admin-panel) .hover\:border-\[\#2878D8\]:hover { border-color: #ffc50a; }

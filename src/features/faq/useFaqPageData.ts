@@ -20,8 +20,8 @@ export function useFaqPageData() {
   const faqItems = useMemo(
     () =>
       categories.flatMap((category) =>
-        category.items.map((item) => ({
-          id: `${category.id}-${item.id}`,
+        category.items.map((item, index) => ({
+          id: `${category.id}-${index}-${item.id}`,
           question: item.question,
           answer: item.answer,
         })),
