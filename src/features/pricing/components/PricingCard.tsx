@@ -1,4 +1,4 @@
-import { BarChart3, Bot, BriefcaseBusiness, Check, Cloud, Code2, Database, Palette, Smartphone, Zap } from "lucide-react";
+import { BarChart3, Bot, BriefcaseBusiness, Check, Cloud, Code2, Database, Palette, Smartphone, X, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { PricingPlan } from "../data/pricing.data";
 
@@ -138,12 +138,27 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
 
       <ul className="pricing-features mb-6 mt-3 space-y-2.5">
         {plan.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5]">
-              <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+          <li key={feature.text} className="flex items-start gap-2.5">
+            <span
+              className={[
+                "mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full",
+                feature.included ? "bg-[#EAF2FF] text-[#1670F5]" : "bg-[#F1F5F9] text-[#94A3B8]",
+              ].join(" ")}
+            >
+              {feature.included ? (
+                <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+              ) : (
+                <X size={11} strokeWidth={2.6} aria-hidden="true" />
+              )}
             </span>
-            <span className="font-inter text-[13.5px] leading-snug text-[#526987] sm:text-sm">
-              {feature}
+            <span
+              className={[
+                "font-inter text-[13.5px] leading-snug sm:text-sm",
+                feature.included ? "text-[#526987]" : "text-[#94A3B8]",
+              ].join(" ")}
+            >
+              <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+              {feature.text}
             </span>
           </li>
         ))}

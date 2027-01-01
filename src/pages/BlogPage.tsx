@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BookOpen, Lightbulb, Search, TrendingUp } from "lucide-react";
+import { ArrowUpRight, BookOpen, Lightbulb, Search, TrendingUp } from "lucide-react";
 import { useBlogPosts } from "../features/content/useEditorialContent";
 import { innerContainerClass, pageHeroDirectTopClass } from "../components/shared/section.styles";
 import Reveal from "../components/shared/Reveal";
@@ -251,60 +251,96 @@ export default function BlogPage() {
             <Reveal delay={70}>
               <Link
                 to={`/blog/${featured.slug}`}
-                className="group mt-6 grid overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] shadow-[0_12px_34px_rgba(0,0,0,0.45)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 hover:shadow-[0_22px_55px_rgba(0,0,0,0.55)] sm:mt-7 sm:rounded-[26px] lg:grid-cols-[1.05fr_0.95fr]"
+                className="group relative mt-6 block min-h-[380px] overflow-hidden rounded-[20px] border border-white/[0.08] transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 sm:mt-7 lg:min-h-[440px]"
               >
-                <div className={`relative flex min-h-[220px] items-center justify-center overflow-hidden bg-gradient-to-br ${featured.coverClass} lg:min-h-[350px]`}>
-                  {featured.coverImage ? (
-                    <img src={featured.coverImage} alt={featured.coverImageAlt || ""} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" />
-                  ) : FeaturedIcon ? (
-                    <FeaturedIcon size={82} strokeWidth={1.2} className="text-white/30 transition duration-500 group-hover:scale-105" aria-hidden="true" />
-                  ) : null}
-                  <span className="absolute left-5 top-5 inline-flex items-center rounded-full bg-[#ffc50a] px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.12em] text-[#141414] shadow-sm">Featured article</span>
-                </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#ffc50a]/25 bg-[#ffc50a]/10 px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.1em] text-[#ffc50a]">{featured.category}</span>
-                    <span className="font-hand text-[13px] text-white/45">{featured.readTime}</span>
+                {featured.coverImage ? (
+                  <img
+                    src={featured.coverImage}
+                    alt={featured.coverImageAlt || ""}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                  />
+                ) : (
+                  <div className={`absolute inset-0 bg-gradient-to-br ${featured.coverClass}`} />
+                )}
+                {FeaturedIcon && !featured.coverImage && (
+                  <FeaturedIcon size={140} strokeWidth={1} className="absolute right-[8%] top-1/2 -translate-y-1/2 text-white/[0.07] transition duration-700 group-hover:scale-110" aria-hidden="true" />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/55 to-[#0d0d0d]/15 lg:bg-gradient-to-r lg:from-[#0d0d0d]/90 lg:via-[#0d0d0d]/45 lg:to-transparent" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#141414] to-transparent" aria-hidden="true" />
+
+                <span className="pointer-events-none absolute right-6 top-5 z-10 font-oswald text-7xl font-semibold leading-none text-white/[0.08] transition-colors duration-300 group-hover:text-[#ffc50a]/25 lg:text-8xl" aria-hidden="true">01</span>
+
+                <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-end p-6 sm:p-9 lg:min-h-[440px] lg:max-w-[62%] lg:p-12">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#ffc50a]/40 bg-[#141414]/70 px-3.5 py-1.5 font-oswald text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ffd34d] backdrop-blur-sm">
+                      <span className="h-1.5 w-1.5 rotate-45 bg-[#ffc50a]" aria-hidden="true" />
+                      Featured
+                    </span>
+                    <span className="rounded-full border border-white/20 bg-[#141414]/60 px-3.5 py-1.5 font-oswald text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">{featured.category}</span>
                   </div>
-                  <h3 className="mt-4 font-oswald text-xl font-semibold uppercase leading-snug tracking-[0.03em] text-white transition group-hover:text-[#ffc50a] sm:text-2xl lg:text-[1.6rem]">{featured.title}</h3>
-                  <p className="mt-3 line-clamp-3 font-hand text-[15px] leading-relaxed text-white/55 sm:text-base">{featured.excerpt}</p>
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    <time dateTime={featured.dateTime} className="font-hand text-[13px] text-white/45">{featured.date}</time>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-[#ffc50a] px-4 py-2 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] text-[#141414] transition group-hover:bg-[#141414] group-hover:text-white group-hover:shadow-[inset_0_0_0_1px_#ffc50a]">Read article <ArrowUpRight size={14} aria-hidden="true" /></span>
+                  <h3 className="mt-4 font-oswald text-3xl font-semibold uppercase leading-[1.05] tracking-[0.03em] text-white transition-colors duration-300 group-hover:text-[#ffc50a] sm:text-4xl lg:text-[2.75rem]">{featured.title}</h3>
+                  <p className="mt-4 line-clamp-2 max-w-[56ch] font-hand text-[15px] leading-relaxed text-white/65 sm:text-base lg:line-clamp-3">{featured.excerpt}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                    {featured.authorAvatar && (
+                      <img src={featured.authorAvatar} alt={featured.authorName || ""} className="h-9 w-9 rounded-full border border-white/20 object-cover" />
+                    )}
+                    <div className="flex flex-col">
+                      {featured.authorName && <span className="font-oswald text-xs font-semibold uppercase tracking-[0.1em] text-white/85">{featured.authorName}</span>}
+                      <span className="font-hand text-[13px] text-white/50">
+                        <time dateTime={featured.dateTime}>{featured.date}</time>
+                        <span aria-hidden="true" className="mx-2 text-white/30">·</span>
+                        {featured.readTime}
+                      </span>
+                    </div>
+                    <span className="ml-auto grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 bg-[#141414]/50 text-white backdrop-blur-sm transition-[background-color,border-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414]">
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </span>
                   </div>
                 </div>
               </Link>
             </Reveal>
           ) : (
-            <div className="mt-6 rounded-[22px] border border-white/10 bg-[#17171a] px-6 py-14 text-center">
+            <div className="mt-6 rounded-[18px] border border-white/10 bg-[#17171a] px-6 py-14 text-center">
               <p className="font-oswald text-base font-semibold uppercase tracking-[0.04em] text-white">Nothing here yet</p>
               <p className="mt-1 font-hand text-[15px] text-white/55">{searchQuery ? `No articles matched "${submittedSearch}". Try another search or topic.` : "No articles in this topic. Try another topic or suggest one."}</p>
             </div>
           )}
 
           {rest.length > 0 && (
-            <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            <div className="mt-5 grid gap-5 sm:mt-7 sm:grid-cols-2 lg:grid-cols-3">
               {rest.map((post, index) => {
                 const Icon = post.Icon;
                 return (
                   <Reveal key={post.slug} delay={index * 55} className="h-full">
-                    <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 hover:shadow-[0_16px_34px_rgba(0,0,0,0.55)] sm:rounded-[22px]">
-                      <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${post.coverClass}`}>
+                    <Link to={`/blog/${post.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-[18px] border border-white/[0.08] bg-gradient-to-b from-[#1b1b1b] via-[#181818] to-[#151515] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/35 before:absolute before:inset-x-8 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#ffc50a]/50 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100">
+                      <span className="pointer-events-none absolute left-4 top-3 z-10 font-oswald text-2xl font-semibold leading-none text-white/[0.08] transition-colors duration-300 group-hover:text-[#ffc50a]/30" aria-hidden="true">{String(index + 2).padStart(2, "0")}</span>
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#101010]">
                         {post.coverImage ? (
-                          <img src={post.coverImage} alt={post.coverImageAlt || ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                          <img src={post.coverImage} alt={post.coverImageAlt || ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]" />
                         ) : (
-                          <Icon size={54} strokeWidth={1.25} className="text-white/30 transition duration-500 group-hover:scale-105" aria-hidden="true" />
+                          <div className="flex h-full items-center justify-center">
+                            <Icon size={54} strokeWidth={1.25} className="text-white/30 transition duration-500 group-hover:scale-105" aria-hidden="true" />
+                          </div>
                         )}
-                        <span className="absolute left-4 top-4 rounded-full border border-[#ffc50a]/25 bg-[#141414]/80 px-3 py-1 font-oswald text-[10px] font-semibold uppercase tracking-[0.1em] text-[#ffc50a] backdrop-blur-sm">{post.category}</span>
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#151515]/85 to-transparent" aria-hidden="true" />
+                        <span className="absolute bottom-3 left-4 z-10 rounded-full border border-[#ffc50a]/35 bg-[#141414]/75 px-3 py-1 font-oswald text-[9px] font-semibold uppercase tracking-[0.14em] text-[#ffd34d] backdrop-blur-sm">{post.category}</span>
                       </div>
-                      <div className="flex flex-1 flex-col p-5 sm:p-6">
-                        <div className="flex items-center gap-2 font-hand text-[13px] text-white/45">
-                          <time dateTime={post.dateTime}>{post.date}</time><span aria-hidden="true">·</span><span>{post.readTime}</span>
+                      <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-hand text-[13px] text-white/45">
+                          {post.authorAvatar && (
+                            <img src={post.authorAvatar} alt={post.authorName || ""} className="h-6 w-6 rounded-full border border-white/15 object-cover" />
+                          )}
+                          {post.authorName && <span className="min-w-0 max-w-full truncate font-semibold text-white/65">{post.authorName}</span>}
+                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/25" />
+                          <time dateTime={post.dateTime}>{post.date}</time><span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/25" /><span>{post.readTime}</span>
                         </div>
-                        <h3 className="mt-2 font-oswald text-base font-semibold uppercase leading-snug tracking-[0.03em] text-white transition group-hover:text-[#ffc50a] sm:text-lg">{post.title}</h3>
-                        <p className="mt-2 line-clamp-3 font-hand text-[14px] leading-relaxed text-white/55 sm:text-[15px]">{post.excerpt}</p>
-                        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-oswald text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ffc50a]">
-                          Read article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <h3 className="mt-2.5 font-oswald text-lg font-semibold uppercase leading-snug tracking-[0.04em] text-white transition-colors duration-300 group-hover:text-[#ffc50a]">{post.title}</h3>
+                        <p className="mt-2.5 line-clamp-3 font-hand text-[14px] leading-relaxed text-[#a8aebc] sm:text-[15px]">{post.excerpt}</p>
+                        <span className="mt-auto flex items-center justify-between gap-3 pt-5">
+                          <span className="font-oswald text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">Read article</span>
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-white transition-[background-color,border-color,color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414]">
+                            <ArrowUpRight size={16} aria-hidden="true" />
+                          </span>
                         </span>
                       </div>
                     </Link>

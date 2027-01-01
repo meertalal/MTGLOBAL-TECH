@@ -202,6 +202,15 @@ body {
   user-select: none;
 }
 
+/* Tablet (768px-1024px): unify the outline echo with the About-page
+   section-heading treatment — brighter gold stroke on every outline title. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .outline-title::before {
+    opacity: 1;
+    -webkit-text-stroke: 1.5px rgba(255, 197, 10, 0.6);
+  }
+}
+
 @media (max-width: 640px) {
   .outline-title {
     font-size: clamp(28px, 7.5vw, 36px);

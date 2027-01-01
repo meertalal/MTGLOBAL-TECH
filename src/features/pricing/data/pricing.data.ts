@@ -1,10 +1,19 @@
 export type PricingServiceType = "website" | "hourly";
 
+export type PricingFeature = {
+  text: string;
+  included: boolean;
+};
+
+const includedFeatures = (...texts: string[]): PricingFeature[] =>
+  texts.map((text) => ({ text, included: true }));
+
 export type PricingPlan = {
   id: string;
   serviceType: PricingServiceType;
   name: string;
   description: string;
+  details?: string;
   price: number;
   currency: string;
   priceLabel?: string;
@@ -13,7 +22,7 @@ export type PricingPlan = {
   alternatePrice?: string;
   badge?: string;
   featuresHeading: string;
-  features: readonly string[];
+  features: readonly PricingFeature[];
   icon: string;
   minBillableHours?: number;
   estimatedHours?: number;
@@ -63,13 +72,13 @@ export const pricingPlans: readonly PricingPlan[] = [
     priceInterval: "/ month",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "POS system",
       "Inventory management",
       "Sales analytics",
       "Customer management",
       "Standard support",
-    ],
+    ),
     ctaLabel: "Get Started",
     ctaHref: "/contact",
     featured: false,
@@ -85,13 +94,13 @@ export const pricingPlans: readonly PricingPlan[] = [
     badge: "Most Popular",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "Everything in Starter",
       "Online ordering platform",
       "Warehouse management",
       "Advanced analytics",
       "Priority support",
-    ],
+    ),
     ctaLabel: "Choose Professional",
     ctaHref: "/contact",
     featured: true,
@@ -107,13 +116,13 @@ export const pricingPlans: readonly PricingPlan[] = [
     priceInterval: "/ month",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "Everything in Professional",
       "Unlimited branch management",
       "Custom software integrations",
       "Advanced business intelligence",
       "Premium 24/7 support",
-    ],
+    ),
     ctaLabel: "Contact Sales",
     ctaHref: "/contact",
     featured: false,
@@ -128,13 +137,13 @@ export const pricingPlans: readonly PricingPlan[] = [
     priceInterval: "/ hour",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "Basic website updates",
       "Bug fixes",
       "Minor UI improvements",
       "Basic technical support",
       "Email assistance",
-    ],
+    ),
     ctaLabel: "Book Now",
     ctaHref: "/contact",
     featured: false,
@@ -150,14 +159,14 @@ export const pricingPlans: readonly PricingPlan[] = [
     badge: "Popular",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "Full-stack development",
       "Website customization",
       "API integrations",
       "Database management",
       "Performance optimization",
       "Priority support",
-    ],
+    ),
     ctaLabel: "Book Professional",
     ctaHref: "/contact",
     featured: true,
@@ -172,14 +181,14 @@ export const pricingPlans: readonly PricingPlan[] = [
     priceInterval: "/ hour",
     featuresHeading: "Plan includes:",
     icon: "zap",
-    features: [
+    features: includedFeatures(
       "Custom software development",
       "Advanced system integrations",
       "Architecture planning",
       "Security optimization",
       "Dedicated developer",
       "Priority project handling",
-    ],
+    ),
     ctaLabel: "Hire an Expert",
     ctaHref: "/contact",
     featured: false,

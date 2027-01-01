@@ -147,7 +147,7 @@ function planToCard(plan: AdminPricingPlan) {
     alternatePrice: plan.alternate_price || undefined,
     badge: plan.badge || undefined,
     featuresHeading: plan.features_heading,
-    features: plan.features.filter((feature) => feature.is_enabled).map((feature) => feature.text),
+    features: plan.features.map((feature) => ({ text: feature.text, included: feature.is_enabled })),
     icon: plan.icon,
     minBillableHours: plan.min_billable_hours ?? undefined,
     estimatedHours: plan.estimated_hours ?? undefined,

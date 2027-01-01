@@ -3,6 +3,7 @@ import { publicJson } from "../admin/api/client";
 import {
   fallbackPricingSettings,
   pricingPlans,
+  type PricingFeature,
   type PricingPlan,
   type PricingSettings,
 } from "./data/pricing.data";
@@ -22,7 +23,7 @@ type PricingPlanResponse = {
   badge: string;
   icon: string;
   features_heading: string;
-  features: string[];
+  features: Array<string | PricingFeature>;
   min_billable_hours: number | null;
   estimated_hours: number | null;
   cta_label: string;
@@ -69,6 +70,7 @@ export default function usePricingPlans(): {
             serviceType: plan.service_type,
             name: plan.name,
             description: plan.description,
+            details: plan.details || undefined,
             price: plan.price,
             currency: plan.currency || "USD",
             priceLabel: plan.price_label || undefined,
@@ -77,7 +79,11 @@ export default function usePricingPlans(): {
             alternatePrice: plan.alternate_price || undefined,
             badge: plan.badge || undefined,
             featuresHeading: plan.features_heading,
-            features: plan.features,
+            features: (plan.features ?? []).map((feature) =>
+              typeof feature === "string"
+                ? { text: feature, included: true }
+                : { text: feature.text, included: feature.included !== false },
+            ),
             icon: plan.icon,
             minBillableHours: plan.min_billable_hours ?? undefined,
             estimatedHours: plan.estimated_hours ?? undefined,

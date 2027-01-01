@@ -103,7 +103,10 @@ $em->persist($hiddenPlan);
 $em->flush();
 $assert(count($pricingService->publicList()) === 1, 'Public pricing must exclude unpublished plans.');
 $assert(count($pricingService->adminList()) === 2, 'Admin pricing must include unpublished plans.');
-$assert($pricingService->publicList()[0]['features'] === ['Support'], 'Public pricing must only include enabled features.');
+$assert($pricingService->publicList()[0]['features'] === [
+    ['text' => 'Support', 'included' => true],
+    ['text' => 'Internal note', 'included' => false],
+], 'Public pricing must return all features with an included flag.');
 $bulkPlans = $pricingService->bulkSetPublished([(int) $hiddenPlan->getId()], true);
 $assert($bulkPlans[0]['is_published'] === true, 'Bulk pricing publication should update selected plans.');
 $assert(count($pricingService->publicList()) === 1, 'Inactive plans must remain hidden even when published.');
