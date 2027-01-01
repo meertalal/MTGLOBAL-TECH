@@ -13,7 +13,7 @@ type LinkButtonProps = {
 
 const variants = {
   primary:
-    "border border-[#ffc50a] bg-[#ffc50a] text-[#141414] shadow-[0_10px_30px_rgba(255,197,10,0.22)] hover:bg-[#ffd23f] hover:border-[#ffd23f] hover:shadow-[0_14px_36px_rgba(255,197,10,0.3)]",
+    "border border-[#ffc50a] bg-[#ffc50a] text-[#141414]  hover:bg-[#ffd23f] hover:border-[#ffd23f] ",
   secondary:
     "border border-white/15 bg-[#0d0d0d] text-white/85 hover:border-[#ffc50a]/60 hover:bg-[#141414] hover:text-[#ffc50a]",
   ghost:
@@ -31,7 +31,7 @@ export default function LinkButton({
   const classes = [
     "group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5",
     "font-inter text-xs font-bold uppercase tracking-wide no-underline",
-    "transition-[transform,box-shadow,background-color,border-color,color] duration-300",
+    "transition-[transform,background-color,border-color,color] duration-300",
     "hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4",
     "focus-visible:outline-[#5882E8] sm:min-h-12 sm:px-6 sm:text-sm",
     variants[variant],

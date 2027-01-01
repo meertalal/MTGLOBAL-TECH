@@ -45,7 +45,7 @@ export default function CountryMarketWorldMap({ countries }: { countries: AdminC
     });
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white shadow-[0_12px_36px_rgba(9,47,88,0.06)]">
+    <section className="overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white ">
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6">
         <div>
           <h2 className="font-sora text-base font-bold text-[#102B50]">Market overview</h2>
@@ -72,8 +72,8 @@ export default function CountryMarketWorldMap({ countries }: { countries: AdminC
               style={{ left: `${marker.x / 9}%`, top: `${marker.y / 3.5}%` }}
               className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 outline-none"
             >
-              <span className="block h-3.5 w-3.5 rounded-full border-2 border-white bg-[#2878D8] shadow-[0_2px_8px_rgba(15,23,42,0.4)] ring-4 ring-white/60"/>
-              <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#102B50] px-2.5 py-1.5 font-inter text-[11px] font-semibold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100">
+              <span className="block h-3.5 w-3.5 rounded-full border-2 border-white bg-[#2878D8]  ring-4 ring-white/60"/>
+              <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#102B50] px-2.5 py-1.5 font-inter text-[11px] font-semibold text-white opacity-0  transition-opacity group-hover:opacity-100 group-focus:opacity-100">
                 {marker.country}
               </span>
             </span>

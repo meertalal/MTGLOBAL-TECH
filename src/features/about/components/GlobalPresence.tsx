@@ -164,7 +164,7 @@ export default function GlobalPresence() {
                   <dt className="order-2 font-oswald text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
                     {stat.label}
                   </dt>
-                  <dd className="order-1 font-oswald text-3xl font-bold text-[#ffc50a] drop-shadow-[0_0_14px_rgba(255,197,10,0.25)] sm:text-4xl">
+                  <dd className="order-1 font-oswald text-3xl font-bold text-[#ffc50a]  sm:text-4xl">
                     <StatNumber text={stat.value} />
                   </dd>
                 </div>

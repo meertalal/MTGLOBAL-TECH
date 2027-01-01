@@ -306,7 +306,7 @@
   aspect-ratio: 3 / 4.4;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px 999px 1.25rem 1.25rem;
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+ 
   -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
   mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
 }
@@ -362,10 +362,7 @@
   );
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 26px rgba(255, 197, 10, 0.14);
+ 
   font-family: "Edu VIC WA NT Hand", cursive;
   font-size: 15px;
   font-weight: 400;
@@ -379,7 +376,6 @@
 .cine-hero__portrait-badge-icon {
   flex: none;
   color: var(--ch-accent);
-  filter: drop-shadow(0 0 6px rgba(255, 197, 10, 0.7));
 }
 
 .cine-hero__portrait-badge i {
@@ -388,9 +384,7 @@
   flex: none;
   border-radius: 999px;
   background: var(--ch-accent);
-  box-shadow:
-    0 0 0 3px rgba(255, 197, 10, 0.16),
-    0 0 10px rgba(255, 197, 10, 0.8);
+ 
   animation: cineHeroBadgePulse 2.2s ease-in-out infinite;
 }
 

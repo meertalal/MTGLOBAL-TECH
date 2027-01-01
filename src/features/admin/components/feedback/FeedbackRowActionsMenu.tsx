@@ -85,7 +85,7 @@ export function FeedbackRowActionsMenu({
           <div
             role="menu"
             aria-label={`Actions for ${item.author}`}
-            className="fixed z-[70] w-[184px] rounded-xl border border-[#D6E4F7] bg-white p-1.5 shadow-xl"
+            className="fixed z-[70] w-[184px] rounded-xl border border-[#D6E4F7] bg-white p-1.5 "
             style={{ top: menuPosition.top, left: menuPosition.left }}
           >
             <button

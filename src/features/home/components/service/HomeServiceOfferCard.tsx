@@ -96,7 +96,7 @@ export default function HomeServiceOfferCard({
               className="service-item-enter mt-6 flex items-center justify-between border-t border-white/10 pt-5"
               style={{ animationDelay: "230ms" }}
             >
-              <span className="service-number-badge grid h-11 w-11 place-items-center rounded-full bg-[#ffc50a] font-inter text-sm font-semibold text-[#141414] shadow-sm min-[768px]:max-[1199px]:h-14 min-[768px]:max-[1199px]:w-14 min-[768px]:max-[1199px]:text-[19px]">
+              <span className="service-number-badge grid h-11 w-11 place-items-center rounded-full bg-[#ffc50a] font-inter text-sm font-semibold text-[#141414]  min-[768px]:max-[1199px]:h-14 min-[768px]:max-[1199px]:w-14 min-[768px]:max-[1199px]:text-[19px]">
                 {numberLabel(index)}
               </span>
               {external ? (
@@ -146,7 +146,7 @@ export default function HomeServiceOfferCard({
           <span className="font-montserrat text-[15px] font-semibold leading-none text-[#e8e8e8] transition-colors duration-300 group-hover:text-[#ffd75e] [writing-mode:vertical-rl] rotate-180">
             {service.title}
           </span>
-          <span className="service-number-badge grid h-10 w-10 place-items-center rounded-full bg-[#ffc50a] font-inter text-xs font-semibold text-[#141414] shadow-sm transition-transform duration-300 group-hover:scale-110">
+          <span className="service-number-badge grid h-10 w-10 place-items-center rounded-full bg-[#ffc50a] font-inter text-xs font-semibold text-[#141414]  transition-transform duration-300 group-hover:scale-110">
             {numberLabel(index)}
           </span>
         </button>

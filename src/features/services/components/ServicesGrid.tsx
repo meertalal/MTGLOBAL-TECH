@@ -44,7 +44,7 @@ export default function ServicesGrid() {
             return (
               <li key={service.id} className="min-w-0">
                 <Reveal delay={(index % 3) * 80} className="h-full">
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.07] bg-[#161616] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/45 hover:shadow-[0_28px_64px_rgba(0,0,0,0.55)]">
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/[0.07] bg-[#161616] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/45 ">
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#ffc50a]/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"

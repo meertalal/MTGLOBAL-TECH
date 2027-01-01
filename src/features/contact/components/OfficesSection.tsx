@@ -122,11 +122,11 @@ export default function OfficesSection() {
                           size={18}
                           strokeWidth={2}
                           fill="currentColor"
-                          className="text-[#FFC50A] drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] transition duration-200 group-hover/pin:scale-110 group-focus-within/pin:scale-110"
+                          className="text-[#FFC50A]  transition duration-200 group-hover/pin:scale-110 group-focus-within/pin:scale-110"
                           aria-hidden="true"
                         />
                         <span
-                          className={`pointer-events-none absolute z-30 flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-[#222222] px-3 py-2 opacity-0 shadow-[0_14px_30px_rgba(0,0,0,0.5)] transition duration-200 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 ${cardAlign} ${cardPlace}`}
+                          className={`pointer-events-none absolute z-30 flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-[#222222] px-3 py-2 opacity-0  transition duration-200 group-hover/pin:opacity-100 group-focus-within/pin:opacity-100 ${cardAlign} ${cardPlace}`}
                         >
                           {market.flag_image ? (
                             <img

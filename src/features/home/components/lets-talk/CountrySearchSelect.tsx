@@ -147,7 +147,7 @@ export default function CountrySearchSelect({
 
       {open ? (
         <div
-          className={`absolute z-20 w-full overflow-hidden rounded-xl border border-white/10 bg-[#222222] shadow-[0_18px_48px_rgba(0,0,0,0.5)] ${
+          className={`absolute z-20 w-full overflow-hidden rounded-xl border border-white/10 bg-[#222222]  ${
             dropUp ? "bottom-full mb-2" : "top-full mt-2"
           } ${panelClassName}`}
         >

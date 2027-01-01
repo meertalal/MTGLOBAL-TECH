@@ -17,7 +17,7 @@ export default function CountryMapBadge({ name, image }: CountryMapBadgeProps) {
           className="h-[18px] w-6 object-contain"
         />
       )}
-      <span className="country-map-badge-name font-metal text-xs font-normal uppercase leading-none tracking-[0.12em] sm:text-sm">
+      <span className="country-map-badge-name font-oswald text-xs font-light uppercase leading-none tracking-[0.12em] sm:text-sm">
         {name}
       </span>
     </div>

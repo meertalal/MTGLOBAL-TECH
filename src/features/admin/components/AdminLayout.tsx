@@ -97,11 +97,11 @@ export default function AdminLayout() {
   ).slice(0, 5);
 
   return (
-    <div className="main-layout min-h-screen bg-[#141414] text-white">
+    <div className="main-layout admin-panel min-h-screen bg-[#141414] text-white">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col overflow-y-auto overscroll-contain bg-[#0d0d0d] text-white [scrollbar-color:rgba(255,197,10,0.25)_transparent] [scrollbar-width:thin] lg:flex">
         <div className="border-b border-white/10 px-6 py-6">
           <Link to="/admin" className="group flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ffc50a] font-oswald text-sm font-bold tracking-wide text-[#141414] shadow-lg shadow-black/40 ring-1 ring-[#ffc50a]/40">MT</span>
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ffc50a] font-oswald text-sm font-bold tracking-wide text-[#141414]   ring-1 ring-[#ffc50a]/40">MT</span>
             <span className="min-w-0">
               <span className="block font-oswald text-sm font-bold uppercase tracking-[0.14em]">Mir Talal</span>
               <span className="mt-0.5 block font-hand text-sm text-white/50">Studio workspace</span>
@@ -122,7 +122,7 @@ export default function AdminLayout() {
                   className={({ isActive }) => [
                     "group relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition",
                     isActive
-                      ? "bg-[#ffc50a] text-[#141414] shadow-[0_8px_20px_rgba(255,197,10,0.2)]"
+                      ? "bg-[#ffc50a] text-[#141414] "
                       : "text-white/60 hover:bg-white/5 hover:text-[#ffc50a]",
                   ].join(" ")}
                 >
@@ -147,7 +147,7 @@ export default function AdminLayout() {
       </aside>
 
       <div className="min-h-screen lg:pl-[264px]">
-        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0d0d0d]/95 shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0d0d0d]/95  backdrop-blur-xl">
           <div className="flex min-h-[72px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
             <div className="min-w-0 shrink-0">
               <Link to="/admin" className="font-oswald text-xs font-semibold uppercase tracking-[0.2em] text-[#ffc50a] transition hover:text-[#ffd23f] lg:hidden">MIR TALAL</Link>
@@ -176,7 +176,7 @@ export default function AdminLayout() {
               {searchOpen && (
                 <>
                   <button type="button" aria-label="Close admin search" className="fixed inset-0 z-10 cursor-default" onClick={() => setSearchOpen(false)}/>
-                  <div className="absolute left-0 right-0 top-full z-20 mt-2 rounded-2xl border border-white/12 bg-[#141414] p-2 shadow-xl">
+                  <div className="absolute left-0 right-0 top-full z-20 mt-2 rounded-2xl border border-white/12 bg-[#141414] p-2 ">
                     <p className="px-2.5 py-1.5 font-oswald text-[10px] font-semibold uppercase tracking-[0.2em] text-[#ffc50a]/70">Admin pages</p>
                     {searchResults.length ? searchResults.map((item) => {
                       const Icon = item.icon;
@@ -202,7 +202,7 @@ export default function AdminLayout() {
                   {profileOpen && (
                     <>
                       <button type="button" aria-label="Close profile menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setProfileOpen(false)}/>
-                      <div className="absolute right-0 top-full z-20 mt-2 w-60 rounded-2xl border border-white/12 bg-[#141414] p-2 shadow-xl">
+                      <div className="absolute right-0 top-full z-20 mt-2 w-60 rounded-2xl border border-white/12 bg-[#141414] p-2 ">
                         <div className="border-b border-white/10 px-3 py-2.5">
                           <p className="truncate text-sm font-bold text-white">{admin?.name ?? "Administrator"}</p>
                           <p className="mt-0.5 truncate text-xs text-white/40">{admin?.email}</p>

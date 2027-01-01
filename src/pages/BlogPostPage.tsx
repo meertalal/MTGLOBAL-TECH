@@ -130,7 +130,7 @@ export default function BlogPostPage() {
 
           <div className="relative isolate mx-auto hidden w-full max-w-[700px] min-w-0 motion-safe:animate-page-reveal md:flex md:items-center md:justify-center">
             <div aria-hidden="true" className="pointer-events-none absolute inset-[12%] z-0 rounded-full bg-[#DCEBFF]/70 blur-3xl" />
-            <div className={`relative z-10 w-full overflow-hidden rounded-[1.75rem] border border-white bg-white p-2 shadow-[0_24px_60px_rgba(15,48,91,0.14)] ${post.coverImage ? "" : `bg-gradient-to-br ${post.coverClass}`}`}>
+            <div className={`relative z-10 w-full overflow-hidden rounded-[1.75rem] border border-white bg-white p-2  ${post.coverImage ? "" : `bg-gradient-to-br ${post.coverClass}`}`}>
               <div className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem]">
                 {post.coverImage ? (
                   <img src={post.coverImage} alt={post.coverImageAlt || ""} width={1280} height={800} fetchPriority="high" className="h-full w-full object-cover" />
@@ -139,7 +139,7 @@ export default function BlogPostPage() {
                     <Icon size={88} strokeWidth={1.1} className="text-white/35" aria-hidden="true" />
                   </div>
                 )}
-                <span className="absolute bottom-4 left-4 rounded-full border border-white/70 bg-white/90 px-3.5 py-2 font-inter text-xs font-semibold text-[#092F58] shadow-sm backdrop-blur">{post.readTime}</span>
+                <span className="absolute bottom-4 left-4 rounded-full border border-white/70 bg-white/90 px-3.5 py-2 font-inter text-xs font-semibold text-[#092F58]  backdrop-blur">{post.readTime}</span>
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function BlogPostPage() {
       </section>
 
       <section className={innerSectionClass + " pricing-outer-surface"}>
-        <div className="relative z-10 mx-auto w-full max-w-4xl rounded-[22px] bg-white p-5 shadow-[0_12px_34px_rgba(9,47,88,0.07)] ring-1 ring-[#D9E7FB] sm:rounded-[26px] sm:p-8 lg:p-10">
+        <div className="relative z-10 mx-auto w-full max-w-4xl rounded-[22px] bg-white p-5  ring-1 ring-[#D9E7FB] sm:rounded-[26px] sm:p-8 lg:p-10">
           <Reveal>
             <div className="rounded-[18px] bg-[#F7FAFF] p-5 ring-1 ring-[#E2ECF9] sm:p-6">
               <p className="border-l-[3px] border-[#1670F5] pl-4 font-inter text-base leading-relaxed text-[#334155] sm:text-lg sm:leading-8">{post.intro}</p>
@@ -241,7 +241,7 @@ export default function BlogPostPage() {
                 <Reveal key={item.slug} delay={index * 80} className="h-full">
                 <Link
                   to={"/blog/" + item.slug}
-                  className="group grid overflow-hidden rounded-[20px] bg-white shadow-[0_8px_24px_rgba(9,47,88,0.06)] ring-1 ring-[#E2ECF9] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(9,47,88,0.11)] sm:grid-cols-[0.45fr_1fr]"
+                  className="group grid overflow-hidden rounded-[20px] bg-white  ring-1 ring-[#E2ECF9] transition duration-300 hover:-translate-y-1  sm:grid-cols-[0.45fr_1fr]"
                 >
                   <div className={"relative flex min-h-[130px] items-center justify-center overflow-hidden bg-gradient-to-br " + item.coverClass}>
                     {item.coverImage ? (

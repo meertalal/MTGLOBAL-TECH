@@ -11,13 +11,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { legalDocs, type LegalDoc } from "../data/legal.data";
-import LinkButton from "../components/ui/LinkButton";
-import PageHeroCompact from "../components/shared/PageHeroCompact";
+import CtaButton from "../components/layout/navbar/CtaButton";
+import LegalHero from "../features/legal/components/LegalHero";
 import Reveal from "../components/shared/Reveal";
 import { innerContainerClass } from "../components/shared/section.styles";
 
 const legalBodyClass =
-  "relative isolate w-full overflow-hidden bg-[#F7FAFF] px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20 min-[1920px]:px-16 min-[1920px]:py-24";
+  "relative isolate w-full overflow-hidden bg-[#141414] px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20 min-[1920px]:px-16 min-[1920px]:py-24";
 
 const icons = {
   privacy: ShieldCheck,
@@ -84,21 +84,21 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
               className={[
                 "group flex items-start gap-2.5 rounded-xl px-2.5 py-2 font-inter text-xs leading-snug transition duration-200",
                 isActive
-                  ? "bg-[#F2F7FF] font-semibold text-[#092F58]"
-                  : "text-[#526987] hover:bg-[#F7FAFF] hover:text-[#092F58]",
+                  ? "bg-[#ffc50a]/10 font-semibold text-[#ffc50a]"
+                  : "text-white/55 hover:bg-white/[0.06] hover:text-white",
               ].join(" ")}
             >
               <span
                 className={[
                   "mt-px inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-montserrat text-[9px] font-bold tabular-nums transition-colors duration-200",
                   isActive
-                    ? "bg-[#1670F5] text-white"
-                    : "bg-[#EAF2FF] text-[#1670F5] group-hover:bg-[#DCE9FF]",
+                    ? "bg-[#ffc50a] text-[#141414]"
+                    : "bg-white/10 text-white/50 group-hover:bg-[#ffc50a]/20 group-hover:text-[#ffc50a]",
                 ].join(" ")}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="min-w-0">{section.title}</span>
+              <span className="min-w-0 font-hand [word-spacing:0.06em]">{section.title}</span>
             </a>
           </li>
         );
@@ -108,71 +108,55 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
 
   return (
     <>
-      <PageHeroCompact
-        eyebrow={legal.eyebrow}
-        eyebrowIcon={Icon}
-        backgroundImage="/image/background-image/global-network-wave-background.webp"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: legal.title },
-        ]}
-        title={legal.title}
-        description={legal.description}
-        meta={
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays size={14} aria-hidden="true" className="text-[#1670F5]" />
-            Last updated: {legal.updated}
-          </span>
-        }
-      />
+      <LegalHero doc={legal} icon={Icon} />
 
       <section className={legalBodyClass}>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-[#EAF2FF] blur-3xl"
+          className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-[#ffc50a]/[0.05] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-[#E3EDFB]/70 blur-3xl"
+          className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-[#ffc50a]/[0.04] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#DCE9FF_1px,transparent_1px)] bg-[size:30px_30px] opacity-25"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:30px_30px] opacity-60"
         />
 
         <div className={`relative z-10 ${innerContainerClass}`}>
           <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-14">
             <aside className="min-w-0 lg:sticky lg:top-28">
               <Reveal>
-                <div className="rounded-2xl border border-[#E1EAF6] bg-white p-5 shadow-[0_12px_32px_rgba(15,48,91,0.06)]">
+                <div className="rounded-2xl border border-white/10 bg-[#222222] p-5 ">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(150deg,#0F3D6E_0%,#092F58_100%)] text-white shadow-[0_10px_22px_-10px_rgba(9,47,88,0.75)]">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a]/10 text-[#ffc50a] ring-1 ring-inset ring-[#ffc50a]/20">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-playfair text-[10px] font-bold uppercase tracking-[0.16em] text-[#8298B5]">
+                      <p className="font-oswald text-[10px] font-light uppercase tracking-[0.22em] text-[#ffc50a]/70">
                         Legal Document
                       </p>
-                      <p className="mt-0.5 truncate font-montserrat text-sm font-bold text-[#10234B]">
+                      <p className="mt-0.5 truncate font-oswald text-sm font-light uppercase text-white">
                         {legal.title}
                       </p>
                     </div>
                   </div>
 
-                  <dl className="mt-4 space-y-2 rounded-xl border border-[#EDF3FB] bg-[#F7FAFF] p-3 font-inter text-xs text-[#526987]">
+                  <dl className="mt-4 space-y-2 rounded-xl border border-white/10 bg-white/[0.04] p-3 font-hand text-xs text-white/55 [word-spacing:0.08em]">
                     <div className="flex items-center justify-between gap-3">
                       <dt className="inline-flex items-center gap-1.5">
-                        <CalendarDays size={13} aria-hidden="true" className="text-[#1670F5]" />
+                        <CalendarDays size={13} aria-hidden="true" className="text-[#ffc50a]" />
                         Last updated
                       </dt>
-                      <dd className="font-semibold text-[#10234B]">{legal.updated}</dd>
+                      <dd className="font-semibold text-white">{legal.updated}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
                       <dt className="inline-flex items-center gap-1.5">
-                        <FileText size={13} aria-hidden="true" className="text-[#1670F5]" />
+                        <FileText size={13} aria-hidden="true" className="text-[#ffc50a]" />
                         Sections
                       </dt>
-                      <dd className="font-semibold text-[#10234B]">{legal.sections.length}</dd>
+                      <dd className="font-semibold text-white">{legal.sections.length}</dd>
                     </div>
                   </dl>
                 </div>
@@ -181,9 +165,9 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
               <Reveal delay={80}>
                 <nav
                   aria-label="Document sections"
-                  className="mt-4 hidden rounded-2xl border border-[#E1EAF6] bg-white p-3.5 shadow-[0_12px_32px_rgba(15,48,91,0.05)] lg:block"
+                  className="mt-4 hidden rounded-2xl border border-white/10 bg-[#222222] p-3.5  lg:block"
                 >
-                  <p className="px-2.5 pb-2 font-playfair text-[10px] font-bold uppercase tracking-[0.16em] text-[#8298B5]">
+                  <p className="px-2.5 pb-2 font-oswald text-[10px] font-light uppercase tracking-[0.22em] text-[#ffc50a]/70">
                     On this page
                   </p>
                   {tableOfContents}
@@ -191,20 +175,20 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
               </Reveal>
 
               <Reveal delay={140}>
-                <div className="mt-4 hidden rounded-2xl bg-[linear-gradient(160deg,#0F3D6E_0%,#092F58_58%,#071F3D_100%)] p-5 text-white shadow-[0_18px_44px_-18px_rgba(9,47,88,0.6)] lg:block">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#8FB8FF] ring-1 ring-inset ring-white/15">
+                <div className="mt-4 hidden rounded-2xl border border-[#ffc50a]/20 bg-[linear-gradient(160deg,#1c1a12_0%,#17140c_100%)] p-5 lg:block">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ffc50a]/10 text-[#ffc50a] ring-1 ring-inset ring-[#ffc50a]/20">
                     <Mail size={18} aria-hidden="true" />
                   </span>
-                  <p className="mt-3 font-montserrat text-sm font-bold">
+                  <p className="mt-3 font-oswald text-sm font-light uppercase text-white">
                     Need a clarification?
                   </p>
-                  <p className="mt-1.5 font-inter text-xs leading-relaxed text-white/70">
+                  <p className="mt-1.5 font-hand text-xs leading-relaxed text-white/60 [word-spacing:0.08em]">
                     If anything here is unclear, email me and I will explain it in
                     plain language.
                   </p>
                   <a
                     href="mailto:mirtalal.baloch@yahoo.com"
-                    className="group mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 font-inter text-[11px] font-bold text-[#092F58] transition hover:bg-[#EAF2FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB8FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#092F58]"
+                    className="group mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#ffc50a] px-3.5 font-oswald text-[11px] font-semibold uppercase tracking-[0.06em] text-[#141414] transition hover:bg-[#ffd34d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc50a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
                   >
                     Email me
                     <ArrowRight
@@ -219,34 +203,34 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
 
             <div className="min-w-0">
               <Reveal className="lg:hidden">
-                <details className="group overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white shadow-[0_12px_32px_rgba(15,48,91,0.05)]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-montserrat text-sm font-bold text-[#10234B] [&::-webkit-details-marker]:hidden">
+                <details className="group overflow-hidden rounded-2xl border border-white/10 bg-[#222222] ">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-oswald text-sm font-light uppercase text-white [&::-webkit-details-marker]:hidden">
                     <span className="inline-flex items-center gap-2">
-                      <FileText size={16} aria-hidden="true" className="text-[#1670F5]" />
+                      <FileText size={16} aria-hidden="true" className="text-[#ffc50a]" />
                       On this page
                     </span>
                     <ChevronDown
                       size={16}
                       aria-hidden="true"
-                      className="text-[#526987] transition-transform duration-300 group-open:rotate-180"
+                      className="text-white/50 transition-transform duration-300 group-open:rotate-180"
                     />
                   </summary>
-                  <div className="border-t border-[#EDF3FB] p-3">{tableOfContents}</div>
+                  <div className="border-t border-white/10 p-3">{tableOfContents}</div>
                 </details>
               </Reveal>
 
               <Reveal delay={60}>
-                <article className="overflow-hidden rounded-[1.6rem] border border-[#E1EAF6] bg-white shadow-[0_18px_48px_rgba(15,48,91,0.08)]">
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[#EDF3FB] bg-[linear-gradient(120deg,#F7FAFF_0%,#EEF5FF_60%,#E9F2FF_100%)] px-5 py-4 font-inter text-xs text-[#526987] sm:px-8 lg:px-10">
+                <article className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#222222] ">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/10 bg-white/[0.04] px-5 py-4 font-inter text-xs text-white/55 sm:px-8 lg:px-10">
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays size={14} aria-hidden="true" className="text-[#1670F5]" />
+                      <CalendarDays size={14} aria-hidden="true" className="text-[#ffc50a]" />
                       Last updated
-                      <span className="font-semibold text-[#10234B]">{legal.updated}</span>
+                      <span className="font-semibold text-white">{legal.updated}</span>
                     </span>
-                    <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-[#B8CFEC] sm:block" />
+                    <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-white/20 sm:block" />
                     <span className="inline-flex items-center gap-1.5">
-                      <FileText size={14} aria-hidden="true" className="text-[#1670F5]" />
-                      <span className="font-semibold text-[#10234B]">{legal.sections.length}</span>
+                      <FileText size={14} aria-hidden="true" className="text-[#ffc50a]" />
+                      <span className="font-semibold text-white">{legal.sections.length}</span>
                       sections
                     </span>
                   </div>
@@ -256,34 +240,34 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
                       <section
                         key={section.id}
                         id={section.id}
-                        className="scroll-mt-28 border-b border-[#EDF3FB] py-7 last:border-0"
+                        className="scroll-mt-28 border-b border-white/[0.07] py-7 last:border-0"
                       >
                         <div className="flex items-start gap-3.5">
-                          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF2FF] font-montserrat text-[11px] font-bold tabular-nums text-[#1670F5] ring-1 ring-[#D6E4F7]">
+                          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ffc50a]/10 font-montserrat text-[11px] font-bold tabular-nums text-[#ffc50a] ring-1 ring-[#ffc50a]/20">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <h2 className="font-montserrat text-lg font-bold text-[#10234B] sm:text-xl">
+                            <h2 className="font-montserrat text-lg font-light text-white sm:text-xl">
                               {section.title}
                             </h2>
                             {section.paragraphs.map((paragraph) => (
                               <p
                                 key={paragraph}
-                                className="mt-3 font-inter text-sm leading-relaxed text-[#526987] sm:text-[15px] sm:leading-7"
+                                className="mt-3 font-hand text-[15px] leading-relaxed text-white/60 sm:text-base [word-spacing:0.06em]"
                               >
                                 {paragraph}
                               </p>
                             ))}
                             {section.bullets && (
-                              <ul className="mt-4 space-y-2.5 rounded-2xl border border-[#EDF3FB] bg-[#F7FAFF] p-4 sm:p-5">
+                              <ul className="mt-4 space-y-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
                                 {section.bullets.map((bullet) => (
                                   <li
                                     key={bullet}
-                                    className="flex items-start gap-2.5 font-inter text-sm leading-relaxed text-[#42546D]"
+                                    className="flex items-start gap-2.5 font-hand text-[15px] leading-relaxed text-white/70 [word-spacing:0.06em]"
                                   >
                                     <span
                                       aria-hidden="true"
-                                      className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E0EDFF] text-[#1670F5]"
+                                      className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ffc50a]/15 text-[#ffc50a]"
                                     >
                                       <Check size={10} strokeWidth={3} />
                                     </span>
@@ -298,28 +282,27 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
                     ))}
                   </div>
 
-                  <div className="border-t border-[#EDF3FB] bg-[#F7FAFF] p-5 sm:p-6 lg:px-10">
+                  <div className="border-t border-white/10 bg-white/[0.04] p-5 sm:p-6 lg:px-10">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-start gap-3">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1670F5] ring-1 ring-[#DCE9FF]">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a]/10 text-[#ffc50a] ring-1 ring-inset ring-[#ffc50a]/20">
                           <Mail size={18} aria-hidden="true" />
                         </span>
                         <div>
-                          <p className="font-montserrat text-sm font-bold text-[#10234B] sm:text-base">
+                          <p className="font-oswald text-sm font-light uppercase text-white sm:text-base">
                             Questions about this policy?
                           </p>
-                          <p className="mt-1 font-inter text-sm leading-relaxed text-[#526987]">
+                          <p className="mt-1 font-hand text-sm leading-relaxed text-white/60 [word-spacing:0.08em]">
                             Email me and I will clarify anything you need.
                           </p>
                         </div>
                       </div>
-                      <LinkButton
-                        to="mailto:mirtalal.baloch@yahoo.com"
-                        variant="secondary"
+                      <CtaButton
+                        label="Email Mir Talal"
+                        href="mailto:mirtalal.baloch@yahoo.com"
+                        external
                         className="shrink-0"
-                      >
-                        Email Mir Talal
-                      </LinkButton>
+                      />
                     </div>
                   </div>
                 </article>
@@ -327,7 +310,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
 
               <Reveal delay={120}>
                 <div className="mt-6">
-                  <p className="font-playfair text-[10px] font-bold uppercase tracking-[0.16em] text-[#8298B5]">
+                  <p className="font-oswald text-[10px] font-light uppercase tracking-[0.22em] text-[#ffc50a]/70">
                     Related documents
                   </p>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -338,23 +321,23 @@ export default function LegalPage({ doc }: { doc: LegalDoc["slug"] }) {
                         <Link
                           key={item.slug}
                           to={"/" + item.slug}
-                          className="group flex items-center gap-3 rounded-2xl border border-[#E1EAF6] bg-white p-4 shadow-[0_10px_26px_rgba(15,48,91,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-[#B8D2F4] hover:shadow-[0_16px_36px_rgba(15,48,91,0.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1670F5] focus-visible:ring-offset-2"
+                          className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-[#222222] p-4  transition duration-300 hover:-translate-y-0.5 hover:border-[#ffc50a]/40  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffc50a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
                         >
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5] ring-1 ring-[#D6E4F7] transition-colors duration-300 group-hover:bg-[#092F58] group-hover:text-white">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a]/10 text-[#ffc50a] ring-1 ring-inset ring-[#ffc50a]/20 transition-colors duration-300 group-hover:bg-[#ffc50a] group-hover:text-[#141414]">
                             <RelatedIcon size={17} aria-hidden="true" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block font-montserrat text-sm font-bold text-[#10234B] transition-colors duration-300 group-hover:text-[#1456C0]">
+                            <span className="block font-oswald text-sm font-light uppercase text-white transition-colors duration-300 group-hover:text-[#ffc50a]">
                               {item.title}
                             </span>
-                            <span className="mt-0.5 block font-inter text-[11px] text-[#8298B5]">
+                            <span className="mt-0.5 block font-hand text-xs text-white/40 [word-spacing:0.08em]">
                               Read policy
                             </span>
                           </span>
                           <ArrowRight
                             size={15}
                             aria-hidden="true"
-                            className="shrink-0 text-[#8298B5] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#1670F5]"
+                            className="shrink-0 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#ffc50a]"
                           />
                         </Link>
                       );

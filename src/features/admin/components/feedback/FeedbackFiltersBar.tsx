@@ -32,7 +32,7 @@ export function FeedbackFiltersBar({
   return (
     <section
       aria-label="Filter feedback"
-      className="flex flex-col gap-4 rounded-2xl border border-[#D2E2F8] bg-[#F7FAFF] p-4 shadow-[0_12px_30px_rgba(9,47,88,0.05)] sm:p-5"
+      className="flex flex-col gap-4 rounded-2xl border border-[#D2E2F8] bg-[#F7FAFF] p-4  sm:p-5"
     >
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
@@ -98,7 +98,7 @@ export function FeedbackFiltersBar({
               onClick={() => onSelectTab(tab.value)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-inter text-xs font-semibold transition sm:text-sm ${
                 active
-                  ? "border-[#102B50] bg-[#102B50] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)]"
+                  ? "border-[#102B50] bg-[#102B50] text-white "
                   : "border-[#E1EAF6] bg-white text-[#102B50] hover:border-[#2878D8] hover:text-[#2878D8]"
               }`}
             >

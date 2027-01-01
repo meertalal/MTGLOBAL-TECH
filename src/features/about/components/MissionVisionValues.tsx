@@ -28,7 +28,7 @@ function PillarCard({ pillar, index }: { pillar: Pillar; index: number }) {
           className="absolute -left-6 top-[68px] hidden h-px w-6 border-t border-dashed border-[#ffc50a]/30 md:block"
         />
       )}
-      <article className="relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.03] to-white/[0.01] px-6 pb-8 pt-9 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/40 hover:shadow-[0_24px_50px_-20px_rgba(255,197,10,0.28)]">
+      <article className="relative flex h-full flex-col items-center overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.03] to-white/[0.01] px-6 pb-8 pt-9 text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/40 ">
         {/* Gold top edge on hover */}
         <span
           aria-hidden="true"
@@ -54,7 +54,7 @@ function PillarCard({ pillar, index }: { pillar: Pillar; index: number }) {
           0{index + 1}
         </span>
 
-        <span className="relative inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[#ffc50a]/40 bg-[#141414] text-[#ffc50a] transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414] group-hover:shadow-[0_0_28px_rgba(255,197,10,0.35)] motion-reduce:transition-none">
+        <span className="relative inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-[#ffc50a]/40 bg-[#141414] text-[#ffc50a] transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414]  motion-reduce:transition-none">
           <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
         </span>
         <h3 className="relative mt-5 font-oswald text-lg font-bold uppercase tracking-[0.05em] text-white transition-all duration-300 group-hover:tracking-[0.09em] group-hover:text-[#ffc50a]">

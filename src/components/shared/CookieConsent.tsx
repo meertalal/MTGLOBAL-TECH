@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Cookie, ShieldCheck } from "lucide-react";
+import { ArrowRight, Cookie } from "lucide-react";
 
 const COOKIE_CONSENT_KEY = "mir-talal-cookie-consent";
 
@@ -45,7 +45,7 @@ export default function CookieConsent() {
         role="dialog"
         aria-live="polite"
         aria-label="Cookie preferences"
-        className={`pointer-events-auto mx-auto flex max-w-5xl flex-col gap-4 rounded-2xl border border-[#ffc50a]/20 bg-[#0d0d0d]/95 p-4 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md transition duration-300 motion-reduce:transition-none sm:p-5 lg:flex-row lg:items-center lg:gap-6 ${
+        className={`pointer-events-auto mx-auto flex max-w-5xl flex-col gap-4 rounded-2xl border border-[#ffc50a]/20 bg-[#0d0d0d]/95 p-4  backdrop-blur-md transition duration-300 motion-reduce:transition-none sm:p-5 lg:flex-row lg:items-center lg:gap-6 ${
           status === "showing"
             ? "translate-y-0 opacity-100"
             : "translate-y-4 opacity-0"
@@ -56,10 +56,10 @@ export default function CookieConsent() {
             <Cookie className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="font-oswald text-sm font-bold uppercase tracking-[0.08em] text-white">
+            <p className="font-oswald text-sm font-medium uppercase tracking-[0.08em] text-white">
               Cookies &amp; privacy
             </p>
-            <p className="mt-1 font-inter text-sm leading-relaxed text-white/60">
+            <p className="mt-1 font-hand text-[15px] leading-relaxed text-white/60 [word-spacing:0.08em]">
               Essential cookies keep the site working. With your permission I
               would also use analytics cookies to understand how pages are
               used. Read the{" "}
@@ -78,17 +78,26 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => choose("essential")}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/15 px-5 font-inter text-sm font-semibold text-white/80 transition duration-300 hover:border-[#ffc50a]/60 hover:text-[#ffc50a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a]"
+            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-5 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc50a]"
           >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Essential only
+            <ArrowRight
+              size={16}
+              className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </button>
           <button
             type="button"
             onClick={() => choose("all")}
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#ffc50a] px-6 font-inter text-sm font-semibold text-[#141414] shadow-[0_12px_24px_-12px_rgba(255,197,10,0.5)] transition duration-300 hover:bg-[#ffd23f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a]"
+            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#ffc50a] px-5 font-oswald text-[13px] font-semibold uppercase tracking-[0.04em] text-[#141414] transition duration-200 hover:border-[#ffc50a] hover:bg-[#141414] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc50a]"
           >
             Accept all
+            <ArrowRight
+              size={16}
+              className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>

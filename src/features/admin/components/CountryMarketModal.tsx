@@ -22,8 +22,8 @@ import {
 
 const marketFieldClass = "w-full min-h-11 rounded-xl border border-[#E1EAF6] bg-[#F7FAFF] px-3.5 py-2.5 font-inter text-base text-[#102B50] outline-none transition placeholder:text-[#94A3B8] hover:border-[#B8D3F6] focus:border-[#2878D8] focus:bg-white focus:ring-4 focus:ring-[#2878D8]/10 sm:text-sm";
 const marketLabelClass = "mb-1.5 block font-inter text-sm font-semibold text-[#526987]";
-const marketPrimaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
-const marketSecondaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-6 font-inter text-sm font-semibold text-[#102B50] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+const marketPrimaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white  transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+const marketSecondaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-6 font-inter text-sm font-semibold text-[#102B50]  transition hover:-translate-y-0.5 hover:border-[#B8D3F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
 
 type Props = {
   item: AdminCountryMarket | null;
@@ -261,12 +261,12 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-[#102B50]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="admin-panel fixed inset-0 z-[70] flex items-end justify-center bg-[#102B50]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !saving) onClose();
       }}
     >
-      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#E1EAF6] bg-white shadow-2xl sm:max-w-3xl sm:rounded-3xl">
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#E1EAF6] bg-white  sm:max-w-3xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E6EEF9] bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
             <p className="font-inter text-[11px] font-bold uppercase tracking-[.15em] text-[#2878D8]">{item ? "Market settings" : "New market"}</p>

@@ -95,7 +95,7 @@ export default function PageHeroCentered({
           return (
             <div
               key={position}
-              className={"absolute hidden items-center justify-center border border-white/90 bg-white/75 text-[#4A83E6]/80 shadow-[0_14px_34px_rgba(15,48,91,0.1)] backdrop-blur-sm motion-safe:animate-float-soft min-[1280px]:flex " + tilt + " " + position}
+              className={"absolute hidden items-center justify-center border border-white/90 bg-white/75 text-[#4A83E6]/80  backdrop-blur-sm motion-safe:animate-float-soft min-[1280px]:flex " + tilt + " " + position}
               style={{ animationDelay: delay }}
             >
               <Icon size={size} strokeWidth={1.7} aria-hidden="true" />
@@ -106,7 +106,7 @@ export default function PageHeroCentered({
 
       <div className={innerContainerClass + " relative " + pageHeroViewportContentClass}>
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-page-reveal">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffc50a]/40 bg-[#0d0d0d]/90 px-3.5 py-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.4)] backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#ffc50a]/40 bg-[#0d0d0d]/90 px-3.5 py-1.5  backdrop-blur-sm">
             <EyebrowIcon size={14} aria-hidden="true" className="text-[#ffc50a]" />
             <span className="font-oswald text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ffc50a] sm:text-xs">
               {eyebrow}
@@ -173,7 +173,7 @@ export default function PageHeroCentered({
               {chips.map((chip) => (
                 <li
                   key={chip}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D9E7FB] bg-white/85 px-3 py-1.5 font-inter text-[11px] font-semibold text-[#0f2c56] shadow-[0_4px_14px_rgba(15,48,91,0.05)] backdrop-blur-sm motion-safe:animate-page-reveal"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D9E7FB] bg-white/85 px-3 py-1.5 font-inter text-[11px] font-semibold text-[#0f2c56]  backdrop-blur-sm motion-safe:animate-page-reveal"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#1670F5]" />
                   {chip}
@@ -188,7 +188,7 @@ export default function PageHeroCentered({
             >
               {steps.map((step, index) => (
                 <li key={step} className="flex items-center motion-safe:animate-page-reveal" style={{ animationDelay: 120 + index * 80 + "ms" }}>
-                  <span className="flex items-center gap-2 rounded-full border border-[#D9E7FB] bg-white/90 px-2.5 py-1.5 shadow-[0_4px_14px_rgba(15,48,91,0.05)] backdrop-blur-sm">
+                  <span className="flex items-center gap-2 rounded-full border border-[#D9E7FB] bg-white/90 px-2.5 py-1.5  backdrop-blur-sm">
                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(150deg,#EAF2FF_0%,#D9E8FF_100%)] font-montserrat text-[10px] font-bold text-[#1670F5]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -209,7 +209,7 @@ export default function PageHeroCentered({
           <div className={"mx-auto mt-10 motion-safe:animate-page-reveal sm:mt-12 " + mediaWidth}>
             <div className="relative">
               <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-[#DCE9FF]/70 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-2 shadow-[0_24px_60px_rgba(15,48,91,0.14)]">
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-2 ">
                 <div className="relative overflow-hidden rounded-[1.4rem]">
                   <img
                     src={media.src}
@@ -221,7 +221,7 @@ export default function PageHeroCentered({
                     className={"w-full object-cover " + mediaAspect}
                   />
                   {media.badge && (
-                    <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/95 px-3.5 py-2 font-inter text-[11px] font-semibold text-[#0f2c56] shadow-sm backdrop-blur-md">
+                    <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/95 px-3.5 py-2 font-inter text-[11px] font-semibold text-[#0f2c56]  backdrop-blur-md">
                       <BadgeIcon size={12} className="text-[#1670F5]" aria-hidden="true" />
                       {media.badge}
                     </div>
@@ -237,7 +237,7 @@ export default function PageHeroCentered({
             <div
               key={itemTitle}
               style={{ animationDelay: (140 + index * 90) + "ms" }}
-              className="group relative flex flex-col items-center gap-3 overflow-hidden rounded-2xl border border-[#DEE8F5] bg-white px-4 py-5 text-center shadow-[0_10px_24px_rgba(15,48,91,0.06)] motion-safe:animate-page-reveal transition duration-300 hover:-translate-y-1 hover:border-[#BFD7F4] hover:shadow-[0_18px_40px_rgba(15,48,91,0.12)]"
+              className="group relative flex flex-col items-center gap-3 overflow-hidden rounded-2xl border border-[#DEE8F5] bg-white px-4 py-5 text-center  motion-safe:animate-page-reveal transition duration-300 hover:-translate-y-1 hover:border-[#BFD7F4] "
             >
               <span
                 aria-hidden="true"

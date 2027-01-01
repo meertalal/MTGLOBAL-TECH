@@ -1,0 +1,154 @@
+/* Admin dark cinematic theme overrides.
+ * Scoped to .admin-panel (AdminLayout + admin modals + login page).
+ * Unlayered rules beat Tailwind's layered utilities on equal origin. */
+
+/* ---------- Fonts: Edu (hand) for text, Oswald for headings ---------- */
+body:has(.admin-panel) { font-family: "Edu VIC WA NT Hand", cursive; }
+body:has(.admin-panel) .font-inter,
+body:has(.admin-panel) .font-montserrat { font-family: "Edu VIC WA NT Hand", cursive; }
+body:has(.admin-panel) :is(input, textarea, select) { font-family: "Edu VIC WA NT Hand", cursive; }
+
+/* ---------- Surfaces ---------- */
+body:has(.admin-panel) .bg-white { background-color: #222222; }
+body:has(.admin-panel) .bg-\[\#F6FAFF\],
+body:has(.admin-panel) .bg-\[\#F7FAFF\],
+body:has(.admin-panel) .bg-\[\#FBFDFF\],
+body:has(.admin-panel) .bg-slate-50 { background-color: #1a1a1a; }
+body:has(.admin-panel) .bg-\[\#F1F6FD\],
+body:has(.admin-panel) .bg-\[\#EAF2FF\],
+body:has(.admin-panel) .bg-\[\#F3F8FF\],
+body:has(.admin-panel) .bg-\[\#DCE9FF\],
+body:has(.admin-panel) .bg-slate-100,
+body:has(.admin-panel) .bg-slate-200 { background-color: #262626; }
+body:has(.admin-panel) .bg-\[\#F7FAFE\],
+body:has(.admin-panel) .bg-\[\#102B50\],
+body:has(.admin-panel) .bg-\[\#092F58\] { background-color: #1a1a1a; }
+body:has(.admin-panel) .border-\[\#102B50\] { border-color: rgba(255, 255, 255, 0.1); }
+body:has(.admin-panel) .bg-white\/95 { background-color: rgba(13, 13, 13, 0.92); }
+
+/* ---------- Text ---------- */
+body:has(.admin-panel) .text-\[\#102B50\],
+body:has(.admin-panel) .text-\[\#10234B\],
+body:has(.admin-panel) .text-\[\#102B4E\],
+body:has(.admin-panel) .text-\[\#17375E\] { color: #ffffff; }
+body:has(.admin-panel) .text-\[\#244563\],
+body:has(.admin-panel) .text-\[\#183553\],
+body:has(.admin-panel) .text-\[\#092F58\],
+body:has(.admin-panel) .text-\[\#0B3A6B\] { color: rgba(255, 255, 255, 0.85); }
+body:has(.admin-panel) .text-\[\#64748B\],
+body:has(.admin-panel) .text-\[\#71819A\],
+body:has(.admin-panel) .text-\[\#526580\],
+body:has(.admin-panel) .text-\[\#526987\],
+body:has(.admin-panel) .text-\[\#52698B\],
+body:has(.admin-panel) .text-\[\#344968\],
+body:has(.admin-panel) .text-slate-800,
+body:has(.admin-panel) .text-slate-700 { color: rgba(255, 255, 255, 0.7); }
+body:has(.admin-panel) .text-slate-600,
+body:has(.admin-panel) .text-slate-500 { color: rgba(255, 255, 255, 0.55); }
+body:has(.admin-panel) .text-slate-400,
+body:has(.admin-panel) .text-slate-300,
+body:has(.admin-panel) .text-\[\#91A0B5\],
+body:has(.admin-panel) .text-\[\#94A3B8\] { color: rgba(255, 255, 255, 0.4); }
+body:has(.admin-panel) .placeholder\:text-slate-400::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+/* ---------- Blue accents -> gold ---------- */
+body:has(.admin-panel) .text-\[\#2878D8\],
+body:has(.admin-panel) .text-\[\#0B5BC4\],
+body:has(.admin-panel) .text-\[\#1670F5\],
+body:has(.admin-panel) .text-\[\#2B7CFF\],
+body:has(.admin-panel) .outline-\[\#5882E8\] { color: #ffc50a; outline-color: #ffc50a; }
+body:has(.admin-panel) .bg-\[\#2878D8\],
+body:has(.admin-panel) .bg-\[\#2B7CFF\] { background-color: #ffc50a; }
+body:has(.admin-panel) .border-\[\#2878D8\],
+body:has(.admin-panel) .border-\[\#2B7CFF\] { border-color: #ffc50a; }
+body:has(.admin-panel) .ring-\[\#2B7CFF\],
+body:has(.admin-panel) .ring-\[\#2878D8\],
+body:has(.admin-panel) .ring-\[\#1670F5\] { --tw-ring-color: #ffc50a; }
+body:has(.admin-panel) .accent-\[\#2878D8\],
+body:has(.admin-panel) .accent-\[\#1670F5\] { accent-color: #ffc50a; }
+body:has(.admin-panel) .from-\[\#2B7CFF\],
+body:has(.admin-panel) .from-\[\#0B3A6B\] { --tw-gradient-from: #ffc50a; --tw-gradient-to: rgb(255 197 10 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+body:has(.admin-panel) .to-\[\#2B7CFF\],
+body:has(.admin-panel) .to-\[\#0B3A6B\] { --tw-gradient-to: #ffc50a; }
+body:has(.admin-panel) .from-\[\#092F58\] { --tw-gradient-from: #1a1a1a; --tw-gradient-to: rgb(26 26 26 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+/* ---------- Borders & rings ---------- */
+body:has(.admin-panel) .border-\[\#E1EAF6\],
+body:has(.admin-panel) .border-\[\#E6EEF9\],
+body:has(.admin-panel) .border-\[\#B8D3F6\],
+body:has(.admin-panel) .border-\[\#D6E4F7\],
+body:has(.admin-panel) .border-\[\#B9CBE0\],
+body:has(.admin-panel) .border-\[\#D7E3F2\],
+body:has(.admin-panel) .border-\[\#D2E2F8\],
+body:has(.admin-panel) .border-\[\#D1E2FF\],
+body:has(.admin-panel) .border-\[\#DCE9FF\],
+body:has(.admin-panel) .border-\[\#B8D5FA\],
+body:has(.admin-panel) .border-slate-100,
+body:has(.admin-panel) .border-slate-200,
+body:has(.admin-panel) .border-slate-300 { border-color: rgba(255, 255, 255, 0.1); }
+body:has(.admin-panel) .divide-\[\#E6EEF9\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.1); }
+body:has(.admin-panel) .ring-\[\#EAF2FF\],
+body:has(.admin-panel) .ring-\[\#CBD8E8\] { --tw-ring-color: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Status colors (dark-adapted) ---------- */
+body:has(.admin-panel) .bg-rose-50 { background-color: rgba(244, 63, 94, 0.12); }
+body:has(.admin-panel) .bg-rose-100 { background-color: rgba(244, 63, 94, 0.2); }
+body:has(.admin-panel) .text-rose-700,
+body:has(.admin-panel) .text-rose-600 { color: #fda4af; }
+body:has(.admin-panel) .border-rose-100,
+body:has(.admin-panel) .border-rose-200,
+body:has(.admin-panel) .border-rose-300 { border-color: rgba(244, 63, 94, 0.3); }
+
+body:has(.admin-panel) .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.12); }
+body:has(.admin-panel) .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.2); }
+body:has(.admin-panel) .text-emerald-700 { color: #6ee7b7; }
+body:has(.admin-panel) .border-emerald-100,
+body:has(.admin-panel) .border-emerald-200,
+body:has(.admin-panel) .border-emerald-300 { border-color: rgba(16, 185, 129, 0.3); }
+
+body:has(.admin-panel) .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12); }
+body:has(.admin-panel) .border-amber-200 { border-color: rgba(245, 158, 11, 0.3); }
+body:has(.admin-panel) .text-amber-700,
+body:has(.admin-panel) .text-amber-800 { color: #fcd34d; }
+
+/* ---------- Hover / focus variants ---------- */
+body:has(.admin-panel) .hover\:bg-\[\#F6FAFF\]:hover,
+body:has(.admin-panel) .hover\:bg-\[\#F1F6FD\]:hover,
+body:has(.admin-panel) .hover\:bg-\[\#EAF2FF\]:hover { background-color: #262626; }
+body:has(.admin-panel) .hover\:bg-\[\#DCE9FF\]:hover { background-color: #2e2e2e; }
+body:has(.admin-panel) .hover\:bg-\[\#2878D8\]:hover { background-color: #ffd23f; }
+body:has(.admin-panel) .hover\:bg-rose-50:hover { background-color: rgba(244, 63, 94, 0.18); }
+body:has(.admin-panel) .hover\:border-\[\#B8D3F6\]:hover { border-color: rgba(255, 197, 10, 0.5); }
+body:has(.admin-panel) .hover\:border-\[\#2878D8\]:hover { border-color: #ffc50a; }
+body:has(.admin-panel) .hover\:text-\[\#2878D8\]:hover,
+body:has(.admin-panel) .hover\:text-\[\#10234B\]:hover,
+body:has(.admin-panel) .hover\:text-\[\#092F58\]:hover { color: #ffc50a; }
+body:has(.admin-panel) .focus\:border-\[\#2878D8\]:focus { border-color: #ffc50a; }
+body:has(.admin-panel) .focus\:ring-\[\#2878D8\]:focus { --tw-ring-color: #ffc50a; }
+body:has(.admin-panel) .focus\:bg-white:focus { background-color: #262626; }
+body:has(.admin-panel) .focus-visible\:outline-\[\#5882E8\]:focus-visible { outline-color: #ffc50a; }
+body:has(.admin-panel) .focus-visible\:ring-\[\#2B7CFF\]:focus-visible,
+body:has(.admin-panel) .focus-visible\:ring-\[\#2878D8\]:focus-visible,
+body:has(.admin-panel) .focus-visible\:ring-\[\#1670F5\]:focus-visible { --tw-ring-color: rgba(255, 197, 10, 0.35); }
+body:has(.admin-panel) .focus-visible\:ring-\[\#2878D8\]\/10:focus-visible,
+body:has(.admin-panel) .focus-visible\:ring-\[\#2B7CFF\]\/10:focus-visible { --tw-ring-color: rgba(255, 197, 10, 0.15); }
+body:has(.admin-panel) .focus-visible\:border-\[\#2B7CFF\]:focus-visible { border-color: #ffc50a; }
+body:has(.admin-panel) .focus-visible\:bg-white:focus-visible { background-color: #262626; }
+body:has(.admin-panel) .focus\:ring-\[\#2878D8\]\/10:focus { --tw-ring-color: rgba(255, 197, 10, 0.15); }
+
+body:has(.admin-panel) .hover\:bg-\[\#F7FAFF\]:hover { background-color: #1a1a1a; }
+body:has(.admin-panel) .hover\:bg-emerald-50:hover,
+body:has(.admin-panel) .hover\:bg-emerald-100:hover { background-color: rgba(16, 185, 129, 0.18); }
+body:has(.admin-panel) .hover\:bg-orange-50:hover { background-color: rgba(249, 115, 22, 0.15); }
+body:has(.admin-panel) .hover\:bg-rose-700:hover { background-color: #be123c; }
+body:has(.admin-panel) .hover\:bg-slate-50:hover { background-color: #1a1a1a; }
+body:has(.admin-panel) .hover\:bg-white:hover { background-color: #262626; }
+body:has(.admin-panel) .hover\:border-\[\#2878D8\]\/35:hover,
+body:has(.admin-panel) .hover\:border-\[\#2878D8\]\/40:hover { border-color: rgba(255, 197, 10, 0.4); }
+body:has(.admin-panel) .hover\:border-\[\#D6E4F7\]:hover,
+body:has(.admin-panel) .hover\:border-\[\#E1EAF6\]:hover { border-color: rgba(255, 255, 255, 0.22); }
+body:has(.admin-panel) .hover\:border-slate-300:hover { border-color: rgba(255, 255, 255, 0.25); }
+body:has(.admin-panel) .hover\:text-\[\#102B50\]:hover,
+body:has(.admin-panel) .hover\:text-\[\#1670F5\]:hover { color: #ffc50a; }
+body:has(.admin-panel) .disabled\:bg-slate-200:disabled { background-color: #333333; }
+body:has(.admin-panel) .disabled\:text-slate-500:disabled { color: rgba(255, 255, 255, 0.4); }

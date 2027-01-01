@@ -74,7 +74,7 @@ export function FeedbackDetailModal({
 
   const modal = (
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="admin-panel fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !isWorking && !converting) onClose();
       }}
@@ -83,7 +83,7 @@ export function FeedbackDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="feedback-modal-title"
-        className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#D6E4F7] bg-white shadow-2xl sm:max-w-2xl sm:rounded-3xl"
+        className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#D6E4F7] bg-white  sm:max-w-2xl sm:rounded-3xl"
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E6EEF9] bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
@@ -183,8 +183,8 @@ export function FeedbackDetailModal({
                 onClick={() => onModerate(item, "approved")}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 font-inter text-sm font-semibold transition disabled:opacity-50 ${
                   item.status === "approved"
-                    ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-600/20"
-                    : "bg-[#102B50] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] hover:bg-[#2878D8]"
+                    ? "bg-emerald-600 text-white  ring-2 ring-emerald-600/20"
+                    : "bg-[#102B50] text-white  hover:bg-[#2878D8]"
                 }`}
               >
                 <Check size={16} /> Approve
@@ -195,7 +195,7 @@ export function FeedbackDetailModal({
                 onClick={() => onModerate(item, "rejected", reason)}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "rejected"
-                    ? "border-rose-600 bg-rose-600 text-white shadow-sm"
+                    ? "border-rose-600 bg-rose-600 text-white "
                     : "border-rose-200 bg-white text-rose-600 hover:bg-rose-50"
                 }`}
               >
@@ -207,7 +207,7 @@ export function FeedbackDetailModal({
                 onClick={() => onModerate(item, "flagged", reason)}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "flagged"
-                    ? "border-orange-500 bg-orange-500 text-white shadow-sm"
+                    ? "border-orange-500 bg-orange-500 text-white "
                     : "border-[#D6E4F7] bg-white text-[#344968] hover:bg-[#F6FAFF]"
                 }`}
               >

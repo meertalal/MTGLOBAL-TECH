@@ -46,7 +46,7 @@ export function ModuleTabs({
             aria-selected={active}
             onClick={() => onChange(tab.value)}
             className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-inter text-sm font-semibold transition ${
-              active ? "bg-[#102B50] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)]" : "border border-[#E1EAF6] bg-white text-[#102B50] hover:border-[#2878D8] hover:text-[#2878D8]"
+              active ? "bg-[#102B50] text-white " : "border border-[#E1EAF6] bg-white text-[#102B50] hover:border-[#2878D8] hover:text-[#2878D8]"
             }`}
           >
             {tab.icon}
@@ -189,7 +189,7 @@ export function ModuleActions({
         <MoreVertical size={17} />
       </button>
       {open && createPortal(
-        <div data-module-menu role="menu" className="fixed z-[70] w-44 rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_16px_44px_rgba(9,47,88,0.18)]" style={{ top: pos.top, left: pos.left }}>
+        <div data-module-menu role="menu" className="fixed z-[70] w-44 rounded-xl border border-[#E1EAF6] bg-white p-1.5 " style={{ top: pos.top, left: pos.left }}>
           {actions.map((action) => (
             <button
               key={action.label}

@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               to={card.href}
-              className={`${adminCardClass} block p-5 transition hover:-translate-y-0.5 hover:shadow-md`}
+              className={`${adminCardClass} block p-5 transition hover:-translate-y-0.5 `}
             >
               <span
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${card.accent}`}

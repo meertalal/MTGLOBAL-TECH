@@ -28,7 +28,7 @@ function PlanIcon({
 }) {
   return (
     <span
-      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-transform duration-300 group-hover/row:scale-105 ${
+      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1  transition-transform duration-300 group-hover/row:scale-105 ${
         featured
           ? "bg-gradient-to-br from-[#ffc50a]/25 to-[#ffc50a]/10 text-[#ffc50a] ring-[#ffc50a]/35"
           : "bg-white/[0.05] text-white/70 ring-white/10"
@@ -172,7 +172,7 @@ export default function ServicesCare() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-[#151517]/90 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-sm">
+          <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-[#151517]/90  backdrop-blur-sm">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-[#ffc50a]/70 to-transparent"
@@ -218,7 +218,7 @@ export default function ServicesCare() {
                       <td
                         className={`${bodyCell} ${stickyCell} min-w-[190px] ${
                           plan.featured
-                            ? "bg-[#151517] bg-[linear-gradient(90deg,rgba(255,197,10,0.1)_0%,rgba(255,197,10,0.03)_55%,transparent_85%)] shadow-[inset_3px_0_0_0_rgba(255,197,10,0.75)]"
+                            ? "bg-[#151517] bg-[linear-gradient(90deg,rgba(255,197,10,0.1)_0%,rgba(255,197,10,0.03)_55%,transparent_85%)] "
                             : ""
                         }`}
                       >

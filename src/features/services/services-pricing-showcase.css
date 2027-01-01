@@ -1,14 +1,4 @@
-/* ==========================================================================
-   Services pricing showcase — dark SaaS dashboard style (.pricing-showcase)
-   Static 3-column notched cards; middle card amber-glow featured.
-   ========================================================================== */
 
-/* ---------- Hard shadow reset for the whole section ---------- */
-.pricing-showcase,
-.pricing-showcase * {
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
 
 /* ---------- Section surface + ambient glow ---------- */
 .pricing-showcase {

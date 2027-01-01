@@ -27,7 +27,7 @@ export default function ModuleDetailsModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] overflow-y-auto bg-[#102B50]/55 p-3 backdrop-blur-sm sm:p-5"
+      className="admin-panel fixed inset-0 z-[90] overflow-y-auto bg-[#102B50]/55 p-3 backdrop-blur-sm sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -37,7 +37,7 @@ export default function ModuleDetailsModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="module-details-title"
-          className="my-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-[#E1EAF6] bg-white shadow-2xl"
+          className="my-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-[#E1EAF6] bg-white "
         >
           <header className="flex items-start justify-between gap-4 border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
             <div className="min-w-0">

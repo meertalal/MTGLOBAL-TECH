@@ -177,7 +177,7 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
   );
 
   return (
-    <section id="country-market-list" className="overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white shadow-[0_12px_36px_rgba(9,47,88,0.06)]">
+    <section id="country-market-list" className="overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white ">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
         <div>
           <h2 className="font-sora text-base font-bold text-[#102B50]">Country market list</h2>
@@ -240,7 +240,7 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
                       <p className="mt-0.5 font-inter text-xs text-[#71819A]">{country.country_code || "Calling code not set"} · {country.region}</p>
                     </td>
                     <td className="px-4 py-3.5">
-                      {country.flag_image && <img src={resolveImageUrl(country.flag_image, siteUrl)} alt={`${canonicalName(country.name)} flag`} className="h-8 w-8 rounded-full object-cover shadow-sm ring-1 ring-slate-900/5"/>}
+                      {country.flag_image && <img src={resolveImageUrl(country.flag_image, siteUrl)} alt={`${canonicalName(country.name)} flag`} className="h-8 w-8 rounded-full object-cover  ring-1 ring-slate-900/5"/>}
                     </td>
                     <td className="px-4 py-3.5"><StatusBadge status={country.market_status}/></td>
                     <td className="whitespace-nowrap px-4 py-3.5 font-inter tabular-nums text-[#102B50]">
@@ -271,7 +271,7 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
                           {openMenu?.countryId === country.id && createPortal(
                             <>
                               <button type="button" aria-label="Close actions menu" className="fixed inset-0 z-[60] cursor-default" onClick={() => setOpenMenu(null)}/>
-                              <div role="menu" aria-label={`Actions for ${canonicalName(country.name)}`} className="fixed z-[70] w-40 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl" style={{ top: openMenu.top, left: openMenu.left }}>
+                              <div role="menu" aria-label={`Actions for ${canonicalName(country.name)}`} className="fixed z-[70] w-40 rounded-xl border border-slate-200 bg-white p-1.5 " style={{ top: openMenu.top, left: openMenu.left }}>
                                 <button type="button" role="menuitem" onClick={() => { setOpenMenu(null); onDelete(country); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-rose-600 hover:bg-rose-50"><FiTrash2 size={13}/>Delete market</button>
                               </div>
                             </>,

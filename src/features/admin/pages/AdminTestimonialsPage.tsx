@@ -239,7 +239,7 @@ export default function AdminTestimonialsPage() {
           aria-modal="true"
           aria-labelledby="testimonial-form-title"
           onSubmit={handleSubmit}
-          className="my-auto w-full max-w-3xl rounded-3xl border border-[#E1EAF6] bg-white p-5 shadow-2xl sm:p-6"
+          className="my-auto w-full max-w-3xl rounded-3xl border border-[#E1EAF6] bg-white p-5  sm:p-6"
           noValidate
         >
           <h2 className="font-montserrat text-base font-bold text-[#10234B]">

@@ -41,7 +41,7 @@ export function FeedbackTable({
   return (
     <section
       id="feedback-list"
-      className="overflow-hidden rounded-2xl border border-[#D6E4F7] bg-white shadow-[0_12px_36px_rgba(9,47,88,0.06)]"
+      className="overflow-hidden rounded-2xl border border-[#D6E4F7] bg-white "
     >
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
         <div>

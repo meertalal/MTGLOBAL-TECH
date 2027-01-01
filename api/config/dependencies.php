@@ -7,12 +7,10 @@ use App\Middleware\CorsMiddleware;
 use App\Repository\BlogPostRepository;
 use App\Repository\CaseStudyRepository;
 use App\Repository\FeedbackFormRepository;
-use App\Repository\HomeServiceRepository;
 use App\Repository\UploadedFileRepository;
 use App\Service\BlogPostService;
 use App\Service\CaseStudyService;
 use App\Service\FeedbackFormService;
-use App\Service\HomeServiceCatalogService;
 use App\Service\RateLimitService;
 use App\Service\UploadService;
 use App\Support\EntityManagerFactory;
@@ -88,14 +86,6 @@ return [
 
     FeedbackFormRepository::class => static function (ContainerInterface $container): FeedbackFormRepository {
         return new FeedbackFormRepository($container->get(EntityManagerInterface::class));
-    },
-
-    HomeServiceRepository::class => static function (ContainerInterface $container): HomeServiceRepository {
-        return new HomeServiceRepository($container->get(EntityManagerInterface::class));
-    },
-
-    HomeServiceCatalogService::class => static function (ContainerInterface $container): HomeServiceCatalogService {
-        return new HomeServiceCatalogService($container->get(HomeServiceRepository::class));
     },
 
     CaseStudyService::class => static function (ContainerInterface $container): CaseStudyService {

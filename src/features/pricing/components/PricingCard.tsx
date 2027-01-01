@@ -66,7 +66,7 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
   return (
     <article
       className={[
-        "pricing-card relative flex h-full flex-col rounded-[20px] p-6 transition-[transform,box-shadow] duration-300 ease-out sm:rounded-[22px] sm:p-8",
+        "pricing-card relative flex h-full flex-col rounded-[20px] p-6 transition-[transform] duration-300 ease-out sm:rounded-[22px] sm:p-8",
         plan.featured
           ? "pricing-card-featured bg-white ring-1 ring-[#D9E7FB]"
           : "bg-[#F7FAFF] ring-1 ring-[#E2ECF9]",
@@ -77,7 +77,7 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
           className={[
             "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
             plan.featured
-              ? "bg-[#EEF5FF] shadow-[0_2px_10px_rgba(9,47,88,0.08)] ring-1 ring-[#D9E7FB]"
+              ? "bg-[#EEF5FF]  ring-1 ring-[#D9E7FB]"
               : "bg-white text-[#1670F5] ring-1 ring-[#D9E7FB]",
           ].join(" ")}
         >

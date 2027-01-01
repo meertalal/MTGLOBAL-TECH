@@ -122,7 +122,7 @@ export default function AdminSeoPage() {
               </button>
             </div>
           </form>
-          <div className="mt-6 max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-6 max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white ">
             <p className="border-b border-slate-100 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Social share preview
             </p>

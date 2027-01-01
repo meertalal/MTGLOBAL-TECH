@@ -51,10 +51,10 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#141414] px-4 py-10">
+    <div className="admin-panel relative flex min-h-screen items-center justify-center overflow-hidden bg-[#141414] px-4 py-10">
       <div className="pointer-events-none absolute -left-32 -top-36 h-[440px] w-[440px] rounded-full bg-[#ffc50a]/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 -right-24 h-[520px] w-[520px] rounded-full bg-[#ffc50a]/5 blur-3xl" />
-      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white/10 bg-[#0d0d0d] shadow-[0_30px_90px_rgba(0,0,0,0.6)] motion-safe:animate-page-reveal lg:grid lg:grid-cols-[0.92fr_1.08fr]">
+      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white/10 bg-[#0d0d0d]  motion-safe:animate-page-reveal lg:grid lg:grid-cols-[0.92fr_1.08fr]">
         <div className="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#1b1b1d] via-[#141414] to-[#0d0d0d] p-10 text-white lg:flex">
           <div className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-white/10" />
           <div className="absolute -right-8 top-40 h-56 w-56 rounded-full border border-white/10" />
@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
 
         <div className="p-6 sm:p-10 lg:flex lg:flex-col lg:justify-center lg:p-12">
         <div className="mb-8 flex items-center gap-3 lg:hidden">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffc50a] font-oswald text-sm font-bold uppercase tracking-wide text-[#141414] shadow-md">MT</span>
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffc50a] font-oswald text-sm font-bold uppercase tracking-wide text-[#141414] ">MT</span>
           <div><p className="font-oswald text-sm font-bold uppercase tracking-[0.14em] text-white">Mir Talal</p><p className="font-inter text-xs text-white/50">Studio workspace</p></div>
         </div>
         <div className="mb-7">

@@ -50,10 +50,10 @@ export function FaqCtaPill({
       <p
         className={`
           faq-cta-pill hero-description inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
-          rounded-full border px-4 py-2.5 text-center font-inter text-sm shadow-[0_6px_18px_rgba(0,0,0,0.2)]
+          rounded-full border px-4 py-2.5 text-center font-inter text-sm 
           ${dark
             ? "border-white/10 bg-[#222222] text-[#eeeeee]"
-            : "border-[#e8e8e8] bg-white text-[#a3a3a3] shadow-[0_6px_18px_rgba(15,48,91,0.04)]"}
+            : "border-[#e8e8e8] bg-white text-[#a3a3a3] "}
         `}
       >
         <span className={dark ? "font-hand" : undefined}>{promoDescription}</span>

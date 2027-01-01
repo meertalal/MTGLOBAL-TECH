@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import ContactHero from "../features/contact/components/ContactHero";
 import OfficesSection from "../features/contact/components/OfficesSection";
-import FaqSection from "../features/contact/components/FaqSection";
+import FaqAccordionSection from "../features/faq/components/FaqAccordionSection";
 import "../features/home/styles/homepage-motion.css";
 import "../features/home/styles/home-theme.css";
 import "../features/contact/contact-page.css";
@@ -21,10 +21,12 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <div className="contact-page homepage-motion">
+    <>
       <ContactHero />
-      <OfficesSection />
-      <FaqSection />
-    </div>
+      <div className="contact-page homepage-motion">
+        <OfficesSection />
+      </div>
+      <FaqAccordionSection ctaHref="#contact" />
+    </>
   );
 }

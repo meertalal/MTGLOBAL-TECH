@@ -41,7 +41,7 @@ export default function ServicesIncluded({ pricingStyle = false }: { pricingStyl
             </div>
 
             <Reveal delay={140} className="lg:col-span-7">
-              <div className="overflow-hidden rounded-[22px] bg-[#EDF3FB] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] ring-1 ring-[#D9E7FB]/60 sm:rounded-[26px]">
+              <div className="overflow-hidden rounded-[22px] bg-[#EDF3FB]  ring-1 ring-[#D9E7FB]/60 sm:rounded-[26px]">
                 <ul className="grid grid-cols-1 sm:grid-cols-2">
                   {servicesIncludedItems.map((item) => {
                     const Icon = item.Icon;
@@ -108,7 +108,7 @@ export default function ServicesIncluded({ pricingStyle = false }: { pricingStyl
             const Icon = item.Icon;
             return (
               <Reveal key={item.id} delay={index * 60} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141414] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-7">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141414] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#ffc50a]/40  sm:p-7">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-3 -top-6 select-none font-oswald text-[96px] font-bold leading-none tracking-tight text-white/[0.045] transition-colors duration-300 group-hover:text-[#ffc50a]/10"

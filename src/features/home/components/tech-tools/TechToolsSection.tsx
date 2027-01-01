@@ -66,8 +66,8 @@ function OrbitRing({
                 className={[
                   "tech-orbit-tool grid h-full w-full place-items-center rounded-full border bg-[#0d0d0d] p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc50a] sm:p-2",
                   isHighlighted
-                    ? "scale-110 border-[#ffc50a] shadow-[0_12px_28px_rgba(255,197,10,0.28)] ring-4 ring-[#ffc50a]/15"
-                    : "border-white/10 shadow-[0_8px_22px_rgba(0,0,0,0.3)] hover:scale-105 hover:border-[#ffc50a] hover:shadow-[0_12px_26px_rgba(255,197,10,0.16)]",
+                    ? "scale-110 border-[#ffc50a]  ring-4 ring-[#ffc50a]/15"
+                    : "border-white/10  hover:scale-105 hover:border-[#ffc50a] ",
                 ].join(" ")}
               >
                 {tool.image ? (
@@ -84,7 +84,7 @@ function OrbitRing({
                   </span>
                 )}
               </button>
-              <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#ffc50a]/30 bg-[#0d0d0d]/95 px-2 py-0.5 font-oswald text-[8px] font-semibold uppercase tracking-[0.14em] text-[#ffc50a] opacity-0 shadow-[0_8px_20px_rgba(0,0,0,0.5)] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-[9px]">
+              <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#ffc50a]/30 bg-[#0d0d0d]/95 px-2 py-0.5 font-oswald text-[8px] font-semibold uppercase tracking-[0.14em] text-[#ffc50a] opacity-0  transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-[9px]">
                 {tool.name}
               </span>
             </div>
@@ -181,7 +181,7 @@ export default function TechToolsSection() {
           <i className="tt-tick tt-tick--br" aria-hidden="true" />
           <div
             aria-hidden="true"
-            className="tech-orbit-track pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-white/10 shadow-[inset_0_0_40px_rgba(255,197,10,0.08)] sm:border-[16px]"
+            className="tech-orbit-track pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-white/10  sm:border-[16px]"
           />
           <div
             aria-hidden="true"
@@ -226,7 +226,7 @@ export default function TechToolsSection() {
           </button>
 
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div aria-live="polite" className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#ffc50a]/25 bg-[#0d0d0d]/95 px-2 text-center shadow-[0_16px_40px_rgba(0,0,0,0.45),0_0_34px_rgba(255,197,10,0.08)] backdrop-blur-md sm:h-28 sm:w-28">
+            <div aria-live="polite" className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#ffc50a]/25 bg-[#0d0d0d]/95 px-2 text-center  backdrop-blur-md sm:h-28 sm:w-28">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414]">
                 <ActiveIcon size={16} strokeWidth={2} aria-hidden="true" />
               </span>

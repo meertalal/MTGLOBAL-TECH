@@ -12,18 +12,10 @@
   background-size: 180px 180px;
 }
 
-.pricing-outer-surface article {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-.pricing-outer-surface article.bg-white {
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .pricing-outer-surface article:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+   
   }
 }
 

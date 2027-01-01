@@ -43,7 +43,7 @@ export default function ProcessPaymentMilestones() {
               className={`group relative ${index === 1 ? "md:translate-y-7" : index === 2 ? "md:translate-y-14" : ""}`}
             >
               <Reveal delay={index * 120} className="h-full">
-              <article className="relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.4)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/40 hover:shadow-[0_24px_55px_rgba(0,0,0,0.55)] sm:p-7">
+              <article className="relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-white/10 bg-gradient-to-b from-[#17171a] via-[#101012] to-[#0a0a0c] p-6  transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#ffc50a]/40  sm:p-7">
                   <span
                     aria-hidden="true"
                     className="absolute inset-0"

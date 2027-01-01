@@ -174,7 +174,7 @@
   font-weight: 600 !important;
   letter-spacing: normal !important;
   text-transform: none !important;
-  box-shadow: none !important;
+ 
   transition:
     transform 300ms,
     background-color 300ms,
@@ -194,7 +194,7 @@
   font-weight: 600 !important;
   letter-spacing: normal !important;
   text-transform: none !important;
-  box-shadow: none !important;
+ 
 }
 
 .about-page-theme a:hover {
@@ -379,7 +379,7 @@
   font-weight: 600 !important;
   letter-spacing: normal !important;
   text-transform: none !important;
-  box-shadow: none !important;
+ 
   transition:
     transform 300ms,
     background-color 300ms,
@@ -458,10 +458,6 @@
     var(--lux-card) 52%,
     var(--lux-secondary) 100%
   ) !important;
-}
-
-.about-page-theme [class*="shadow-"] {
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.24) !important;
 }
 
 /* ---------- About hero v2 ---------- */

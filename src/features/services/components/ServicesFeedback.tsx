@@ -132,7 +132,7 @@ export default function ServicesFeedback() {
           />
         </Reveal>
 
-        <div className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-[#141414] shadow-[0_30px_80px_rgba(0,0,0,0.5)] lg:mt-12">
+        <div className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-[2rem] border border-white/[0.08] bg-[#141414]  lg:mt-12">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-10 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#ffc50a]/70 to-transparent"
@@ -223,7 +223,7 @@ export default function ServicesFeedback() {
             className="relative flex h-full flex-col border-t border-white/[0.08] p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-9"
           >
             <div className="mb-6 flex items-start gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414] shadow-[0_8px_20px_rgba(255,197,10,0.25)]">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ffc50a] text-[#141414] ">
                 <MessageSquareQuote size={20} aria-hidden="true" />
               </span>
               <div>

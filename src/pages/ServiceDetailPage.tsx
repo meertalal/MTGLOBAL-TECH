@@ -149,7 +149,7 @@ export default function ServiceDetailPage() {
 
           <Reveal delay={120}>
             <div className="space-y-5">
-              <div className="rounded-[1.5rem] bg-gradient-to-br from-[#0f3d6e] via-[#092f58] to-[#072444] p-6 text-white shadow-[0_20px_50px_rgba(9,47,88,0.24)] sm:p-7">
+              <div className="rounded-[1.5rem] bg-gradient-to-br from-[#0f3d6e] via-[#092f58] to-[#072444] p-6 text-white  sm:p-7">
                 <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.16em] text-[#93C5FD]">What You Can Expect</p>
                 <dl className="mt-4 space-y-4">
                   {detail.outcomes.map((outcome) => (
@@ -210,7 +210,7 @@ export default function ServiceDetailPage() {
                 <Reveal key={item.id} delay={index * 80} className="h-full">
                 <Link
                   to={item.href}
-                  className="group flex h-full flex-col rounded-[1.4rem] border border-[#E1EAF6] bg-white p-5 shadow-[0_10px_30px_rgba(15,48,91,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#B8D2F4] hover:shadow-[0_20px_44px_rgba(15,48,91,0.12)] sm:p-6"
+                  className="group flex h-full flex-col rounded-[1.4rem] border border-[#E1EAF6] bg-white p-5  transition duration-300 hover:-translate-y-1 hover:border-[#B8D2F4]  sm:p-6"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5] transition duration-300 group-hover:bg-[#092f58] group-hover:text-white">
                     <RelatedIcon size={20} strokeWidth={1.9} aria-hidden="true" />

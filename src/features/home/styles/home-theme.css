@@ -67,7 +67,6 @@
     color 280ms ease,
     background-color 280ms ease,
     border-color 280ms ease,
-    box-shadow 280ms ease,
     transform 280ms ease;
 }
 
@@ -75,10 +74,6 @@
 .homepage-motion #home {
   min-height: auto;
   background: var(--lux-black) !important;
-}
-
-.homepage-motion #home [class*="shadow"] {
-  box-shadow: none !important;
 }
 
 .homepage-motion #home h1 {
@@ -151,7 +146,7 @@
 .homepage-motion #tech-tools .tt-stat {
   background: #0d0d0d !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3) !important;
+ 
 }
 
 .homepage-motion #tech-tools .tt-stat-value {
@@ -328,7 +323,7 @@
   border-radius: 999px;
   background: #ffc50a;
   color: #141414;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+ 
   transition:
     transform 300ms ease,
     scale 300ms ease,
@@ -355,12 +350,6 @@
 
 .homepage-motion #testimonials .tm-rating-stars {
   color: #ffc50a;
-}
-
-.homepage-motion #testimonials .tm-score {
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.35),
-    0 0 30px rgba(255, 197, 10, 0.06);
 }
 
 .homepage-motion #testimonials .tm-progress-track {
@@ -418,12 +407,6 @@
   color: #ffc50a;
   margin-right: 0.2em;
   vertical-align: -0.12em;
-}
-
-.homepage-motion #testimonials .tm-frame {
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .homepage-motion #testimonials .tm-tick {
@@ -522,7 +505,7 @@
   background: var(--lux-gold) !important;
   border-color: var(--lux-gold) !important;
   color: var(--lux-black) !important;
-  box-shadow: 0 14px 34px rgba(217, 184, 95, 0.10) !important;
+ 
   text-transform: uppercase;
   letter-spacing: 0.10em;
 }
@@ -544,7 +527,7 @@
 .homepage-motion #home a[href="/contact"] {
   background: var(--lux-gold) !important;
   color: var(--lux-black) !important;
-  box-shadow: 0 14px 34px rgba(217, 184, 95, 0.16) !important;
+ 
 }
 
 .homepage-motion #home a[href="/portfolio"] {
@@ -568,7 +551,7 @@
   border-radius: 4px !important;
   background: rgba(16, 34, 55, 0.92) !important;
   border-color: var(--lux-border) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32) !important;
+ 
 }
 
 /* Shared editorial section rhythm */
@@ -617,13 +600,12 @@
   border: 1px solid var(--lux-border) !important;
   border-radius: 1.25rem !important;
   background: var(--lux-card) !important;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.24) !important;
+ 
   transition:
     width 700ms cubic-bezier(0.22, 1, 0.36, 1),
     flex 700ms cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 220ms ease,
     border-color 280ms ease,
-    box-shadow 280ms ease,
     transform 280ms ease;
 }
 
@@ -693,15 +675,7 @@
   font-family: "Oswald", sans-serif !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em !important;
-  box-shadow:
-    0 0 0 5px rgba(255, 197, 10, 0.14),
-    0 10px 24px rgba(255, 197, 10, 0.22) !important;
-}
-
-.homepage-motion #services .service-arrow-btn {
-  box-shadow:
-    0 10px 24px rgba(255, 197, 10, 0.22),
-    0 0 0 1px rgba(255, 197, 10, 0.15) !important;
+ 
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -867,13 +841,6 @@
   border-right: 1.5px solid rgba(255, 197, 10, 0.7);
 }
 
-/* Process reel frame */
-.homepage-motion #process .wp-reel {
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
 .homepage-motion #process .wp-step {
   transition: background-color 280ms ease;
 }
@@ -956,12 +923,11 @@
   border-radius: 1.25rem !important;
   background: #0d0d0d !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: none !important;
+ 
   overflow: hidden;
   transition:
     border-color 0.28s ease,
-    background-color 0.28s ease,
-    box-shadow 0.28s ease;
+    background-color 0.28s ease;
 }
 
 .homepage-motion #faq .faq-accordion-item::before {
@@ -1018,7 +984,7 @@
   border-radius: 9999px !important;
   background: #0d0d0d !important;
   color: #ffc50a !important;
-  box-shadow: none !important;
+ 
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -1053,9 +1019,7 @@
   background: #0d0d0d !important;
   border: 1px solid rgba(255, 197, 10, 0.3) !important;
   color: rgba(245, 242, 234, 0.75) !important;
-  box-shadow:
-    0 10px 34px rgba(0, 0, 0, 0.4),
-    0 0 24px rgba(255, 197, 10, 0.06) !important;
+ 
 }
 
 .homepage-motion #faq .faq-cta-pill a,
@@ -1135,9 +1099,7 @@
   background: #0d0d0d !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   border-radius: 1.5rem !important;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 197, 10, 0.3) !important;
+ 
 }
 
 .homepage-motion #contact .contact-form-label {
@@ -1180,8 +1142,8 @@
 .homepage-motion #contact textarea:focus,
 .homepage-motion #contact .contact-country-trigger:focus-visible,
 .homepage-motion #contact button[aria-haspopup="listbox"]:focus-visible {
-  outline: none !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #ffc50a 40%, transparent) !important;
+  outline: 3px solid color-mix(in srgb, #ffc50a 40%, transparent) !important;
+  outline-offset: 1px;
   border-color: #ffc50a !important;
 }
 
@@ -1203,7 +1165,7 @@
   font-weight: 600 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  box-shadow: none !important;
+ 
 }
 
 .homepage-motion .contact-form-action:not(:disabled):hover {
@@ -1304,7 +1266,7 @@
   background: #222222 !important;
   border: 1px solid color-mix(in srgb, #ffffff 14%, transparent) !important;
   border-radius: 0.75rem !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important;
+ 
 }
 
 .contact-select-menu input {
@@ -1354,10 +1316,6 @@
   opacity: 0.72;
 }
 
-.homepage-motion [class*="shadow"] {
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28) !important;
-}
-
 .homepage-motion #home .contact-action-match,
 .homepage-motion #tech-tools .contact-action-match {
   min-height: 650px !important;
@@ -1371,7 +1329,7 @@
   font-weight: 600 !important;
   letter-spacing: normal !important;
   text-transform: none !important;
-  box-shadow: none !important;
+ 
   transition:
     transform 300ms,
     background-color 300ms,
@@ -1400,7 +1358,7 @@
 .homepage-motion [class*="card"]:not(#services article):not(.text-service-desc-card):not([class*="testimonial-card"]):not([class*="tech-card"]):not(.fwp-card):not([class*="fwp-card"]):hover {
   transform: translateY(-6px);
   border-color: rgba(217, 184, 95, 0.48) !important;
-  box-shadow: 0 30px 74px rgba(0, 0, 0, 0.42) !important;
+ 
 }
 
 .homepage-motion #testimonials .testimonial-card:hover,
@@ -1658,3 +1616,22 @@
   }
 }
 
+
+/* FAQ page answers — Edu hand font (scoped to the /faq section only).
+   The .main-layout-home main prefix is required to beat the cinematic
+   theme's !important color/font remaps on this route. */
+.main-layout-home main .faq-edu-answers .fq-answer {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+/* FAQ page questions — lighter weight (scoped to the /faq section only). */
+.main-layout-home main .faq-edu-answers .fq-question {
+  font-weight: 400 !important;
+}
+
+/* FAQ page question numbers — gold accent (scoped to the /faq section only). */
+.main-layout-home main .faq-edu-answers .fq-index {
+  color: #ffc50a !important;
+}
