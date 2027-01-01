@@ -176,8 +176,8 @@ export function AppSelect({
           }}
           className={`overflow-y-auto overscroll-contain rounded-xl p-1.5 ${
             menuTheme === "dark"
-              ? "border border-white/10 bg-[#141414] shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
-              : "border border-[#E1EAF6] bg-white shadow-[0_18px_48px_rgba(16,43,80,0.16)]"
+              ? "border border-white/10 bg-[#141414] "
+              : "border border-[#E1EAF6] bg-white "
           } ${menuClassName}`}
         >
           {options.map((option, index) => {

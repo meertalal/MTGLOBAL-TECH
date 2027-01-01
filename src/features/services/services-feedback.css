@@ -23,7 +23,7 @@
   font-weight: 600 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.04em !important;
-  box-shadow: none !important;
+ 
 }
 
 #client-feedback .contact-form-action:not(:disabled):hover {

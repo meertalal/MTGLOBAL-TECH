@@ -19,4 +19,9 @@ final class ServiceController
     {
         return Json::write($response, ['data' => $this->services->publicList()]);
     }
+
+    public function home(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    {
+        return Json::write($response, ['data' => $this->services->publicHomeList()]);
+    }
 }

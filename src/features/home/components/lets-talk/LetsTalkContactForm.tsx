@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactNode, SelectHTMLAttributes } from "react";
-import { useLocation } from "react-router-dom";
+
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { AppSelect } from "../../../../components/ui/AppSelect";
 import { optionsFromNodes } from "../../../../components/ui/selectOptions";
@@ -56,15 +56,13 @@ export default function LetsTalkContactForm() {
     selectPhoneCountry,
     handleSubmit,
   } = useProjectStartForm();
-  const isContactPage =
-    useLocation().pathname.replace(/\/+$/, "") === "/contact";
 
   return (
     <form
       id="contact-form"
       onSubmit={handleSubmit}
       noValidate
-      className="contact-form-surface h-full rounded-[1.5rem] border border-white/10 bg-[#222222] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.35)] max-[420px]:p-4 sm:p-7 lg:p-8"
+      className="contact-form-surface h-full rounded-[1.5rem] border border-white/10 bg-[#222222] p-6  max-[420px]:p-4 sm:p-7 lg:p-8"
       aria-label="Contact form"
     >
       <div className="grid grid-cols-1 gap-x-5 gap-y-3 min-[480px]:grid-cols-2">
@@ -232,7 +230,7 @@ export default function LetsTalkContactForm() {
           </>
         ) : (
           <>
-            {isContactPage ? "Send Message" : "Send message"}
+            Send message
             <ArrowRight
               size={16}
               className="h-[26px] w-[26px] rounded-full bg-[#141414] p-1.5 text-white transition group-hover:translate-x-0.5"

@@ -15,6 +15,8 @@ type CtaButtonProps = {
   radiusClass?: string;
   /** "sm" = compact navbar pill, "md" = contact-form submit button size. */
   size?: "sm" | "md";
+  /** Render a plain anchor (mailto:, tel:, external URLs) instead of a router link. */
+  external?: boolean;
   onClick?: () => void;
 };
 
@@ -25,24 +27,22 @@ export default function CtaButton({
   className,
   radiusClass = "rounded-full",
   size = "sm",
+  external = false,
   onClick,
 }: CtaButtonProps) {
   const isMd = size === "md";
+  const classNames = [
+    navCtaPillClass,
+    isMd ? navCtaSizeMdClass : navCtaSizeSmClass,
+    radiusClass,
+    "group",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-  return (
-    <Link
-      to={href}
-      onClick={onClick}
-      className={[
-        navCtaPillClass,
-        isMd ? navCtaSizeMdClass : navCtaSizeSmClass,
-        radiusClass,
-        "group",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
+  const content = (
+    <>
       {label}
       {isMd ? (
         <ArrowRight
@@ -55,6 +55,20 @@ export default function CtaButton({
           <ArrowRight size={13} strokeWidth={2.5} />
         </span>
       )}
+    </>
+  );
+
+  if (external) {
+    return (
+      <a href={href} onClick={onClick} className={classNames}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={href} onClick={onClick} className={classNames}>
+      {content}
     </Link>
   );
 }

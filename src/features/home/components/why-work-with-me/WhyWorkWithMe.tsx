@@ -99,7 +99,7 @@ export default function WhyWorkWithMe() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="ww-marquee-band relative mt-12 overflow-hidden rounded-2xl border border-[#ffc50a]/20 bg-[#0d0d0d] shadow-[0_0_80px_rgba(255,197,10,0.06)] lg:mt-14">
+          <div className="ww-marquee-band relative mt-12 overflow-hidden rounded-2xl border border-[#ffc50a]/20 bg-[#0d0d0d]  lg:mt-14">
             <span aria-hidden="true" className="cine-tick cine-tick--tl" />
             <span aria-hidden="true" className="cine-tick cine-tick--tr" />
             <span aria-hidden="true" className="cine-tick cine-tick--bl" />

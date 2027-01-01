@@ -33,7 +33,7 @@ function TrackStep({
         </span>
         <span className="relative mt-2 grid h-14 w-14 place-items-center">
           <span aria-hidden="true" className="pc-node-ring" />
-          <span className="grid h-14 w-14 place-items-center rounded-full border border-[#ffc50a]/40 bg-[#101014] text-[#ffc50a] shadow-[0_0_0_6px_#0d0d0d] transition-all duration-300 group-hover:scale-110 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414] group-hover:shadow-[0_0_0_6px_rgba(255,197,10,0.15),0_0_28px_rgba(255,197,10,0.35)]">
+          <span className="grid h-14 w-14 place-items-center rounded-full border border-[#ffc50a]/40 bg-[#101014] text-[#ffc50a]  transition-all duration-300 group-hover:scale-110 group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414] ">
             <Icon size={22} strokeWidth={1.9} aria-hidden="true" />
           </span>
         </span>

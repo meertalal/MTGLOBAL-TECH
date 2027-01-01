@@ -94,7 +94,7 @@ export default function AboutBeyondCode() {
               <span className="group inline-flex items-center gap-2.5">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 " />
                 </span>
                 <span className="hand-note text-sm text-white/80 transition-colors duration-300 group-hover:text-white">
                   {aboutBeyondCopy.availability}

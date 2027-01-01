@@ -47,7 +47,7 @@ export default function ThankYouPage() {
 
       <div className={innerContainerClass + " relative -translate-y-[36px] sm:-translate-y-[41px] lg:-translate-y-[46px] min-[1920px]:-translate-y-[50px] min-[2560px]:-translate-y-[54px]"}>
         <div className="mx-auto max-w-3xl text-center motion-safe:animate-page-reveal">
-          <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF2FF] to-[#DCE9FF] text-[#1670F5] shadow-[0_16px_40px_rgba(22,112,245,0.18)] ring-1 ring-[#D6E4F7]">
+          <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF2FF] to-[#DCE9FF] text-[#1670F5]  ring-1 ring-[#D6E4F7]">
             <CheckCircle2 size={32} strokeWidth={1.9} aria-hidden="true" />
           </span>
 
@@ -76,7 +76,7 @@ export default function ThankYouPage() {
             {nextSteps.map(({ id, title, description, Icon }, index) => (
               <li
                 key={id}
-                className="rounded-2xl border border-[#E1EAF6] bg-white p-5 text-left shadow-[0_10px_30px_rgba(15,48,91,0.06)]"
+                className="rounded-2xl border border-[#E1EAF6] bg-white p-5 text-left "
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5]">
@@ -98,7 +98,7 @@ export default function ThankYouPage() {
         </Reveal>
 
         <Reveal delay={200} className="mx-auto mt-10 max-w-3xl">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#DCE9FF] bg-white px-5 py-5 text-center shadow-[0_10px_28px_rgba(15,48,91,0.05)] sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#DCE9FF] bg-white px-5 py-5 text-center  sm:flex-row sm:text-left">
             <div>
               <p className="font-montserrat text-sm font-bold text-[#10234B]">
                 Need to add something?

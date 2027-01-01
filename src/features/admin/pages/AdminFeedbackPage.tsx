@@ -415,7 +415,7 @@ export default function AdminFeedbackPage() {
             disabled={loading}
             aria-label="Refresh feedback"
             title="Refresh feedback"
-            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] disabled:opacity-50"
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8]  transition hover:-translate-y-0.5 hover:border-[#B8D3F6] disabled:opacity-50"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
@@ -485,7 +485,7 @@ export default function AdminFeedbackPage() {
       />
 
       {selectedIds.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#D1E2FF] bg-[#EAF2FF]/80 px-4 py-3 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#D1E2FF] bg-[#EAF2FF]/80 px-4 py-3 ">
           <span className="mr-1 font-inter text-sm font-bold text-[#10234B]">{selectedIds.size} selected</span>
           <button type="button" onClick={() => void bulkModerate("approved")} disabled={bulkWorking} className="rounded-full bg-[#102B50] px-4 py-1.5 font-inter text-xs font-semibold text-white transition hover:bg-[#2878D8] disabled:opacity-50">Approve</button>
           <button type="button" onClick={() => void bulkModerate("rejected")} disabled={bulkWorking} className="rounded-lg bg-rose-600 px-3 py-1.5 font-inter text-xs font-bold text-white transition hover:bg-rose-700 disabled:opacity-50">Reject</button>
@@ -544,7 +544,7 @@ export default function AdminFeedbackPage() {
               onClick={() => setPageNumber(pageNumber)}
               className={`h-9 min-w-9 rounded-xl px-2 font-inter text-sm font-bold transition ${
                 pageNumber === page
-                  ? "bg-[#102B50] text-white shadow-sm"
+                  ? "bg-[#102B50] text-white "
                   : "text-[#344968] hover:bg-[#F6FAFF]"
               }`}
             >

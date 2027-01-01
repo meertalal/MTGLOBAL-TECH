@@ -30,6 +30,30 @@ final class ServiceCatalogService
     }
 
     /**
+     * Published services flagged to appear on the home page accordion.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function publicHomeList(): array
+    {
+        $services = array_values(array_filter(
+            $this->services->all(true),
+            static fn (Service $service): bool => $service->isShowOnHome(),
+        ));
+
+        usort(
+            $services,
+            static fn (Service $a, Service $b): int =>
+                ($a->getHomeOrder() ?? $a->getSortOrder()) <=> ($b->getHomeOrder() ?? $b->getSortOrder()),
+        );
+
+        return array_map(
+            static fn (Service $service): array => $service->toArray(),
+            $services,
+        );
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     public function adminList(): array

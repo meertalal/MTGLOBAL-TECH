@@ -39,17 +39,17 @@
   border-color: var(--yellow);
 }
 
-/* Cinematic navbar pill: gold top hairline + soft glow (sections style). */
-.navbar-pill {
-  box-shadow:
-    0 18px 50px rgba(0, 0, 0, 0.5),
-    0 0 34px rgba(255, 197, 10, 0.07),
-    inset 0 1px 0 rgba(255, 197, 10, 0.35);
-}
-
 .pb-text-muted-on-dark {
   color: color-mix(in srgb, var(--white) 78%, transparent);
 }
+
+/* Blog search submit: cinematic-theme keeps .text-[#141414] dark with
+   !important on every state and loads later, so this needs higher
+   specificity plus !important to win the hover state. */
+.main-layout-home main .blog-search-submit:hover {
+  color: #ffffff !important;
+}
+
 @import "tailwindcss";
 
 @theme {
@@ -345,4 +345,27 @@ body {
     line-height: 1.6 !important;
     max-width: 620px !important;
   }
+}
+
+/* ===== Flat theme: shadows disabled project-wide ===== */
+*, *::before, *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Tailwind drop-shadow filter utilities */
+[class*="drop-shadow"] {
+  filter: none !important;
+}
+
+/* Decorative rings were rendered with box-shadow; draw them as outlines instead. */
+:is([class^="ring"], [class*=" ring"]) {
+  outline: 1px solid var(--tw-ring-color, currentColor);
+  outline-offset: -1px;
+}
+
+/* Focus rings (box-shadow based) -> simple outline */
+:is([class*="ring-"]):focus {
+  outline: 2px solid var(--tw-ring-color, #ffc50a);
+  outline-offset: 2px;
 }

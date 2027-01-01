@@ -30,48 +30,6 @@ export const contactActions = [
   { id: "inquiry", title: "Project Inquiry", Icon: FileQuestion, href: "#contact-form" },
 ];
 
-/** FAQ section copy + items for the contact page (contact-only). */
-export const contactFaqCopy = {
-  eyebrow: "Frequently Asked Questions",
-  title: "Have Questions? We've Got Answers",
-  description:
-    "Find quick answers to common questions about our services, process, and collaboration.",
-  promoDescription: "Something else on your mind? Just ask.",
-  ctaLabel: "Let's Talk",
-  ctaHref: "#contact",
-} as const;
-
-export const contactSectionFaqs = [
-  {
-    id: "start",
-    question: "How do we start?",
-    answer:
-      "Fill in the form or book a call. We'll ask what you need and what your budget is.",
-  },
-  {
-    id: "abroad",
-    question: "Do you work with clients abroad?",
-    answer: "Yes. We just agree on a time that works for both sides.",
-  },
-  {
-    id: "after-launch",
-    question: "What happens after launch?",
-    answer: "We can handle fixes, updates and new features.",
-  },
-  {
-    id: "existing",
-    question: "Can you work on our existing project?",
-    answer:
-      "Usually, yes. We'll look at the code first and tell you honestly what we find.",
-  },
-  {
-    id: "timeline",
-    question: "How long will it take?",
-    answer:
-      "A small website is much quicker than a full app. We'll give you a date once we know the scope.",
-  },
-] as const;
-
 export const faqs = [
   {
     id: "start",

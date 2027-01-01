@@ -70,7 +70,7 @@ export default function MobileMenu({
           "fixed left-1/2 top-[92px] z-[1000] -translate-x-1/2",
           "w-[min(92%,640px)] max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain",
           "rounded-[24px] bg-[var(--dark-gray)] pb-nav-border navbar-pill p-4",
-          "shadow-[0_24px_60px_rgba(0,0,0,0.45)]",
+          "",
           "origin-top transition-[opacity,transform,visibility] duration-300 ease-out",
           open
             ? "visible translate-y-0 scale-y-100 opacity-100"

@@ -7,7 +7,7 @@ import type { AdminFeedback } from "../../api/feedback";
 import { initials } from "./feedback.utils";
 
 export const feedbackCardClass =
-  "rounded-2xl border border-[#E1EAF6] bg-white shadow-[0_12px_30px_rgba(16,43,80,0.06)]";
+  "rounded-2xl border border-[#E1EAF6] bg-white ";
 
 export const feedbackFieldClass =
   "w-full min-h-11 rounded-xl border border-[#E1EAF6] bg-[#F7FAFF] px-3.5 py-2.5 font-inter text-base text-[#102B50] outline-none transition placeholder:text-[#94A3B8] hover:border-[#B8D3F6] focus:border-[#2878D8] focus:bg-white focus:ring-4 focus:ring-[#2878D8]/10 sm:text-sm";
@@ -16,10 +16,10 @@ export const feedbackLabelClass =
   "mb-1.5 block font-inter text-sm font-semibold text-[#526987]";
 
 export const feedbackPrimaryButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white  transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
 
 export const feedbackSecondaryButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-6 font-inter text-sm font-semibold text-[#102B50] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-6 font-inter text-sm font-semibold text-[#102B50]  transition hover:-translate-y-0.5 hover:border-[#B8D3F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
 
 /** Circular author avatar styled to match Country Market badges. */
 export function FeedbackAvatar({ item, large = false }: { item: Pick<AdminFeedback, "author" | "avatar">; large?: boolean }) {
@@ -27,7 +27,7 @@ export function FeedbackAvatar({ item, large = false }: { item: Pick<AdminFeedba
   const sizeClass = large ? "h-12 w-12 text-sm" : "h-9 w-9 text-xs";
 
   return (
-    <span className={`relative inline-flex shrink-0 ${sizeClass} items-center justify-center overflow-hidden rounded-full border border-[#E1EAF6] bg-[#EAF2FF] font-sora font-bold text-[#2878D8] shadow-sm`}>
+    <span className={`relative inline-flex shrink-0 ${sizeClass} items-center justify-center overflow-hidden rounded-full border border-[#E1EAF6] bg-[#EAF2FF] font-sora font-bold text-[#2878D8] `}>
       {(!item.avatar || failed) && <span aria-hidden="true">{initials(item.author)}</span>}
       {item.avatar && !failed && (
         <img
@@ -77,7 +77,7 @@ export function FeedbackMetricCard({
   badge?: ReactNode;
 }) {
   return (
-    <article className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white p-4 shadow-[0_12px_30px_rgba(16,43,80,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(16,43,80,0.1)] sm:p-5">
+    <article className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white p-4  transition hover:-translate-y-0.5  sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D7E3F2] ${tone}`}>
           {icon}

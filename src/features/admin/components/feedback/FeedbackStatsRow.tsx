@@ -52,7 +52,7 @@ export function FeedbackStatsRow({
         tone="bg-[#EAF2FF] text-[#2878D8]"
         icon={<Check size={20} strokeWidth={2.75} />}
       />
-      <article className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#D2E2F8] bg-white p-4 shadow-[0_12px_30px_rgba(9,47,88,0.055)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(9,47,88,0.11)] sm:p-5">
+      <article className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#D2E2F8] bg-white p-4  transition hover:-translate-y-0.5  sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D7E3F2] bg-[#EAF2FF] text-[#2878D8]">
             <Quote size={20} />
@@ -78,7 +78,7 @@ export function FeedbackStatsRow({
             type="button"
             onClick={onConvert}
             disabled={!canConvert || converting}
-            className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full bg-[#102B50] px-3 py-1.5 font-inter text-xs font-semibold text-white shadow-sm transition hover:bg-[#2878D8] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+            className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full bg-[#102B50] px-3 py-1.5 font-inter text-xs font-semibold text-white  transition hover:bg-[#2878D8] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 "
           >
             {converting ? "Converting…" : alreadyConvertedId ? `Created #${alreadyConvertedId}` : "Convert selected"}
           </button>

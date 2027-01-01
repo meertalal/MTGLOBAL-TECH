@@ -62,9 +62,7 @@
     #242b42 58%,
     #1a2032 100%
   );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 calc(2 * var(--u)) calc(7 * var(--u)) rgba(24, 30, 48, 0.18);
+ 
   color: #fff;
   font-size: calc(9 * var(--u));
   font-weight: 700;
@@ -72,15 +70,12 @@
   letter-spacing: -0.04em;
   text-decoration: none;
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.3s ease;
 }
 
 .fiveu-logo:hover {
   transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(24, 30, 48, 0.24);
+ 
 }
 
 .fiveu-nav__links {
@@ -180,9 +175,7 @@
   padding: 0 calc(14 * var(--u));
   border-radius: 999px;
   background: #fff;
-  box-shadow:
-    0 calc(2 * var(--u)) calc(9 * var(--u)) rgba(35, 30, 25, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+ 
   color: #1b1917;
   font-size: calc(8.5 * var(--u));
   font-weight: 600;
@@ -193,16 +186,13 @@
   white-space: nowrap;
   transition:
     transform 0.3s ease,
-    box-shadow 0.3s ease,
     background-color 0.3s ease;
 }
 
 .fiveu-demo:hover {
   transform: translateY(-1px);
   background: #fffdfb;
-  box-shadow:
-    0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(35, 30, 25, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+ 
 }
 
 /* -------------------------------------------------------------------------- */
@@ -233,7 +223,7 @@
   padding: calc(5 * var(--u)) calc(9 * var(--u));
   border-radius: 999px;
   background: var(--fiveu-peach);
-  box-shadow: inset 0 0 0 1px rgba(178, 109, 76, 0.06);
+ 
   color: #b26d4c;
   font-size: calc(7.5 * var(--u));
   font-weight: 600;
@@ -272,8 +262,7 @@
   padding: 0 calc(16 * var(--u));
   border-radius: calc(4 * var(--u));
   background: var(--fiveu-orange);
-  box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u))
-    rgba(222, 90, 51, 0.16);
+ 
   color: #fff;
   font-size: calc(8.5 * var(--u));
   font-weight: 600;
@@ -283,15 +272,13 @@
   text-transform: uppercase;
   transition:
     transform 0.3s ease,
-    box-shadow 0.3s ease,
     background-color 0.3s ease;
 }
 
 .fiveu-cta:hover {
   transform: translateY(-1px);
   background: #c94b28;
-  box-shadow: 0 calc(7 * var(--u)) calc(16 * var(--u))
-    rgba(222, 90, 51, 0.22);
+ 
 }
 
 .fiveu-team {
@@ -318,9 +305,7 @@
   padding: calc(12 * var(--u));
   border-radius: calc(9 * var(--u));
   background: #fff;
-  box-shadow:
-    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(42, 36, 30, 0.08),
-    0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(42, 36, 30, 0.04);
+ 
 }
 
 .fiveu-salesbot__title {
@@ -448,9 +433,7 @@
     #3a4569 52%,
     #2a3350 100%
   );
-  box-shadow:
-    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.22),
-    0 calc(9 * var(--u)) calc(20 * var(--u)) rgba(30, 36, 58, 0.18);
+ 
   animation: fiveu-icon-drift 8s ease-in-out infinite;
 }
 
@@ -501,10 +484,7 @@
     #232838 58%,
     #171b27 100%
   );
-  box-shadow:
-    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.14),
-    0 0 0 calc(10 * var(--u)) rgba(207, 212, 234, 0.32),
-    0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(34, 40, 56, 0.22);
+ 
   animation-delay: -5.1s;
   animation-duration: 10s;
 }
@@ -830,13 +810,6 @@
     top: 84%;
     width: 48px;
     height: 48px;
-  }
-
-  .fiveu-icon--analytics .fiveu-icon__float {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 0 0 7px rgba(207, 212, 234, 0.32),
-      0 8px 18px rgba(34, 40, 56, 0.22);
   }
 
   .fiveu-stats {

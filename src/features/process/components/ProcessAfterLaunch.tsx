@@ -62,7 +62,7 @@ function OrbitBadge({
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <div
-        className="absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#101014] text-white shadow-[0_18px_44px_rgba(0,0,0,0.5)]"
+        className="absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#101014] text-white "
         style={{ width: circle, height: circle }}
       >
         <span

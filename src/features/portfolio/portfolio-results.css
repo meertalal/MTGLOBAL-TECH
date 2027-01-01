@@ -194,15 +194,14 @@
   transition:
     background-color 0.35s ease,
     color 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    border-color 0.35s ease;
 }
 
 .pr-stat:hover .pr-stat-icon {
   background: #ffc50a;
   border-color: #ffc50a;
   color: #141414;
-  box-shadow: 0 0 22px rgba(255, 197, 10, 0.35);
+ 
 }
 
 .pr-stat-body {

@@ -563,7 +563,7 @@ export default function AdminPricingPage() {
                 role="tab"
                 aria-selected={activeTab === type}
                 onClick={() => changeCategory(path)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-inter text-xs font-semibold transition sm:px-4 sm:text-sm ${activeTab === type ? "bg-[#102B50] text-white shadow-sm" : "text-[#64748B] hover:text-[#2878D8]"}`}
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3 font-inter text-xs font-semibold transition sm:px-4 sm:text-sm ${activeTab === type ? "bg-[#102B50] text-white " : "text-[#64748B] hover:text-[#2878D8]"}`}
               >
                 {type === "website" ? <Globe2 size={15} /> : <Clock3 size={15} />}
                 {label}
@@ -582,7 +582,7 @@ export default function AdminPricingPage() {
           <AdminSelect surface="toolbar" label="Filter by status" value={status} onChange={(value) => { setStatus(value as StatusFilter); setPage(1); setSelectedIds(new Set()); }} className="w-[150px]" options={[{ value: "all", label: "All status" }, { value: "published", label: "Published" }, { value: "draft", label: "Draft" }, { value: "active", label: "Active" }, { value: "inactive", label: "Inactive" }]} />
           <AdminSelect surface="toolbar" label="Filter by badge" value={badgeFilter} onChange={(value) => { setBadgeFilter(value); setPage(1); setSelectedIds(new Set()); }} className="w-[150px]" options={[{ value: "all", label: "All badges" }, { value: "with", label: "Has badge" }, { value: "without", label: "No badge" }]} />
           <AdminSelect surface="toolbar" label="Sort pricing plans" value={sortKey} onChange={(value) => setSortKey(value as SortKey)} className="w-[170px]" options={[{ value: "name", label: "Sort: name" }, { value: "price", label: "Sort: price" }, { value: "features", label: "Sort: features" }, { value: "updated", label: "Sort: updated" }]} />
-          <button type="button" onClick={() => setAscending((current) => !current)} aria-label={ascending ? "Sort descending" : "Sort ascending"} className="inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8] shadow-[0_8px_24px_rgba(15,48,91,0.06)] hover:border-[#B8D3F6]">
+          <button type="button" onClick={() => setAscending((current) => !current)} aria-label={ascending ? "Sort descending" : "Sort ascending"} className="inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8]  hover:border-[#B8D3F6]">
             {ascending ? <ArrowUp size={15} /> : <ArrowDown size={15} />}
           </button>
         </div>
@@ -669,7 +669,7 @@ export default function AdminPricingPage() {
       {openMenu && selectedMenuPlan && createPortal(
         <>
           <button type="button" aria-label="Close pricing plan actions" className="fixed inset-0 z-[60] cursor-default" onClick={() => setOpenMenu(null)} />
-          <div role="menu" aria-label={`Actions for ${selectedMenuPlan.name}`} className="fixed z-[70] w-44 rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_16px_44px_rgba(9,47,88,0.18)]" style={{ top: openMenu.top, left: openMenu.left }}>
+          <div role="menu" aria-label={`Actions for ${selectedMenuPlan.name}`} className="fixed z-[70] w-44 rounded-xl border border-[#E1EAF6] bg-white p-1.5 " style={{ top: openMenu.top, left: openMenu.left }}>
             <button type="button" role="menuitem" onClick={() => { setPreviewPlan(selectedMenuPlan); setOpenMenu(null); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-[#344968] hover:bg-[#F6FAFF]"><Eye size={14} />View details</button>
             <button type="button" role="menuitem" onClick={() => openEdit(selectedMenuPlan)} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-[#344968] hover:bg-[#F6FAFF]"><FileEdit size={14} />Edit plan</button>
             <button type="button" role="menuitem" onClick={() => duplicatePlan(selectedMenuPlan)} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-[#344968] hover:bg-[#F6FAFF]"><Copy size={14} />Duplicate</button>
@@ -684,7 +684,7 @@ export default function AdminPricingPage() {
       {formOpen && createPortal(
         <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#102B50]/55 p-3 backdrop-blur-sm sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) setFormOpen(false); }}>
           <div className="flex min-h-full items-center justify-center">
-          <section role="dialog" aria-modal="true" aria-labelledby="pricing-plan-form-title" className="my-auto w-full max-w-4xl rounded-3xl border border-[#E1EAF6] bg-white shadow-2xl">
+          <section role="dialog" aria-modal="true" aria-labelledby="pricing-plan-form-title" className="my-auto w-full max-w-4xl rounded-3xl border border-[#E1EAF6] bg-white ">
             <div className="flex items-center justify-between border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
               <div>
                 <h2 id="pricing-plan-form-title" className="font-sora text-lg font-bold text-[#102B50]">{editingId === null ? "Add pricing plan" : "Edit pricing plan"}</h2>
@@ -766,7 +766,7 @@ export default function AdminPricingPage() {
 
       {previewPlan && createPortal(
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#102B50]/55 p-4 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreviewPlan(null); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="pricing-preview-title" className="w-full max-w-2xl rounded-3xl border border-[#E1EAF6] bg-white p-5 shadow-2xl">
+          <section role="dialog" aria-modal="true" aria-labelledby="pricing-preview-title" className="w-full max-w-2xl rounded-3xl border border-[#E1EAF6] bg-white p-5 ">
             <div className="mb-4 flex items-center justify-between">
               <div><h2 id="pricing-preview-title" className="font-sora text-base font-bold text-[#102B50]">Pricing plan details</h2><p className="mt-0.5 font-inter text-xs text-[#71819A]">Public card preview and saved plan information.</p></div>
               <button type="button" aria-label="Close preview" onClick={() => setPreviewPlan(null)} className="rounded-xl p-2 text-[#71819A] hover:bg-[#F1F6FD]"><X size={18} /></button>

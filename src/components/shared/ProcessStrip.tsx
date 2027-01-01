@@ -44,7 +44,7 @@ export default function ProcessStrip({
                 key={step.id}
                 className="relative flex min-w-0"
               >
-                <article className="flex h-full w-full flex-col items-center rounded-2xl border border-slate-100 bg-white px-4 py-6 text-center shadow-[0_8px_28px_rgba(15,48,91,0.05)] transition hover:-translate-y-1 hover:border-[#D6E4F7] hover:shadow-[0_16px_36px_rgba(37,99,235,0.1)]">
+                <article className="flex h-full w-full flex-col items-center rounded-2xl border border-slate-100 bg-white px-4 py-6 text-center  transition hover:-translate-y-1 hover:border-[#D6E4F7] ">
                   <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5] ring-4 ring-white">
                     <Icon size={24} aria-hidden="true" />
                     <span className="absolute -right-1 -top-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#092F58] font-montserrat text-[10px] font-bold text-white">
@@ -65,7 +65,7 @@ export default function ProcessStrip({
                 {index < processSteps.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute -right-[22px] top-[26px] z-10 hidden h-7 w-7 items-center justify-center rounded-full border border-[#D6E4F7] bg-white text-[#1670F5] shadow-sm lg:flex"
+                    className="absolute -right-[22px] top-[26px] z-10 hidden h-7 w-7 items-center justify-center rounded-full border border-[#D6E4F7] bg-white text-[#1670F5]  lg:flex"
                   >
                     <ArrowRight size={13} />
                   </span>

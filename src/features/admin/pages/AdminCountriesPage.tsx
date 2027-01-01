@@ -40,7 +40,7 @@ const regionDefaults = countryMarketRegions;
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const fullUsdFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const homePrimaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+const homePrimaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white  transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
 
 function canonicalName(name: string) {
   const normalized = name.trim().toLowerCase();
@@ -71,7 +71,7 @@ function StatCard({ label, value, detail, Icon, iconClass }: {
   iconClass: string;
 }) {
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white p-4 shadow-[0_12px_30px_rgba(9,47,88,0.055)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(9,47,88,0.11)] sm:p-5">
+    <article className="group relative overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white p-4  transition hover:-translate-y-0.5  sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D7E3F2] ${iconClass}`}><Icon size={20}/></span>
         <span className="h-2 w-2 rounded-full bg-[#2878D8] ring-4 ring-[#EAF2FF]"/>
@@ -131,7 +131,7 @@ function RegionFilterDropdown({ regions, countries, selectedRegion, onChange }: 
         onClick={() => selectRegion(region)}
         className={`flex min-h-[58px] w-full items-center gap-3 rounded-xl border px-3 text-left transition ${
           active
-            ? "border-[#B8D5FA] bg-[#EAF2FF] text-[#102B50] shadow-sm"
+            ? "border-[#B8D5FA] bg-[#EAF2FF] text-[#102B50] "
             : "border-transparent bg-white text-[#344968] hover:border-[#E1EAF6] hover:bg-[#F7FAFF]"
         }`}
       >
@@ -155,7 +155,7 @@ function RegionFilterDropdown({ regions, countries, selectedRegion, onChange }: 
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((current) => !current)}
-        className={`flex min-h-[62px] w-full items-center gap-3 rounded-2xl border bg-white px-3.5 text-left shadow-sm transition hover:border-[#2878D8]/35 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2878D8]/10 ${open ? "border-[#2878D8]/40 ring-4 ring-[#2878D8]/10" : "border-[#E1EAF6]"}`}
+        className={`flex min-h-[62px] w-full items-center gap-3 rounded-2xl border bg-white px-3.5 text-left  transition hover:border-[#2878D8]/35  focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2878D8]/10 ${open ? "border-[#2878D8]/40 ring-4 ring-[#2878D8]/10" : "border-[#E1EAF6]"}`}
       >
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EAF2FF] text-[#2878D8]"><FiMapPin size={18}/></span>
         <span className="min-w-0 flex-1">
@@ -166,7 +166,7 @@ function RegionFilterDropdown({ regions, countries, selectedRegion, onChange }: 
         <FiChevronDown size={16} className={`shrink-0 text-[#71819A] transition-transform ${open ? "rotate-180" : ""}`}/>
       </button>
       {open && (
-        <div role="menu" aria-label="Market region options" className="absolute right-0 top-full z-40 mt-2 w-[min(90vw,540px)] rounded-2xl border border-[#E1EAF6] bg-white p-3 shadow-[0_20px_60px_rgba(9,47,88,0.18)] sm:p-4">
+        <div role="menu" aria-label="Market region options" className="absolute right-0 top-full z-40 mt-2 w-[min(90vw,540px)] rounded-2xl border border-[#E1EAF6] bg-white p-3  sm:p-4">
           <div className="mb-3 px-1">
             <p className="font-sora text-sm font-bold text-[#102B50]">Choose a region</p>
             <p className="mt-0.5 font-inter text-xs text-[#71819A]">Filter country markets by location.</p>
@@ -196,10 +196,10 @@ function CountryAnalyticsDialog({ country, onClose, onEdit }: { country: AdminCo
 
   return (
     <div className="fixed inset-0 z-[65] flex items-center justify-center bg-[#102B50]/55 p-4 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="market-analytics-title" className="w-full max-w-lg overflow-hidden rounded-3xl border border-[#E1EAF6] bg-white shadow-2xl">
+      <section role="dialog" aria-modal="true" aria-labelledby="market-analytics-title" className="w-full max-w-lg overflow-hidden rounded-3xl border border-[#E1EAF6] bg-white ">
         <div className="flex items-center justify-between border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            {country.flag_image && <img src={resolveImageUrl(country.flag_image, siteUrl)} alt="" className="h-10 w-10 rounded-full object-cover shadow-sm ring-1 ring-black/5"/>}
+            {country.flag_image && <img src={resolveImageUrl(country.flag_image, siteUrl)} alt="" className="h-10 w-10 rounded-full object-cover  ring-1 ring-black/5"/>}
             <div>
               <h2 id="market-analytics-title" className="font-sora text-lg font-bold text-[#102B50]">{canonicalName(country.name)}</h2>
               <p className="font-inter text-xs text-[#64748B]">{country.region} · {country.country_code || "Calling code not set"} · Market snapshot</p>
@@ -341,13 +341,13 @@ export default function AdminCountriesPage() {
           <p className="mt-4 max-w-2xl font-inter text-[15px] leading-7 text-[#64748B]">Manage and analyze your business performance across different countries.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex h-12 items-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-4 font-inter text-sm font-semibold text-[#102B50] shadow-[0_8px_24px_rgba(15,48,91,0.06)]">
+          <div className="inline-flex h-12 items-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-4 font-inter text-sm font-semibold text-[#102B50] ">
             <FiCalendar size={15} className="text-[#71819A]"/>
             <span>Current snapshot</span>
           </div>
           <div className="relative">
             {notificationsOpen && (
-              <div className="absolute right-0 top-full z-30 mt-2 w-[min(88vw,330px)] rounded-2xl border border-[#E1EAF6] bg-white p-4 shadow-2xl">
+              <div className="absolute right-0 top-full z-30 mt-2 w-[min(88vw,330px)] rounded-2xl border border-[#E1EAF6] bg-white p-4 ">
                 <div className="flex items-center justify-between">
                   <h2 className="font-sora text-sm font-bold text-[#102B50]">Market notifications</h2>
                   <button type="button" onClick={() => setNotificationsOpen(false)} aria-label="Close notifications" className="rounded-lg p-1 text-[#71819A] hover:bg-[#F1F6FD]"><FiX size={15}/></button>
@@ -364,12 +364,12 @@ export default function AdminCountriesPage() {
                 ) : <p className="mt-3 rounded-xl bg-slate-50 px-3 py-4 text-xs text-slate-500">You’re all caught up. No planned or paused markets need attention.</p>}
               </div>
             )}
-            <button type="button" onClick={() => setNotificationsOpen((open) => !open)} aria-label="Open market notifications" aria-expanded={notificationsOpen} className="relative inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6]">
+            <button type="button" onClick={() => setNotificationsOpen((open) => !open)} aria-label="Open market notifications" aria-expanded={notificationsOpen} className="relative inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8]  transition hover:-translate-y-0.5 hover:border-[#B8D3F6]">
               <FiBell size={17}/>
               {activityItems.length > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{activityItems.length}</span>}
             </button>
           </div>
-          <button type="button" onClick={() => void loadCountries()} disabled={loading} aria-label="Refresh country markets" className="inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] disabled:opacity-50"><FiRefreshCw size={16} className={loading ? "animate-spin" : ""}/></button>
+          <button type="button" onClick={() => void loadCountries()} disabled={loading} aria-label="Refresh country markets" className="inline-flex size-12 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8]  transition hover:-translate-y-0.5 hover:border-[#B8D3F6] disabled:opacity-50"><FiRefreshCw size={16} className={loading ? "animate-spin" : ""}/></button>
           <button type="button" onClick={openAdd} className={homePrimaryButtonClass}><FiPlus size={16}/>Add Country Market</button>
         </div>
       </div>
@@ -388,7 +388,7 @@ export default function AdminCountriesPage() {
 
       <CountryMarketWorldMap countries={countries}/>
 
-      <section aria-label="Filter markets by region" className="flex flex-col gap-4 rounded-2xl border border-[#E1EAF6] bg-[#F7FAFF] p-4 shadow-[0_12px_30px_rgba(9,47,88,0.05)] sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <section aria-label="Filter markets by region" className="flex flex-col gap-4 rounded-2xl border border-[#E1EAF6] bg-[#F7FAFF] p-4  sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div>
           <h2 className="font-sora text-sm font-bold text-[#102B50]">Browse by region</h2>
           <p className="mt-0.5 font-inter text-xs text-[#64748B]">Choose a region to focus the market list.</p>

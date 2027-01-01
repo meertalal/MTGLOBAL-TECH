@@ -271,7 +271,7 @@
 }
 
 /* ---------- Inputs / selects ---------- */
-.main-layout-home main :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
+.main-layout-home main :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(.blog-search-input) {
   background-color: #0d0d0d !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f5f2ea !important;
@@ -285,17 +285,6 @@
 .main-layout-home main article.bg-white,
 .main-layout-home main div.bg-white.rounded-2xl {
   border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* ---------- Shadows on light surfaces -> dark cinematic ---------- */
-.main-layout-home main
-  :is(
-    .shadow-\[0_8px_28px_rgba\(15\,48\,91\,0\.05\)\],
-    .shadow-\[0_16px_36px_rgba\(37\,99\,235\,0\.1\)\],
-    .shadow-\[0_8px_30px_rgba\(11\,45\,82\,0\.045\)\],
-    .shadow-\[0_8px_24px_rgba\(15\,48\,91\,0\.08\)\]
-  ) {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* ---------- Focus rings -> gold ---------- */

@@ -82,7 +82,7 @@ function TimelineRow({
             className="h-6 w-px shrink-0 bg-[#ffc50a]/25 sm:h-9"
           />
           <p
-            className="about-story-year font-oswald text-[44px] font-bold leading-none tracking-tight text-transparent transition-all duration-500 group-hover:text-[#ffc50a] group-hover:drop-shadow-[0_0_18px_rgba(255,197,10,0.35)] sm:text-[64px] lg:text-[68px]"
+            className="about-story-year font-oswald text-[44px] font-bold leading-none tracking-tight text-transparent transition-all duration-500 group-hover:text-[#ffc50a]  sm:text-[64px] lg:text-[68px]"
             style={{ WebkitTextStroke: "1.5px rgba(255,197,10,0.4)" }}
           >
             {item.year}
@@ -96,8 +96,8 @@ function TimelineRow({
             index % 2 === 0 ? "sm:-translate-x-5" : "sm:translate-x-5"
           } ${
             isToday
-              ? "border-[#ffc50a] bg-[#ffc50a] text-[#141414] shadow-[0_0_22px_rgba(255,197,10,0.45)]"
-              : "border-[#ffc50a]/40 bg-[#141414] text-[#ffc50a] group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414] group-hover:shadow-[0_0_20px_rgba(255,197,10,0.35)]"
+              ? "border-[#ffc50a] bg-[#ffc50a] text-[#141414] "
+              : "border-[#ffc50a]/40 bg-[#141414] text-[#ffc50a] group-hover:border-[#ffc50a] group-hover:bg-[#ffc50a] group-hover:text-[#141414] "
           }`}
         >
           <Icon size={17} strokeWidth={1.9} />

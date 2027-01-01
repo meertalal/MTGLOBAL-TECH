@@ -148,64 +148,6 @@ export function deleteService(token: string, id: number) {
   });
 }
 
-export type AdminHomeService = {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  image_alt: string;
-  link_url: string;
-  sort_order: number;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
-};
-
-export type HomeServiceInput = {
-  title: string;
-  description: string;
-  image: string;
-  image_alt: string;
-  link_url: string;
-  sort_order: number;
-  is_active: boolean;
-};
-
-export function listHomeServices(token: string) {
-  return apiRequest<{ data: AdminHomeService[] }>("/api/admin/home-services", { token });
-}
-
-export function createHomeService(token: string, input: HomeServiceInput) {
-  return apiRequest<{ data: AdminHomeService }>("/api/admin/home-services", {
-    method: "POST",
-    token,
-    body: input,
-  });
-}
-
-export function updateHomeService(token: string, id: number, input: HomeServiceInput) {
-  return apiRequest<{ data: AdminHomeService }>(`/api/admin/home-services/${id}`, {
-    method: "PATCH",
-    token,
-    body: input,
-  });
-}
-
-export function deleteHomeService(token: string, id: number) {
-  return apiRequest<{ message: string }>(`/api/admin/home-services/${id}`, {
-    method: "DELETE",
-    token,
-  });
-}
-
-export function reorderHomeServices(token: string, ids: number[]) {
-  return apiRequest<{ message: string }>("/api/admin/home-services/order", {
-    method: "PATCH",
-    token,
-    body: { ids },
-  });
-}
-
 export function listTestimonials(token: string) {
   return apiRequest<{ data: AdminTestimonial[] }>("/api/admin/testimonials", {
     token,
