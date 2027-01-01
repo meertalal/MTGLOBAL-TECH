@@ -46,9 +46,12 @@ body.contact-route {
   color: var(--contact-text);
 }
 
-/* Preserve the legacy heading treatment while section headers use the gold echo. */
-.contact-page .outline-title:not(.section-header-title)::before {
-  opacity: 0 !important;
+/* Preserve the legacy heading treatment while section headers use the gold echo.
+   Tablet (768px-1024px) is excluded so the hero outline matches the rest of the site. */
+@media (max-width: 767.98px), (min-width: 1024px) {
+  .contact-page .outline-title:not(.section-header-title)::before {
+    opacity: 0 !important;
+  }
 }
 
 /* ---------- Headings (Oswald 700, uppercase) ---------- */

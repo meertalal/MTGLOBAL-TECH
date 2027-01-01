@@ -1,20 +1,16 @@
 import { useMemo, useState } from "react";
-import {
-  Bot,
-  Cloud,
-  Code2,
-  FolderKanban,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { sharedProjects } from "../../../data/site.data";
 import { useCaseStudies } from "../../content/useEditorialContent";
 import { getCmsProjectCategory } from "../utils/projectCategory";
 import { portfolioFilters } from "../data/portfolio-page.data";
-import SplitSection, {
-  SplitSectionCard,
-} from "../../../components/shared/SplitSection";
 import Reveal from "../../../components/shared/Reveal";
+import SectionHeader from "../../../components/shared/SectionHeader";
+import {
+  innerContainerClass,
+  innerSectionClass,
+} from "../../../components/shared/section.styles";
 import { useCountryMarkets } from "../../countries/useCountryMarkets";
 import { getCountryMarketFlag } from "../../countries/countryMarketImages";
 
@@ -35,20 +31,12 @@ type ProjectCardData = {
   featured?: boolean;
 };
 
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  web: Code2,
-  mobile: Smartphone,
-  saas: Cloud,
-  ai: Bot,
+const CATEGORY_LABELS: Record<string, string> = {
+  web: "Web",
+  mobile: "Mobile",
+  saas: "SaaS",
+  ai: "AI",
 };
-
-function projectIcon(project: ProjectCardData): LucideIcon {
-  if (project.category && CATEGORY_ICONS[project.category]) {
-    return CATEGORY_ICONS[project.category];
-  }
-  if (project.tags.some((tag) => /ai|automation/i.test(tag))) return Bot;
-  return FolderKanban;
-}
 
 function filterProjects(id: FilterId, projects: ProjectCardData[]) {
   if (id === "all") return projects;
@@ -118,17 +106,28 @@ export default function PortfolioGrid() {
   const filtered = useMemo(() => filterProjects(active, projects), [active, projects]);
 
   return (
-    <SplitSection
+    <section
       id="featured-projects"
-      titleId="featured-projects-title"
-      className="bg-[#141414]"
-      eyebrow="Selected Work"
-      title="Featured Projects"
-      description="A closer look at the platforms, products and apps delivered for clients worldwide."
-      spanLastCard={filtered.length % 2 === 1}
-      toolbar={
+      aria-labelledby="featured-projects-title"
+      className={`${innerSectionClass} fp-section relative isolate overflow-hidden bg-[#141414]`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_80%_-5%,rgba(255,197,10,0.055),transparent_70%)]"
+      />
+      <div className={`relative z-10 ${innerContainerClass}`}>
         <Reveal>
-          <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            titleId="featured-projects-title"
+            eyebrow="Selected Work"
+            title="Featured Projects"
+            description="A closer look at the platforms, products and apps delivered for clients worldwide."
+            className="mb-8 lg:mb-10"
+          />
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
             <div
               role="group"
               aria-label="Filter projects by category"
@@ -152,40 +151,83 @@ export default function PortfolioGrid() {
               })}
             </div>
 
-            <p
-              aria-live="polite"
-              className="font-hand text-sm font-normal tracking-[0.14em] text-white/45"
-            >
-              Showing{" "}
-              <span className="font-bold text-[#ffc50a]">{filtered.length}</span> of{" "}
-              {projects.length} projects
-            </p>
+            <div className="flex items-center gap-5">
+              <p
+                aria-live="polite"
+                className="font-hand text-sm font-normal tracking-[0.14em] text-white/45"
+              >
+                Showing{" "}
+                <span className="font-bold text-[#ffc50a]">{filtered.length}</span> of{" "}
+                {projects.length} projects
+              </p>
+            </div>
           </div>
         </Reveal>
-      }
-      action={
-        <button
-          type="button"
-          onClick={() => setActive("all")}
-          className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#ffc50a] bg-[#ffc50a] px-5 font-inter text-xs font-bold uppercase tracking-wide text-[#141414] shadow-[0_10px_30px_rgba(255,197,10,0.22)] transition-[transform,box-shadow,background-color,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-[#ffd23f] hover:bg-[#ffd23f] hover:shadow-[0_14px_36px_rgba(255,197,10,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc50a] sm:min-h-12 sm:px-6 sm:text-sm"
-        >
-          <span>View all projects</span>
-        </button>
-      }
-    >
-      {filtered.map((project, index) => (
-        <Reveal key={project.id} delay={(index % 4) * 60} className="h-full">
-          <SplitSectionCard
-            icon={projectIcon(project)}
-            title={project.title}
-            to={project.href}
-          >
-            <p className="line-clamp-3">
-              {project.description ?? project.tags.slice(0, 3).join(" · ")}
-            </p>
-          </SplitSectionCard>
-        </Reveal>
-      ))}
-    </SplitSection>
+
+        <div className="fp-grid">
+          {filtered.map((project, index) => {
+            const meta = [
+              project.country,
+              project.duration,
+              project.year,
+            ].filter(Boolean);
+
+            return (
+              <Reveal
+                key={project.id}
+                delay={(index % 4) * 70}
+                className="fp-card-wrap"
+              >
+                <Link to={project.href} className="fp-card">
+                  <span className="fp-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="fp-media">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      className="fp-img"
+                    />
+                    <div className="fp-media-fade" aria-hidden="true" />
+                    {project.category && CATEGORY_LABELS[project.category] && (
+                      <span className="fp-cat">
+                        {CATEGORY_LABELS[project.category]}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="fp-body">
+                    <h3 className="fp-title">{project.title}</h3>
+                    <p className="fp-desc">
+                      {project.description ?? project.tags.slice(0, 3).join(" · ")}
+                    </p>
+
+                    <div className="fp-meta">
+                      {project.flag && (
+                        <img
+                          src={project.flag}
+                          alt=""
+                          className="fp-flag"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {meta.length > 0 && (
+                        <span className="fp-meta-text">{meta.join("  ·  ")}</span>
+                      )}
+                    </div>
+
+                    <span className="fp-arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} strokeWidth={2} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

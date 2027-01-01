@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  type PricingPlan,
   type PricingServiceType,
 } from "../data/pricing.data";
 import usePricingPlans from "../usePricingPlans";
@@ -9,10 +10,14 @@ import PricingCard from "./PricingCard";
 import SectionHeader from "../../../components/shared/SectionHeader";
 import "./pricing-section.css";
 
+type PricingSectionProps = {
+  cardVariant?: "default" | "folder" | "panel" | "minimal" | "columns" | "bold";
+};
+
 /**
  * Pricing plans displayed directly on the textured outer section.
  */
-export default function PricingSection() {
+export default function PricingSection({ cardVariant = "default" }: PricingSectionProps = {}) {
   const [selectedService, setSelectedService] =
     useState<PricingServiceType>("website");
   const { plans: pricingPlans, settings } = usePricingPlans();
@@ -35,6 +40,33 @@ export default function PricingSection() {
     activeService === "website"
       ? pricingPlans.filter((plan) => plan.serviceType === "website")
       : pricingPlans.filter((plan) => plan.serviceType === "hourly");
+
+  const isColumns = cardVariant === "columns";
+  const columnPlans: PricingPlan[] = isColumns
+    ? [
+        ...selectedPlans.map((plan, index) => ({ ...plan, featured: index === 2 })),
+        ...(selectedPlans.length < 4
+          ? [
+              {
+                id: "custom-tailored",
+                serviceType: activeService,
+                name: "Custom",
+                description: "Let's talk about your project.",
+                price: 0,
+                currency: "USD",
+                priceLabel: "Custom",
+                priceInterval: "",
+                featuresHeading: "",
+                features: [],
+                icon: "zap",
+                ctaLabel: "Contact Us",
+                ctaHref: "/contact",
+                featured: false,
+              } satisfies PricingPlan,
+            ]
+          : []),
+      ]
+    : selectedPlans;
 
   return (
     <section
@@ -60,6 +92,21 @@ export default function PricingSection() {
           counts={counts}
         />
 
+        {isColumns ? (
+          <div className="pl-rail mt-8 lg:mt-10">
+            <div className="pl-cols">
+              {columnPlans.map((plan, index) => (
+                <Reveal
+                  key={plan.id}
+                  delay={index * 80}
+                  className={["pl-cell h-full", plan.featured ? "pl-cell--featured" : ""].filter(Boolean).join(" ")}
+                >
+                  <PricingCard plan={plan} currencyFormat={settings.currencyFormat} variant="columns" />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        ) : (
         <div
           className={[
             "pricing-grid mx-auto mt-7 grid max-w-[1080px] grid-cols-1 items-stretch gap-4",
@@ -67,11 +114,16 @@ export default function PricingSection() {
           ].join(" ")}
         >
           {selectedPlans.map((plan, index) => (
-            <Reveal key={plan.id} delay={index * 100} className="h-full">
-              <PricingCard plan={plan} currencyFormat={settings.currencyFormat} />
+            <Reveal
+              key={plan.id}
+              delay={index * 100}
+              className={["h-full", cardVariant === "folder" && plan.featured ? "pf-featured-wrap" : "", cardVariant === "panel" && plan.featured ? "pn-featured-wrap" : "", cardVariant === "minimal" && plan.featured ? "mn-featured-wrap" : "", cardVariant === "bold" && plan.featured ? "bd-featured-wrap" : ""].filter(Boolean).join(" ")}
+            >
+              <PricingCard plan={plan} currencyFormat={settings.currencyFormat} variant={cardVariant} />
             </Reveal>
           ))}
         </div>
+        )}
 
         {settings.disclaimer && (
           <p className="mx-auto mt-5 max-w-3xl text-center font-inter text-xs leading-5 text-[#64748B]">

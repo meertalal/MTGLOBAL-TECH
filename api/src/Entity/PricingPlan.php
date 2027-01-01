@@ -161,8 +161,10 @@ class PricingPlan
         $features = $this->features;
         if ($public) {
             $features = array_values(array_map(
-                static fn (array $feature): string => $feature['text'],
-                array_filter($features, static fn (array $feature): bool => $feature['is_enabled']),
+                static fn (array|string $feature): array => is_array($feature)
+                    ? ['text' => $feature['text'], 'included' => (bool) $feature['is_enabled']]
+                    : ['text' => (string) $feature, 'included' => true],
+                $features,
             ));
         }
 

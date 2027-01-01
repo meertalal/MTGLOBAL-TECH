@@ -695,16 +695,36 @@
   }
 }
 
-/* Tablet — bigger echo sitting clearly below the one-line heading */
+/* Tablet — single-line heading sized to fill the container width
+   (~95%), left-aligned. Per-word ::before echoes stay behind via the
+   shared index.css rule; the mobile/tablet echo div stays off. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .about-hero-v2 .about-hero-title-echo {
-    font-size: clamp(20px, 7vw, 52px);
-    letter-spacing: 0;
-    transform: translateY(0.32em) scaleX(1.022);
+    display: none;
   }
 
-  .about-hero-v2 .about-hero-echo-word {
-    margin-inline: 0.24em;
+  .about-hero-v2 .outline-title::before {
+    display: block;
+    transform: translateY(0.16em) scale(1.08);
+  }
+
+  .about-hero-v2 #about-hero-title {
+    text-align: left !important;
+  }
+
+  .about-hero-v2 .outline-title,
+  .about-hero-v2 .outline-title-gold {
+    font-size: 7.4vw !important;
+    line-height: 1.1 !important;
+  }
+
+  .about-hero-v2 .about-hero-eyebrow {
+    justify-content: flex-start;
+  }
+
+  /* Larger centered portrait panel on tablet. */
+  .about-hero-v2 .about-hero-panel {
+    max-width: min(600px, 80vw);
   }
 }
 
