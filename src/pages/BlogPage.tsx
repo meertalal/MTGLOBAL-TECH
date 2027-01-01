@@ -326,11 +326,11 @@ export default function BlogPage() {
                         <span className="absolute bottom-3 left-4 z-10 rounded-full border border-[#ffc50a]/35 bg-[#141414]/75 px-3 py-1 font-oswald text-[9px] font-semibold uppercase tracking-[0.14em] text-[#ffd34d] backdrop-blur-sm">{post.category}</span>
                       </div>
                       <div className="relative flex flex-1 flex-col p-5 sm:p-6">
-                        <div className="flex items-center gap-2 font-hand text-[13px] text-white/45">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-hand text-[13px] text-white/45">
                           {post.authorAvatar && (
                             <img src={post.authorAvatar} alt={post.authorName || ""} className="h-6 w-6 rounded-full border border-white/15 object-cover" />
                           )}
-                          {post.authorName && <span className="font-semibold text-white/65">{post.authorName}</span>}
+                          {post.authorName && <span className="min-w-0 max-w-full truncate font-semibold text-white/65">{post.authorName}</span>}
                           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/25" />
                           <time dateTime={post.dateTime}>{post.date}</time><span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/25" /><span>{post.readTime}</span>
                         </div>
