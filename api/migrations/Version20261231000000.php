@@ -48,7 +48,7 @@ final class Version20261231000000 extends AbstractMigration
                          home_order = :homeOrder,
                          home_short_text = CASE WHEN :description <> \'\' THEN :description ELSE home_short_text END,
                          image = CASE WHEN (image IS NULL OR image = \'\') AND :image <> \'\' THEN :image ELSE image END,
-                         image_alt = CASE WHEN (image_alt IS NULL OR image_alt = \'\') AND :imageAlt <> \'\' THEN :imageAlt ELSE image_alt END,
+                         image_alt = CASE WHEN (image IS NULL OR image = \'\') AND :image <> \'\' AND :imageAlt <> \'\' THEN :imageAlt ELSE image_alt END,
                          updated_at = CURRENT_TIMESTAMP
                      WHERE id = :id',
                     [
