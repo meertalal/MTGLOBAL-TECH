@@ -710,6 +710,7 @@
 
   .about-hero-v2 #about-hero-title {
     text-align: left !important;
+    white-space: normal;
   }
 
   .about-hero-v2 .outline-title,

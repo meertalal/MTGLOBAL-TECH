@@ -11,19 +11,21 @@ import {
 } from "../../../components/shared/section.styles";
 import "../services-pricing-showcase.css";
 
-function formatPrice(plan: PricingPlan): { value: string; interval: string } {
+function formatPrice(
+  plan: PricingPlan,
+  currencyFormat: "symbol" | "code",
+): { value: string; interval: string } {
   const interval = plan.priceInterval.replace(/\s+/g, "");
   if (plan.priceLabel) {
     return { value: plan.priceLabel, interval };
   }
-  const symbol =
-    plan.currency === "USD"
-      ? "$"
-      : new Intl.NumberFormat("en-US", { style: "currency", currency: plan.currency })
-          .formatToParts(0)
-          .find((part) => part.type === "currency")?.value ?? "$";
-  const amount = Number.isInteger(plan.price) ? plan.price : plan.price.toFixed(2);
-  return { value: `${symbol}${amount}`, interval };
+  const value = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: plan.currency || "USD",
+    currencyDisplay: currencyFormat,
+    maximumFractionDigits: Number.isInteger(plan.price) ? 0 : 2,
+  }).format(plan.price);
+  return { value, interval };
 }
 
 /**
@@ -46,9 +48,7 @@ export default function ServicesPricing() {
 
   if (!visible.website && !visible.hourly) return null;
 
-  const selectedPlans = plans
-    .filter((plan) => plan.serviceType === activeService)
-    .slice(0, 3);
+  const selectedPlans = plans.filter((plan) => plan.serviceType === activeService);
   const counts = {
     website: plans.filter((plan) => plan.serviceType === "website").length,
     hourly: plans.filter((plan) => plan.serviceType === "hourly").length,
@@ -99,7 +99,7 @@ export default function ServicesPricing() {
 
         <div className="sc-grid mt-10 lg:mt-12">
           {selectedPlans.map((plan, index) => {
-            const { value: priceText, interval } = formatPrice(plan);
+            const { value: priceText, interval } = formatPrice(plan, settings.currencyFormat);
             const hasStrike =
               !plan.priceLabel &&
               plan.originalPrice != null &&
@@ -148,10 +148,17 @@ export default function ServicesPricing() {
                 <div className="sc-price-row">
                   <span className="sc-price">{priceText}</span>
                   {hasStrike && (
-                    <s className="sc-old">${plan.originalPrice}</s>
+                    <s className="sc-old">
+                      {new Intl.NumberFormat("en-US", {
+                        style: "currency",
+                        currency: plan.currency || "USD",
+                        currencyDisplay: settings.currencyFormat,
+                        maximumFractionDigits: Number.isInteger(plan.originalPrice) ? 0 : 2,
+                      }).format(plan.originalPrice!)}
+                    </s>
                   )}
                   <span className="sc-billing">
-                    {interval} <span className="sc-billing-cur">(USD)</span>
+                    {interval} <span className="sc-billing-cur">({plan.currency || "USD"})</span>
                   </span>
                   {savePercent != null && savePercent > 0 && (
                     <span className="sc-save">Save {savePercent}%</span>
@@ -186,7 +193,10 @@ export default function ServicesPricing() {
                       ) : (
                         <X size={13} strokeWidth={2.4} className="sc-cross" aria-hidden="true" />
                       )}
-                      <span className="sc-feature-text">{feature.text}</span>
+                      <span className="sc-feature-text">
+                        <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                        {feature.text}
+                      </span>
                     </li>
                   ))}
                 </ul>

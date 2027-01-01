@@ -113,7 +113,10 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
                     <X size={9} strokeWidth={2.4} />
                   </span>
                 )}
-                <span className="pf-feature-text">{feature.text}</span>
+                <span className="pf-feature-text">
+                  <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                  {feature.text}
+                </span>
               </li>
             ))}
           </ul>
@@ -187,7 +190,10 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
               ) : (
                 <X size={12} strokeWidth={2.2} aria-hidden="true" />
               )}
-              <span className="cl-feature-text">{feature.text}</span>
+              <span className="cl-feature-text">
+                <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                {feature.text}
+              </span>
             </li>
           ))}
         </ul>
@@ -238,7 +244,10 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
                   <X size={7} strokeWidth={3} />
                 )}
               </span>
-              <span className="bd-feature-text">{feature.text}</span>
+              <span className="bd-feature-text">
+                <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                {feature.text}
+              </span>
             </li>
           ))}
         </ul>
@@ -292,7 +301,10 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
               ) : (
                 <X size={13} strokeWidth={2} aria-hidden="true" />
               )}
-              <span className="mn-feature-text">{feature.text}</span>
+              <span className="mn-feature-text">
+                <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                {feature.text}
+              </span>
             </li>
           ))}
         </ul>
@@ -357,7 +369,10 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
                 ) : (
                   <X size={13} strokeWidth={2} aria-hidden="true" />
                 )}
-                <span className="pn-feature-text">{feature.text}</span>
+                <span className="pn-feature-text">
+                  <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
+                  {feature.text}
+                </span>
               </li>
             ))}
           </ul>
@@ -440,12 +455,27 @@ export default function PricingCard({ plan, currencyFormat = "symbol", variant =
       </p>
 
       <ul className="pricing-features mb-6 mt-3 space-y-2.5">
-        {plan.features.filter((feature) => feature.included).map((feature) => (
+        {plan.features.map((feature) => (
           <li key={feature.text} className="flex items-start gap-2.5">
-            <span className="mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5]">
-              <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+            <span
+              className={[
+                "mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full",
+                feature.included ? "bg-[#EAF2FF] text-[#1670F5]" : "bg-[#F1F5F9] text-[#94A3B8]",
+              ].join(" ")}
+            >
+              {feature.included ? (
+                <Check size={11} strokeWidth={2.6} aria-hidden="true" />
+              ) : (
+                <X size={11} strokeWidth={2.6} aria-hidden="true" />
+              )}
             </span>
-            <span className="font-inter text-[13.5px] leading-snug text-[#526987] sm:text-sm">
+            <span
+              className={[
+                "font-inter text-[13.5px] leading-snug sm:text-sm",
+                feature.included ? "text-[#526987]" : "text-[#94A3B8]",
+              ].join(" ")}
+            >
+              <span className="sr-only">{feature.included ? "Included: " : "Not included: "}</span>
               {feature.text}
             </span>
           </li>
